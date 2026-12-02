@@ -456,7 +456,7 @@
     ],
     "tagline": "Where decision-makers at the intersection of sports, media and technology come to listen",
     "badge": "50% off",
-    "strip": "Vendor offer · until 30 January 2027",
+    "strip": ["Vendor offer", "until 30 January 2027"],
     "kicker": "For selected tech vendors only",
     "intro": "A video episode and an article about your company, prepared with you and published on my channels.",
     "callout": {
@@ -548,11 +548,11 @@
     "email": "carlodemarchis@gmail.com",
     "docs": [
       {
-        "label": "Download the one-pager",
+        "label": "Download one-pager",
         "file": "A-Guy-With-A-Scarf_Vendor-Offer_One-Page.pdf"
       },
       {
-        "label": "Download the two-pager",
+        "label": "Download two-pager",
         "file": "A-Guy-With-A-Scarf_Vendor-Offer_Two-Pages.pdf"
       }
     ]

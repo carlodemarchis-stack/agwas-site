@@ -38,10 +38,13 @@ git add -A && git commit -m "content: …" && git push
   `picker.tour` (the pairings the ten-second rotation walks through).
 - Stage record: `content.json` → `stages` (live) and `air` (hosted formats). The home page folds it
   behind a toggle; `/stage/` shows it in full.
-- Vendor offer: `/offer/` is the two-pager as a page, with the two PDFs in `static/offer/` as the download
-  buttons on top. Copy in `content.json` → `offer_page`, taken word for word from the two-page PDF. The page
-  is `noindex` and is not in the nav or the sitemap: it is reached by link. To update the offer, overwrite
-  the PDFs under the same names (the links stay stable) and carry any wording change into `offer_page`.
+- Vendor offer: `/offer/` is the two-page PDF rebuilt as a page inside the site's nav and footer: the PDF's
+  own layout, measure (a 924px sheet) and typeface (Inter, self-hosted in `static/fonts/`), section for
+  section. Only the top strip (the two download buttons) and the last row differ from the PDF. Copy in
+  `content.json` → `offer_page`, word for word from the PDF; styles are the `.sheet` / `.sh-*` block. The
+  page is `noindex` and is not in the nav or the sitemap: it is reached by link. To update the offer,
+  overwrite the PDFs in `static/offer/` under the same names (the links stay stable) and carry any wording
+  or design change into the page.
 
 ## Wallet card
 

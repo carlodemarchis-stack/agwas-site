@@ -1,97 +1,95 @@
 {% extends "base.html" %}
 {% set o = content.offer_page %}
 {% macro buttons() %}
-<p class="acts">{% for d in o.docs %}<a class="btn" href="/offer/{{ d.file }}" download>{{ d.label }}<small>PDF</small></a>{% endfor %}</p>
+<p class="sh-acts">{% for d in o.docs %}<a class="sh-btn" href="/offer/{{ d.file }}" download>{{ d.label }}</a>{% endfor %}</p>
 {% endmacro %}
 {% block title %}{{ o.title }} · Vendor offer{% endblock %}
 {% block desc %}{{ o.intro }} {{ o.callout.title }}{% endblock %}
 {% block canon %}{{ base }}/offer/{% endblock %}
 {# for selected vendors: reachable by link, kept out of search engines, the nav and the sitemap #}
-{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block body %}
-<div class="wrap">
-  <div class="offerbar">
-    <p class="k"><span class="off">{{ o.badge }}</span>{{ o.strip }}</p>
+{# the two-page PDF, rebuilt section for section; only the top strip (the downloads) and the last row differ #}
+<main class="sheet">
+  <div class="sh-top pad">
+    <p class="k"><span class="sh-off">{{ o.badge }}</span><b>{{ o.strip[0] }}</b> · {{ o.strip[1] }}</p>
     {{ buttons() }}
   </div>
-</div>
 
-<div class="herobg">
-  <picture>
-    <source media="(max-width:760px)" srcset="/img/hero-portrait-m.webp 900w, /img/hero-portrait-s.webp 540w" sizes="100vw">
-    {{ pic("hero", alt="Carlo De Marchis speaking on stage, wearing the scarf", cls="bg", sizes="100vw", eager=True) }}
-  </picture>
-  <div class="wrap">
-    <header class="hero">
-      <h1 class="sentence"><span class="bar">{{ o.headline[0] }}<br>{{ o.headline[1] }}</span></h1>
-      <p class="answer"><span class="bar">{{ o.tagline }}</span></p>
-    </header>
-  </div>
-</div>
-
-<div class="wrap">
-  <section class="of-intro">
-    <div>
-      <p class="of-k">{{ o.kicker }}</p>
-      <p class="of-say">{{ o.intro }}</p>
-      <div class="of-call"><h3>{{ o.callout.title }}</h3><p>{{ o.callout.text }}</p></div>
+  <div class="sh-hero">
+    <picture>
+      <source media="(max-width:760px)" srcset="/img/hero-portrait-m.webp 900w, /img/hero-portrait-s.webp 540w" sizes="100vw">
+      {{ pic("hero", alt="Carlo De Marchis speaking on stage, wearing the scarf", sizes="(max-width:924px) 100vw, 924px", eager=True) }}
+    </picture>
+    <div class="over">
+      <h1><span>{{ o.headline[0] }}</span><span>{{ o.headline[1] }}</span></h1>
+      <p class="tag">{{ o.tagline }}</p>
     </div>
-    <div class="of-body">
+  </div>
+
+  <section class="sh-body pad">
+    <div>
+      <p class="sh-k">{{ o.kicker }}</p>
+      <p class="sh-say">{{ o.intro }}</p>
+      <div class="sh-call"><h2>{{ o.callout.title }}</h2><p>{{ o.callout.text }}</p></div>
+    </div>
+    <div class="sh-text">
       {% for p in o.paras %}<p>{{ p }}</p>{% endfor %}
       <p class="sig"><b>{{ o.sig[0] }}</b>{{ o.sig[1] }}</p>
     </div>
   </section>
-</div>
 
-<section class="of-stats">
-  <div class="wrap">
+  <section class="sh-band pad">
     <div class="rule"></div>
-    <ul class="of-4">
+    <ul>
       {% for v, l in o.stats %}<li><b>{{ v|safe_html }}</b>{% if l %}<span>{{ l }}</span>{% endif %}</li>{% endfor %}
     </ul>
-  </div>
-</section>
+  </section>
 
-<div class="wrap">
-  <section class="sec">
-    <div class="shead"><h2>{{ o.package_title }}</h2></div>
-    <div class="of-pack">
+  <section class="sh-sec pad">
+    <h2 class="ruled">{{ o.package_title }}</h2>
+    <div class="sh-pack">
       {% for p in o.package %}
       <div style="--c:{{ ['#E3A95F', '#1FA6BD', '#2D6FD2', '#D7442B'][loop.index0] }}"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
       {% endfor %}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="shead bare"><h2>{{ o.steps_title }}</h2></div>
-    <ol class="of-4 of-steps">
+  <section class="sh-sec pad">
+    <h2>{{ o.steps_title }}</h2>
+    <ol class="sh-steps">
       {% for s in o.steps %}
       <li><span class="i">{{ "%02d"|format(loop.index) }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
       {% endfor %}
     </ol>
   </section>
 
-  <section class="of-talk">
-    {{ pic("stage-3", alt="A panel on stage in front of a full room", sizes="(max-width:760px) 100vw, 36vw") }}
-    <div>
-      <h3>{{ o.talk.title }}</h3>
-      {% for p in o.talk.paras %}<p>{{ p|safe_html }}</p>{% endfor %}
-    </div>
-  </section>
+  <div class="pad">
+    <section class="sh-talk">
+      {{ pic("stage-3", alt="A panel on stage in front of a full room", sizes="203px") }}
+      <div>
+        <h2>{{ o.talk.title }}</h2>
+        {% for p in o.talk.paras %}<p>{{ p|safe_html }}</p>{% endfor %}
+      </div>
+    </section>
 
-  <section class="of-price">
-    <div class="deal">
-      <p class="of-k">{{ o.price.kicker }}</p>
-      <p class="fig"><s>{{ o.price.was }}</s><span class="now">{{ o.price.now }}</span><span class="off">{{ o.badge }}</span></p>
-      <p class="l">{{ o.price.line }}</p>
-      <small>{{ o.price.note }}</small>
-    </div>
-    <div class="by"><span>{{ o.price.by_label }}</span><b>{{ o.price.by }}</b></div>
-  </section>
+    <section class="sh-price">
+      <div class="deal">
+        <p class="k">{{ o.price.kicker }}</p>
+        <p class="fig"><s>{{ o.price.was }}</s><span class="now">{{ o.price.now }}</span><span class="sh-off">{{ o.badge }}</span></p>
+        <p class="l">{{ o.price.line }}</p>
+        <small>{{ o.price.note }}</small>
+      </div>
+      <div class="by"><span>{{ o.price.by_label }}</span><b>{{ o.price.by }}</b></div>
+    </section>
 
-  <section class="of-start">
-    <p>{{ o.start }} <a class="u" href="mailto:{{ o.email }}">{{ o.email }}</a> or on <a class="u" href="{{ links.linkedin }}">LinkedIn</a>.</p>
-    {{ buttons() }}
-  </section>
-</div>
+    <section class="sh-end">
+      <div>
+        <p class="go">{{ o.start }} <a href="mailto:{{ o.email }}">{{ o.email }}</a> or on <a href="{{ links.linkedin }}">LinkedIn</a>.</p>
+        <p class="links"><a href="/">aguywithascarf.com</a> <i>·</i> <a href="{{ links.linkedin }}">linkedin.com/in/carlodemarchis</a> <i>·</i> <a href="{{ links.substack }}">aguywithascarf.substack.com</a> <i>·</i> <a href="{{ links.youtube }}">youtube.com/@a-Guy-with-a-Scarf</a> <i>·</i> <a href="{{ links.spotify }}">A Guy With A Scarf on Spotify</a> <i>·</i> <a href="{{ links.instagram }}">instagram.com/aguywithascarf</a></p>
+      </div>
+      {{ buttons() }}
+    </section>
+  </div>
+</main>
 {% endblock %}
