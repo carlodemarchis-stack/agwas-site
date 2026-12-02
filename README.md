@@ -38,10 +38,10 @@ git add -A && git commit -m "content: …" && git push
   `picker.tour` (the pairings the ten-second rotation walks through).
 - Stage record: `content.json` → `stages` (live) and `air` (hosted formats). The home page folds it
   behind a toggle; `/stage/` shows it in full.
-- Vendor offer: `/offer/` serves the two PDFs in `static/offer/` with a preview of every page
-  (`sources/offer-*.jpg`, rendered from the PDFs). Copy in `content.json` → `offer_page`. The page is
-  `noindex` and is not in the nav or the sitemap: it is reached by link. To replace a PDF, overwrite the
-  file under the same name and re-render its previews.
+- Vendor offer: `/offer/` is the two-pager as a page, with the two PDFs in `static/offer/` as the download
+  buttons on top. Copy in `content.json` → `offer_page`, taken word for word from the two-page PDF. The page
+  is `noindex` and is not in the nav or the sitemap: it is reached by link. To update the offer, overwrite
+  the PDFs under the same names (the links stay stable) and carry any wording change into `offer_page`.
 
 ## Wallet card
 

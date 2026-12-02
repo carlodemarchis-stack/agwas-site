@@ -1,28 +1,97 @@
 {% extends "base.html" %}
-{% block title %}{{ content.offer_page.title }} · Vendor offer{% endblock %}
-{% block desc %}{{ content.offer_page.intro }}{% endblock %}
+{% set o = content.offer_page %}
+{% macro buttons() %}
+<p class="acts">{% for d in o.docs %}<a class="btn" href="/offer/{{ d.file }}" download>{{ d.label }}<small>PDF</small></a>{% endfor %}</p>
+{% endmacro %}
+{% block title %}{{ o.title }} · Vendor offer{% endblock %}
+{% block desc %}{{ o.intro }} {{ o.callout.title }}{% endblock %}
 {% block canon %}{{ base }}/offer/{% endblock %}
 {# for selected vendors: reachable by link, kept out of search engines, the nav and the sitemap #}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block body %}
 <div class="wrap">
-  <section class="sec first page-head">
-    <div class="shead"><h2>{{ content.offer_page.title }}</h2><a href="{{ links.linkedin }}">Message me on LinkedIn ↗</a></div>
-    <p class="lead">{{ content.offer_page.intro }}</p>
-    <p class="muted terms">{{ content.offer_page.terms }}</p>
+  <div class="offerbar">
+    <p class="k"><span class="off">{{ o.badge }}</span>{{ o.strip }}</p>
+    {{ buttons() }}
+  </div>
+</div>
+
+<div class="herobg">
+  <picture>
+    <source media="(max-width:760px)" srcset="/img/hero-portrait-m.webp 900w, /img/hero-portrait-s.webp 540w" sizes="100vw">
+    {{ pic("hero", alt="Carlo De Marchis speaking on stage, wearing the scarf", cls="bg", sizes="100vw", eager=True) }}
+  </picture>
+  <div class="wrap">
+    <header class="hero">
+      <h1 class="sentence"><span class="bar">{{ o.headline[0] }}<br>{{ o.headline[1] }}</span></h1>
+      <p class="answer"><span class="bar">{{ o.tagline }}</span></p>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="of-intro">
+    <div>
+      <p class="of-k">{{ o.kicker }}</p>
+      <p class="of-say">{{ o.intro }}</p>
+      <div class="of-call"><h3>{{ o.callout.title }}</h3><p>{{ o.callout.text }}</p></div>
+    </div>
+    <div class="of-body">
+      {% for p in o.paras %}<p>{{ p }}</p>{% endfor %}
+      <p class="sig"><b>{{ o.sig[0] }}</b>{{ o.sig[1] }}</p>
+    </div>
+  </section>
+</div>
+
+<section class="of-stats">
+  <div class="wrap">
+    <div class="rule"></div>
+    <ul class="of-4">
+      {% for v, l in o.stats %}<li><b>{{ v|safe_html }}</b>{% if l %}<span>{{ l }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="shead"><h2>{{ o.package_title }}</h2></div>
+    <div class="of-pack">
+      {% for p in o.package %}
+      <div style="--c:{{ ['#E3A95F', '#1FA6BD', '#2D6FD2', '#D7442B'][loop.index0] }}"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>
+      {% endfor %}
+    </div>
   </section>
 
-  <div class="docs">
-    {% for d in content.offer_page.docs %}
-    <article class="doc n{{ d.pages|length }}">
-      <a class="pages" href="/offer/{{ d.file }}">
-        {% for p in d.pages %}{{ pic(p, alt=d.title ~ ", page " ~ loop.index, sizes="(max-width:760px) " ~ (100 // d.pages|length) ~ "vw, 30vw") }}{% endfor %}
-      </a>
-      <h3>{{ d.title }}</h3>
-      <p>{{ d.text }}</p>
-      <p class="acts"><a class="btn" href="/offer/{{ d.file }}">Open the PDF ↗</a><a class="alt" href="/offer/{{ d.file }}" download>Download</a></p>
-    </article>
-    {% endfor %}
-  </div>
+  <section class="sec">
+    <div class="shead bare"><h2>{{ o.steps_title }}</h2></div>
+    <ol class="of-4 of-steps">
+      {% for s in o.steps %}
+      <li><span class="i">{{ "%02d"|format(loop.index) }}</span><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="of-talk">
+    {{ pic("stage-3", alt="A panel on stage in front of a full room", sizes="(max-width:760px) 100vw, 36vw") }}
+    <div>
+      <h3>{{ o.talk.title }}</h3>
+      {% for p in o.talk.paras %}<p>{{ p|safe_html }}</p>{% endfor %}
+    </div>
+  </section>
+
+  <section class="of-price">
+    <div class="deal">
+      <p class="of-k">{{ o.price.kicker }}</p>
+      <p class="fig"><s>{{ o.price.was }}</s><span class="now">{{ o.price.now }}</span><span class="off">{{ o.badge }}</span></p>
+      <p class="l">{{ o.price.line }}</p>
+      <small>{{ o.price.note }}</small>
+    </div>
+    <div class="by"><span>{{ o.price.by_label }}</span><b>{{ o.price.by }}</b></div>
+  </section>
+
+  <section class="of-start">
+    <p>{{ o.start }} <a class="u" href="mailto:{{ o.email }}">{{ o.email }}</a> or on <a class="u" href="{{ links.linkedin }}">LinkedIn</a>.</p>
+    {{ buttons() }}
+  </section>
 </div>
 {% endblock %}

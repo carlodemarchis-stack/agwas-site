@@ -450,20 +450,110 @@
   },
   "offer_page": {
     "title": "Your story, told on A Guy With A Scarf",
-    "intro": "A video episode and an article about your company, prepared with you and published on my channels. A conversation, with no sales pitch.",
-    "terms": "Vendor offer, usually for clients only: €2,500, half the usual €5,000, for contracts signed by 30 January 2027. Prices exclude VAT.",
-    "docs": [
+    "headline": [
+      "Your story, told on",
+      "A Guy With A Scarf"
+    ],
+    "tagline": "Where decision-makers at the intersection of sports, media and technology come to listen",
+    "badge": "50% off",
+    "strip": "Vendor offer · until 30 January 2027",
+    "kicker": "For selected tech vendors only",
+    "intro": "A video episode and an article about your company, prepared with you and published on my channels.",
+    "callout": {
+      "title": "A conversation, with no sales pitch.",
+      "text": "People follow A Guy With A Scarf for direct, honest talk about products, decisions and ideas."
+    },
+    "paras": [
+      "Over the last year A Guy With A Scarf has grown into a place where people in sports, media and streaming technology watch, read and argue about where the industry is going. I've recorded 120+ episodes, and the ones that work best are those where a company explains what it builds and why, in its own words, with someone asking the questions who has spent 35+ years on the same challenges.",
+      "We start from the story you want to tell and shape the episode around it together, and you approve the video and the article before anything goes live.",
+      "This format is usually available only to my clients, and I'm opening it to selected tech vendors in my network at half price for contracts signed by 30 January."
+    ],
+    "sig": [
+      "Carlo De Marchis",
+      "LinkedIn Top Voice · Advisor in sports and media technology"
+    ],
+    "stats": [
+      [
+        "LinkedIn<br>Top Voice",
+        ""
+      ],
+      [
+        "13,000+",
+        "LinkedIn followers"
+      ],
+      [
+        "5,000+",
+        "newsletter subscribers on LinkedIn and Substack"
+      ],
+      [
+        "5",
+        "channels: LinkedIn, Substack, YouTube, Spotify and Instagram"
+      ]
+    ],
+    "package_title": "What's in the package",
+    "package": [
       {
-        "title": "The offer in one page",
-        "text": "The format, the reach, what is in the package and the price, on a single sheet.",
-        "file": "A-Guy-With-A-Scarf_Vendor-Offer_One-Page.pdf",
-        "pages": ["offer-one"]
+        "title": "Video episode",
+        "text": "A recorded conversation with your spokesperson, published on the A Guy With A Scarf YouTube channel and as a podcast episode on Spotify."
       },
       {
-        "title": "The offer in two pages",
-        "text": "The same offer with the package in detail and the four steps, from the story session to publication.",
-        "file": "A-Guy-With-A-Scarf_Vendor-Offer_Two-Pages.pdf",
-        "pages": ["offer-two-1", "offer-two-2"]
+        "title": "Companion article",
+        "text": "A written piece built from the conversation, published on Substack and on my LinkedIn newsletter, with a LinkedIn post that points to both."
+      },
+      {
+        "title": "The video is yours to use",
+        "text": "You get the finished episode to run on your website, your social channels, at events and in sales conversations."
+      },
+      {
+        "title": "Your approval on content",
+        "text": "You review the episode and the article before they go live, and nothing is published without your sign-off."
+      }
+    ],
+    "steps_title": "How we build it together",
+    "steps": [
+      {
+        "title": "Story session",
+        "text": "We talk through what you want people to understand about your company and agree the angle of the episode."
+      },
+      {
+        "title": "Recording",
+        "text": "Remote or in person, with questions prepared around the story we agreed."
+      },
+      {
+        "title": "Review",
+        "text": "You see the edit and the article draft, ask for changes and approve."
+      },
+      {
+        "title": "Publish and promote",
+        "text": "Out on LinkedIn, Substack, YouTube, Spotify and Instagram, with the collaboration disclosed in both."
+      }
+    ],
+    "talk": {
+      "title": "A conversation, with no sales pitch",
+      "paras": [
+        "The episodes are <b>conversations</b>, with <b>no sales pitch</b> in them, because people in the industry follow A Guy With A Scarf for direct, honest talk about products, decisions and ideas.",
+        "We prepare the questions together from what you know about your market and your product, and I add the industry context and the audience."
+      ]
+    },
+    "price": {
+      "kicker": "Vendor offer · usually clients only",
+      "was": "€5,000",
+      "now": "€2,500",
+      "line": "Video episode, companion article and promotion across all five channels",
+      "note": "Prices exclude VAT.",
+      "by_label": "Contract by",
+      "by": "30 January 2027"
+    },
+    "start": "To start, write to me at",
+    "email": "carlodemarchis@gmail.com",
+    "docs": [
+      {
+        "label": "Download the one-pager",
+        "file": "A-Guy-With-A-Scarf_Vendor-Offer_One-Page.pdf"
+      },
+      {
+        "label": "Download the two-pager",
+        "file": "A-Guy-With-A-Scarf_Vendor-Offer_Two-Pages.pdf"
       }
     ]
   },
