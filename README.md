@@ -43,6 +43,13 @@ git add -A && git commit -m "content: …" && git push
   `noindex` and is not in the nav or the sitemap: it is reached by link. To replace a PDF, overwrite the
   file under the same name and re-render its previews.
 
+## Wallet card
+
+`wallet/make_pass.py` builds `wallet/out/agwas-card.pkpass`, a card for Apple Wallet with a QR code to the
+site (links on the back come from `site.json`). It is signed with the Pass Type ID
+`pass.com.aguywithascarf.card`; the key and certificate live in `~/.config/agwas-wallet/`, never in this
+repo, and the certificate expires on 1 January 2028. The card is not published on the site.
+
 ## Conventions
 
 - Umami (self-hosted, `m.aguywithascarf.com`) on every page, with the `?noumami` opt-out line in the

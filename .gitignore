@@ -2,3 +2,5 @@
 __pycache__/
 mock/
 docs/img/*.hash
+wallet/build/
+wallet/out/
