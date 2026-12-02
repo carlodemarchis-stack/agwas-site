@@ -45,10 +45,12 @@ git add -A && git commit -m "content: …" && git push
 
 ## Wallet card
 
-`wallet/make_pass.py` builds `wallet/out/agwas-card.pkpass`, a card for Apple Wallet with a QR code to the
+`wallet/make_pass.py` builds `static/card/agwas-card.pkpass`, a card for Apple Wallet with a QR code to the
 site (links on the back come from `site.json`). It is signed with the Pass Type ID
 `pass.com.aguywithascarf.card`; the key and certificate live in `~/.config/agwas-wallet/`, never in this
-repo, and the certificate expires on 1 January 2028. The card is not published on the site.
+repo, and the certificate expires on 1 January 2028. The site serves the card at `/card/agwas-card.pkpass`;
+`/card/` redirects to it. It is reached by link only. Rebuild the card only when it changes: every build
+re-signs it, so the file differs each time.
 
 ## Conventions
 

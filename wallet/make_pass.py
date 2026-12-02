@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the A Guy With A Scarf card for Apple Wallet: wallet/out/agwas-card.pkpass.
+"""Build the A Guy With A Scarf card for Apple Wallet: static/card/agwas-card.pkpass,
+which the site build publishes at /card/agwas-card.pkpass (and /card/ redirects to it).
 
 The card is a "generic" pass: the mark and the name on a black ground, the portrait, and a QR code
 that opens the site. Links come from ../site.json so the back of the card matches the site.
@@ -22,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CONF = os.path.expanduser("~/.config/agwas-wallet")
 BUILD = os.path.join(HERE, "build")
-OUT = os.path.join(HERE, "out", "agwas-card.pkpass")
+OUT = os.path.join(ROOT, "static", "card", "agwas-card.pkpass")
 SITE = json.load(open(os.path.join(ROOT, "site.json")))
 L = SITE["links"]
 
