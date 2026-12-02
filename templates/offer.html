@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ content.offer_page.title }} · Vendor offer{% endblock %}
+{% block desc %}{{ content.offer_page.intro }}{% endblock %}
+{% block canon %}{{ base }}/offer/{% endblock %}
+{# for selected vendors: reachable by link, kept out of search engines, the nav and the sitemap #}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block body %}
+<div class="wrap">
+  <section class="sec first page-head">
+    <div class="shead"><h2>{{ content.offer_page.title }}</h2><a href="{{ links.linkedin }}">Message me on LinkedIn ↗</a></div>
+    <p class="lead">{{ content.offer_page.intro }}</p>
+    <p class="muted terms">{{ content.offer_page.terms }}</p>
+  </section>
+
+  <div class="docs">
+    {% for d in content.offer_page.docs %}
+    <article class="doc n{{ d.pages|length }}">
+      <a class="pages" href="/offer/{{ d.file }}">
+        {% for p in d.pages %}{{ pic(p, alt=d.title ~ ", page " ~ loop.index, sizes="(max-width:760px) " ~ (100 // d.pages|length) ~ "vw, 30vw") }}{% endfor %}
+      </a>
+      <h3>{{ d.title }}</h3>
+      <p>{{ d.text }}</p>
+      <p class="acts"><a class="btn" href="/offer/{{ d.file }}">Open the PDF ↗</a><a class="alt" href="/offer/{{ d.file }}" download>Download</a></p>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

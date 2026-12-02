@@ -228,7 +228,8 @@ def main():
     if not NO_IMAGES:
         derive("hero-portrait")          # referenced by the <picture> source, not through pic()
     pages = {"index.html": ("index.html", "home"), "stage/index.html": ("stage.html", "stage"),
-             "brand/index.html": ("brand.html", "brand"), "404.html": ("404.html", "404")}
+             "brand/index.html": ("brand.html", "brand"), "offer/index.html": ("offer.html", "offer"),
+             "404.html": ("404.html", "404")}
     for out, (tpl, page) in pages.items():
         html = env.get_template(tpl).render(page=page)
         path = os.path.join(DOCS, out)

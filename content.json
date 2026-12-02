@@ -448,6 +448,25 @@
     "intro": "Moderation is preparation. Before a panel I read what each guest has published in the last year, write the questions they have not been asked, and cut the ones they have. On the day the job is to keep the clock, stop the pitch, and let the disagreement happen. Keynotes get the same treatment in reverse: one argument, the numbers that carry it, and the slide count kept low enough that people look at me.",
     "offer": "Available as moderator, host or keynote speaker for conferences, client events, webinars and podcasts, in English and Italian, remote or in person. Turin is the base; London, Madrid, Düsseldorf and Monaco were the stages of the last twelve months."
   },
+  "offer_page": {
+    "title": "Your story, told on A Guy With A Scarf",
+    "intro": "A video episode and an article about your company, prepared with you and published on my channels. A conversation, with no sales pitch.",
+    "terms": "Vendor offer, usually for clients only: €2,500, half the usual €5,000, for contracts signed by 30 January 2027. Prices exclude VAT.",
+    "docs": [
+      {
+        "title": "The offer in one page",
+        "text": "The format, the reach, what is in the package and the price, on a single sheet.",
+        "file": "A-Guy-With-A-Scarf_Vendor-Offer_One-Page.pdf",
+        "pages": ["offer-one"]
+      },
+      {
+        "title": "The offer in two pages",
+        "text": "The same offer with the package in detail and the four steps, from the story session to publication.",
+        "file": "A-Guy-With-A-Scarf_Vendor-Offer_Two-Pages.pdf",
+        "pages": ["offer-two-1", "offer-two-2"]
+      }
+    ]
+  },
   "events": [
     {
       "date": "10 and 11 November 2026",
