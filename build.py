@@ -15,6 +15,7 @@ import os
 import shutil
 import sys
 import urllib.request
+from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
@@ -118,7 +119,9 @@ def latest_notes():
             url = body.split("?")[0]          # the post itself, without the share tracking
             sub = (shared.get("subtitle") or "").strip()
             body = "New article: " + shared["title"].strip().rstrip(".") + "." + (" " + sub if sub else "")
-        when = datetime.datetime.strptime(c["date"][:19], "%Y-%m-%dT%H:%M:%S")
+        # Substack stamps notes in UTC; the band shows Carlo's own clock (and groups the day by it)
+        when = (datetime.datetime.strptime(c["date"][:19], "%Y-%m-%dT%H:%M:%S")
+                .replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("Europe/Rome")))
         notes.append({"id": c["id"], "iso": when.date().isoformat(), "time": when.strftime("%H:%M"),
                       "date": when.strftime("%-d %b %Y"), "body": body,
                       "url": url,
