@@ -62,8 +62,8 @@
     },
     {
       "href": "#follow",
-      "img": "b2b",
-      "pos": "left top",
+      "img": "writing-tile",
+      "pos": "center top",
       "title": "Writing and teaching",
       "text": "A weekly newsletter with 5,101 subscribers on LinkedIn, the long form on Substack, a twelve-lesson course and a 200-page book."
     },
@@ -76,8 +76,8 @@
     },
     {
       "href": "https://research.aguywithascarf.com/",
-      "img": "research",
-      "pos": "left top",
+      "img": "research-tile",
+      "pos": "center top",
       "title": "Research, sources attached",
       "text": "The IBC2026 vendor scan, automated match video, the season on YouTube: datasets published with their methods."
     }
