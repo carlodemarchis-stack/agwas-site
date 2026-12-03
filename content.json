@@ -558,28 +558,12 @@
   },
   "events": [
     {
-      "date": "10 and 11 November 2026",
-      "until": "2026-11-11",
-      "name": "SFS, Social Football Summit",
-      "place": "Allianz Stadium, Turin",
-      "role": "Attending",
-      "url": "https://www.socialfootballsummit.com/"
-    },
-    {
-      "date": "11 November 2026",
-      "until": "2026-11-11",
-      "name": "Streaming Media Connect",
-      "place": "Online",
-      "role": "On the panel",
-      "what": "Global sports streaming: lessons from the 2026 World Cup",
-      "url": "https://www.streamingmedia.com/Articles/News/Online-Video-News/Sneak-Preview-Global-Sports-Streaming-Industry-Lessons-From-the-2026-World-Cup-177261.aspx"
-    },
-    {
       "date": "2 and 3 December 2026",
       "until": "2026-12-03",
       "name": "SportsPro Media Summit",
       "place": "Meliá Castilla, Madrid",
-      "role": "Attending",
+      "role": "On stage",
+      "what": "Two sessions on 2 December, among them the panel From reach to revenue: what does true DTC look like?",
       "url": "https://www.sportspromedia.com/events/"
     }
   ],
