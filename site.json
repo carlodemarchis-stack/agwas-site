@@ -32,7 +32,7 @@
     "newsletter_subscribers": "5,101",
     "episodes": 61,
     "retention_zone_episodes": 83,
-    "stages_12_months": 8,
+    "stages": 9,
     "online_formats": 5
   },
   "releases_url": "https://dataviz.aguywithascarf.com/releases.json",

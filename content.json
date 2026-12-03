@@ -14,7 +14,7 @@
       "retention and monetisation": "retention and monetisation, the only two numbers the board remembers",
       "the practical impact of AI": "the practical impact of AI: what ships, what demos, and who runs the tools",
       "selling technology to sport": "selling technology to sport, the subject of the course and the book",
-      "moderating the stage": "moderating the stage: panels, round tables and webinars prepared like interviews, eight of them in the last twelve months",
+      "moderating the stage": "moderating the stage: panels, round tables and webinars prepared like interviews, nine of them since October 2025",
       "telling the story in public": "telling the story in public: content partnerships, interviews, the stage"
     },
     "tour": [
@@ -58,7 +58,7 @@
       "img": "stage-tile",
       "pos": "50% 20%",
       "title": "On stage, online and on air",
-      "text": "Moderator and keynote speaker, eight stages in twelve months; host of Retention Zone and the conversations; advisor to executive teams, founders and boards."
+      "text": "Moderator and keynote speaker, nine stages since October 2025; host of Retention Zone and the conversations; advisor to executive teams, founders and boards."
     },
     {
       "href": "#follow",
@@ -96,8 +96,14 @@
       "caption": "SportsPro AI + Tech, London, September 2026."
     }
   ],
-  "stage_lead": "Eight stages in twelve months, in four countries, as moderator or keynote speaker. Five formats hosted online, 144 episodes between them.",
+  "stage_lead": "Nine stages since October 2025, in five countries, as moderator or keynote speaker. Five formats hosted online, 144 episodes between them.",
   "stages": [
+    {
+      "date": "Dec 2026",
+      "role": "Moderated",
+      "where": "SportsPro Media Summit, Madrid.",
+      "what": "From reach to revenue, on direct to consumer with FIBA, Lega Basket Serie A and Big Blue Marble; and Beyond efficiency, on AI in sports content with Lenovo and Telefónica."
+    },
     {
       "date": "Sep 2026",
       "role": "Moderated",
@@ -290,7 +296,7 @@
     },
     {
       "name": "Moderation, live and online",
-      "text": "Panels, round tables, webinars and live podcasts, prepared like an interview and run to time. <b>Eight stages and five online formats in the last twelve months.</b> <a class=\"u\" href=\"#stage\">The stage record →</a>"
+      "text": "Panels, round tables, webinars and live podcasts, prepared like an interview and run to time. <b>Nine stages since October 2025 and five formats hosted online.</b> <a class=\"u\" href=\"#stage\">The stage record →</a>"
     },
     {
       "name": "Keynotes and talks",
@@ -445,7 +451,7 @@
   "stage_page": {
     "title": "On stage, online and on air",
     "intro": "Moderation is preparation. Before a panel I read what each guest has published in the last year, write the questions they have not been asked, and cut the ones they have. On the day the job is to keep the clock, stop the pitch, and let the disagreement happen. Keynotes get the same treatment in reverse: one argument, the numbers that carry it, and the slide count kept low enough that people look at me.",
-    "offer": "Available as moderator, host or keynote speaker for conferences, client events, webinars and podcasts, in English and Italian, remote or in person. Turin is the base; London, Madrid, Düsseldorf and Monaco were the stages of the last twelve months."
+    "offer": "Available as moderator, host or keynote speaker for conferences, client events, webinars and podcasts, in English and Italian, remote or in person. Turin is the base; London, Madrid, Düsseldorf and Monaco have been the stages since October 2025."
   },
   "offer_page": {
     "title": "Your story, told on A Guy With A Scarf",
@@ -563,7 +569,7 @@
       "name": "SportsPro Media Summit",
       "place": "Meliá Castilla, Madrid",
       "role": "On stage",
-      "what": "Two sessions on 2 December, among them the panel From reach to revenue: what does true DTC look like?",
+      "what": "Two panels moderated on 2 December: From reach to revenue, and Beyond efficiency.",
       "url": "https://www.sportspromedia.com/events/"
     }
   ],
