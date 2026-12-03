@@ -68,9 +68,6 @@
   {# ---------- 2. Services ---------- #}
   <section class="sec first" id="services">
     <div class="shead"><h2>Services</h2><a href="{{ links.linkedin }}">Start on LinkedIn ↗</a></div>
-    <nav class="subnav" aria-label="Services">
-      {% for s in content.services %}<a href="#s{{ loop.index }}">{{ s.name }}</a>{% endfor %}
-    </nav>
     <div class="strip">
       {% for t in content.strip %}
       <a href="{{ t.href }}">{{ pic(t.img, alt="", sizes="(max-width:860px) 50vw, 25vw", pos=t.pos) }}<h3>{{ t.title }}{% if t.href.startswith('http') %}&nbsp;↗{% endif %}</h3><p>{{ t.text }}</p></a>
@@ -160,7 +157,7 @@
         </div>
       </div>
       {% else %}
-      <a class="ch" href="{{ links[c.href] }}"><span class="k">{{ icon(c.icon) }}{{ c.k }}</span><span class="num{% if c.handle %} handle{% endif %}">{{ c.n }}{% if c.unit %}<small>{{ c.unit }}</small>{% endif %}</span><h3>{{ c.title }}</h3><p>{{ c.text }}</p></a>
+      <a class="ch" href="{{ links[c.href] }}"><h3 class="k">{{ icon(c.icon) }}{{ c.k }}</h3><span class="num{% if c.handle %} handle{% endif %}">{{ c.n }}{% if c.unit %}<small>{{ c.unit }}</small>{% endif %}</span><p class="tag">{{ c.title }}</p><p>{{ c.text }}</p></a>
       {% endif %}
       {% endfor %}
     </div>
