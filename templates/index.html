@@ -73,7 +73,7 @@
     </nav>
     <div class="strip">
       {% for t in content.strip %}
-      <a href="{{ t.href }}">{{ pic(t.img, alt="", sizes="(max-width:860px) 50vw, 25vw", pos=t.pos) }}<h3>{{ t.title }}</h3><p>{{ t.text }}</p></a>
+      <a href="{{ t.href }}">{{ pic(t.img, alt="", sizes="(max-width:860px) 50vw, 25vw", pos=t.pos) }}<h3>{{ t.title }}{% if t.href.startswith('http') %}&nbsp;↗{% endif %}</h3><p>{{ t.text }}</p></a>
       {% endfor %}
     </div>
     <ol class="services">
@@ -86,15 +86,17 @@
 
   {# ---------- 3. Work: on stage, then the interactive sport experiences ---------- #}
   <section class="sec" id="work">
-    <div class="shead"><h2>Work</h2><a href="/stage/">The stage record ↗</a></div>
+    <div class="shead"><h2>Work</h2><a href="/stage/">The stage record →</a></div>
     <nav class="subnav" aria-label="Work">
-      <a href="#next">Upcoming</a><a href="#stage">On stage, online and on air</a><a href="#dataviz">Interactive Sport Experiences</a><a href="{{ links.research }}">Research hub ↗</a><a href="{{ links.ytft }}">YouTube Football Tracker ↗</a>
+      {% if events %}<a href="#next">Upcoming</a>{% endif %}<a href="#stage">On stage, online and on air</a><a href="#dataviz">Interactive Sport Experiences</a><a href="{{ links.research }}">Research hub ↗</a><a href="{{ links.ytft }}">YouTube Football Tracker ↗</a>
     </nav>
 
+    {% if events %}
     <div class="sub" id="next">
       <h3 class="subhead">Upcoming</h3>
       {% include "_events.html" %}
     </div>
+    {% endif %}
 
     <div class="sub" id="stage">
       <h3 class="subhead">On stage, online and on air</h3>
@@ -103,7 +105,7 @@
         <figure><a href="/stage/">{{ pic(p.img, alt=p.caption, sizes="(max-width:700px) 68vw, 33vw") }}</a><figcaption>{{ p.caption }}</figcaption></figure>
         {% endfor %}
       </div>
-      <p class="stagelead">{{ content.stage_lead }} <a href="/stage/">The full record ↗</a></p>
+      <p class="stagelead">{{ content.stage_lead }} <a href="/stage/">The full record →</a></p>
       <details class="fold">
         <summary><span>The record, 2025 to 2026</span><i></i></summary>
         {% include "_record.html" %}
@@ -154,7 +156,7 @@
           <h3>{{ c.title }}</h3>
           <p class="sub">{{ c.sub }}</p>
           <p>{{ c.text }}</p>
-          <p class="acts"><a class="btn" href="{{ links[c.href] }}">{{ c.cta }} ↗</a><a class="alt" href="{{ links.course }}">or with the course</a></p>
+          <p class="acts"><a class="btn" href="{{ links[c.href] }}">{{ c.cta }} ↗</a><a class="alt" href="{{ links.course }}">or with the course ↗</a></p>
         </div>
       </div>
       {% else %}

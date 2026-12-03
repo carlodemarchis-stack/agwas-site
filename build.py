@@ -227,6 +227,8 @@ def main():
     env.filters["words"] = lambda n: WORDS[n] if 0 <= int(n) < len(WORDS) else str(n)
     work_by_id = {w["id"]: w for w in CONTENT["work"]}
     env.globals["work_strip"] = [work_by_id[i] for i in CONTENT["work_strip"]]
+    # "Upcoming" lists only events that have not ended; with none left the block hides itself
+    env.globals["events"] = [e for e in CONTENT["events"] if e["until"] >= datetime.date.today().isoformat()]
 
     if not NO_IMAGES:
         derive("hero-portrait")          # referenced by the <picture> source, not through pic()

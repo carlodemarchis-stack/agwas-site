@@ -54,24 +54,24 @@
   },
   "strip": [
     {
-      "href": "/stage/",
+      "href": "#stage",
       "img": "stage-tile",
       "pos": "50% 20%",
-      "title": "On stage, on air, in the room",
+      "title": "On stage, online and on air",
       "text": "Moderator and keynote speaker, eight stages in twelve months; host of Retention Zone and the conversations; advisor to executive teams, founders and boards."
     },
     {
-      "href": "#channels",
+      "href": "#follow",
       "img": "b2b",
       "pos": "left top",
       "title": "Writing and teaching",
       "text": "A weekly newsletter with 5,101 subscribers on LinkedIn, the long form on Substack, a twelve-lesson course and a 200-page book."
     },
     {
-      "href": "#work",
+      "href": "#dataviz",
       "img": "f1",
       "pos": "left top",
-      "title": "Live data experiences",
+      "title": "Interactive Sport Experiences",
       "text": "Ten sports, one card or tower at a time, from official feeds and updated every night. F1, tennis, football, NFL, NBA, NHL and more."
     },
     {
@@ -290,19 +290,19 @@
     },
     {
       "name": "Moderation, live and online",
-      "text": "Panels, round tables, webinars and live podcasts, prepared like an interview and run to time. <b>Eight stages and five online formats in the last twelve months.</b>"
+      "text": "Panels, round tables, webinars and live podcasts, prepared like an interview and run to time. <b>Eight stages and five online formats in the last twelve months.</b> <a class=\"u\" href=\"#stage\">The stage record →</a>"
     },
     {
       "name": "Keynotes and talks",
-      "text": "Streaming economics, AI in production, selling technology to sport. SportsPro, SportsInnovation, SVG Europe, Festival della Serie A, SPORTEL."
+      "text": "Streaming economics, AI in production, selling technology to sport. SportsPro, SportsInnovation, SVG Europe, Festival della Serie A, SPORTEL. <a class=\"u\" href=\"#stage\">The stage record →</a>"
     },
     {
       "name": "Courses and the book",
-      "text": "<b>Becoming a Better B2B Tech Vendor in Sports and Media</b>: twelve video lessons and a 200-page companion book, <i>10 Things to Consider</i>, <a class=\"u\" href=\"https://www.amazon.it/dp/B0GP66Q1ZK\">on Amazon ↗</a>."
+      "text": "<b>Becoming a Better B2B Tech Vendor in Sports and Media</b>: <a class=\"u\" href=\"https://b2b.aguywithascarf.com/\">twelve video lessons ↗</a> and a 200-page companion book, <i>10 Things to Consider</i>, <a class=\"u\" href=\"https://www.amazon.it/dp/B0GP66Q1ZK\">on Amazon ↗</a>."
     },
     {
       "name": "Data experiences",
-      "text": "Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product."
+      "text": "Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product. <a class=\"u\" href=\"#dataviz\">The ten experiences →</a>"
     }
   ],
   "availability": [
@@ -377,7 +377,6 @@
       "icon": "spotify",
       "k": "Podcast",
       "n": "Spotify",
-      "unit": "and Apple",
       "handle": true,
       "title": "A guy with a scarf, audio",
       "text": "The conversations and Retention Zone as a podcast, for the commute and the gym."
@@ -560,6 +559,7 @@
   "events": [
     {
       "date": "10 and 11 November 2026",
+      "until": "2026-11-11",
       "name": "SFS, Social Football Summit",
       "place": "Allianz Stadium, Turin",
       "role": "Attending",
@@ -567,6 +567,7 @@
     },
     {
       "date": "11 November 2026",
+      "until": "2026-11-11",
       "name": "Streaming Media Connect",
       "place": "Online",
       "role": "On the panel",
@@ -575,6 +576,7 @@
     },
     {
       "date": "2 and 3 December 2026",
+      "until": "2026-12-03",
       "name": "SportsPro Media Summit",
       "place": "Meliá Castilla, Madrid",
       "role": "Attending",
