@@ -221,6 +221,8 @@ img{display:block;max-width:100%;height:auto}
 
 /* upcoming */
 .next{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+/* straight under a section head the head's rule is the list's top rule: one line, not two */
+.shead+.next{border-top:0;margin-top:calc(0px - clamp(24px,4vh,40px))}
 .next li{display:grid;grid-template-columns:190px 110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45;align-items:baseline}
 .next .d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .next .r{font-weight:500}
