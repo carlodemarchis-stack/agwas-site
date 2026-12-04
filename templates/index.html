@@ -80,20 +80,16 @@
     </ol>
     <div class="avail">{% for a in content.availability %}<span>{{ a }}</span>{% endfor %}</div>
   </section>
+</div>
 
-  {# ---------- 3. Work: on stage, then the interactive sport experiences ---------- #}
+{# ---------- 3. Work, on its own ground: on stage, then the interactive sport experiences ---------- #}
+<div class="band">
+<div class="wrap">
   <section class="sec" id="work">
     <div class="shead"><h2>Work</h2><a href="/stage/">The stage record →</a></div>
     <nav class="subnav" aria-label="Work">
-      {% if events %}<a href="#next">Upcoming</a>{% endif %}<a href="#stage">On stage, online and on air</a><a href="#dataviz">Interactive Sport Experiences</a><a href="{{ links.research }}">Research hub ↗</a><a href="{{ links.ytft }}">YouTube Football Tracker ↗</a>
+      <a href="#stage">On stage, online and on air</a><a href="#dataviz">Interactive Sport Experiences</a><a href="{{ links.research }}">Research hub ↗</a><a href="{{ links.ytft }}">YouTube Football Tracker ↗</a>
     </nav>
-
-    {% if events %}
-    <div class="sub" id="next">
-      <h3 class="subhead">Upcoming</h3>
-      {% include "_events.html" %}
-    </div>
-    {% endif %}
 
     <div class="sub" id="stage">
       <h3 class="subhead">On stage, online and on air</h3>
@@ -103,6 +99,12 @@
         {% endfor %}
       </div>
       <p class="stagelead">{{ content.stage_lead }} <a href="/stage/">The full record →</a></p>
+      {% if events %}
+      <div class="upnext" id="next">
+        <h4>Upcoming</h4>
+        {% include "_events.html" %}
+      </div>
+      {% endif %}
       <details class="fold">
         <summary><span>The record, 2025 to 2026</span><i></i></summary>
         {% include "_record.html" %}
@@ -127,7 +129,10 @@
       </details>
     </div>
   </section>
+</div>
+</div>
 
+<div class="wrap">
   {# ---------- 4. Follow me, contact included ---------- #}
   <section class="sec" id="follow">
     <div class="shead"><h2>Follow me</h2><a href="{{ links.linkedin }}">Message me on LinkedIn ↗</a></div>

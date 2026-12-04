@@ -39,7 +39,8 @@ git add -A && git commit -m "content: …" && git push
 - Stage record: `content.json` → `stages` (live) and `air` (hosted formats). The home page folds it
   behind a toggle; `/stage/` shows it in full.
 - Upcoming: `content.json` → `events`, kept by hand. Each event carries `until` (its last day, ISO); the
-  build lists only events that have not ended, and hides the block and its menu entry when none is left.
+  build lists only events that have not ended, inside the stage block of Work on the home page and as a
+  section on `/stage/`, and shows nothing when none is left.
 - Links: the four tiles and the service rows jump to sections of the home page; `→` marks a link to
   another page of this site, `↗` a link that leaves it. Cards and the footer lists carry no arrow.
 - Vendor offer: `/offer/` is the two-page PDF rebuilt as a page inside the site's nav and footer: the PDF's

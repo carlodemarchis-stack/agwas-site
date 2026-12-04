@@ -85,7 +85,14 @@ img{display:block;max-width:100%;height:auto}
 .subnav a{border-bottom:1px solid transparent;padding-bottom:1px;white-space:nowrap}
 .subnav a:hover{color:var(--ink);border-color:var(--ink)}
 @media (max-width:700px){.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:0 var(--gut) 4px}.subnav::-webkit-scrollbar{display:none}}
-.sub+.sub{margin-top:clamp(44px,7vh,80px)}
+.sub+.sub{margin-top:clamp(40px,6vh,68px);padding-top:clamp(36px,5vh,56px);border-top:1px solid var(--line)}
+.sub .subhead{font-weight:500;font-size:clamp(21px,2vw,27px)}
+/* Work sits on its own ground, so Services, Work and Follow me read as three chapters */
+.band{--line:#dadada;margin-top:clamp(64px,10vh,120px);padding-bottom:clamp(56px,9vh,104px);background:#f5f5f4}
+.band .sec{padding-top:clamp(52px,8vh,96px)}
+/* what is coming up, inside the stage block it belongs to */
+.upnext{margin:clamp(20px,3vh,30px) 0 clamp(18px,3vh,26px)}
+.upnext h4{margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .subhead{margin:0 0 clamp(16px,2.5vh,24px);font-weight:400;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:var(--ink)}
 .services li{scroll-margin-top:24px}
 .sub{scroll-margin-top:24px}
@@ -138,8 +145,11 @@ img{display:block;max-width:100%;height:auto}
 .stagelead a{border-bottom:1px solid var(--ink)}
 
 /* the fold */
-.fold{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:16px;font-weight:500}
+/* the fold opens from a button, so it reads as something to press */
+.fold summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:10px 16px;border:1px solid var(--ink);border-radius:3px;font-size:15.5px;font-weight:500}
+.fold summary:hover{background:var(--ink);color:#fff}
+.fold summary:hover i::before,.fold summary:hover i::after{background:#fff}
+.fold[open] summary{margin-bottom:14px}
 .fold summary::-webkit-details-marker{display:none}
 .fold summary i{width:14px;height:14px;position:relative;flex:none}
 .fold summary i::before,.fold summary i::after{content:"";position:absolute;background:var(--ink);left:0;top:6px;width:14px;height:1.5px}
