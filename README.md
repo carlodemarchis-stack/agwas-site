@@ -41,6 +41,9 @@ git add -A && git commit -m "content: …" && git push
 - Upcoming: `content.json` → `events`, kept by hand. Each event carries `until` (its last day, ISO); the
   build lists only events that have not ended, inside the stage block of Work on the home page and as a
   section on `/stage/`, and shows nothing when none is left.
+- About opens short: the title, `feature.text` as the brief intro and a Read more button. The longer story
+  (`about.paras`, the Now/Before/Also lines, the scarf) and the small portrait come with Read more. On wide
+  screens a LinkedIn Top Voice card sits beside it (`about.linkedin_card`, numbers from `site.json`).
 - Calls to action: the labels live in `content.json` → `cta` (the hero's two buttons, the block that closes
   Services, the footer). One label for the contact link everywhere; `/stage/` alone keeps "Book a moderator".
   The email address is `links.email` in `site.json`.

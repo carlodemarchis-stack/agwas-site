@@ -50,7 +50,7 @@
   ],
   "feature": {
     "title": "Thirty-five years on the vendor side of sports and media technology.",
-    "text": "Olympics, FIFA World Cups, UEFA, the NFL and Formula 1, from the first web team at <b>Deltatre</b> in 1995 to Chief Product &amp; Marketing Officer and Group Chief Evangelist. Since 2023 I advise executive teams, founders and boards on streaming, retention, monetisation and the practical impact of AI. <b>A Guy with a Scarf</b> is where the ideas get tested in public: a weekly newsletter, recorded conversations, published research, a course, and ten live data experiences built from official feeds. LinkedIn Top Voice."
+    "text": "Olympics, FIFA World Cups, UEFA, the NFL and Formula 1, from the first web team at <b>Deltatre</b> in 1995 to Chief Product &amp; Marketing Officer and Group Chief Evangelist. Since 2023 I advise executive teams, founders and boards on streaming, retention, monetisation and the practical impact of AI."
   },
   "strip": [
     {
@@ -317,8 +317,17 @@
     "Selective by design"
   ],
   "about": {
+    "more": "Read more",
+    "linkedin_card": {
+      "badge": "Top Voice",
+      "title": "LinkedIn Top Voice",
+      "text": "Streaming, live sport and the business of media technology, most days.",
+      "follow": "Follow me on LinkedIn",
+      "newsletter": "Subscribe to the newsletter"
+    },
     "big": "I work at the intersection of sports, media and technology, helping leaders through the moments where strategy, product and business model collide.",
     "paras": [
+      "<b>A Guy with a Scarf</b> is where the ideas get tested in public: a weekly newsletter, recorded conversations, published research, a course, and ten live data experiences built from official feeds. LinkedIn Top Voice.",
       "Most of my professional life has been spent on the vendor side, long enough to have seen several cycles repeat themselves with different labels and similar outcomes. The view is pragmatic: innovation grounded in execution, not theory.",
       "I advise companies in this industry, Dolby OptiView and Mercury Intermedia among them, so read the writing as interested rather than neutral. The data experiences I build myself, in the evenings. The scarf is real."
     ],

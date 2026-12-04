@@ -48,19 +48,34 @@
       <div>
         <h2>{{ content.feature.title }}</h2>
         <p>{{ content.feature.text|safe_html }}</p>
-        {% for p in content.about.paras %}<p>{{ p }}</p>{% endfor %}
-        <div class="meta">
-          {% for k, v in content.about.meta %}<b>{{ k }}</b><span>{{ v|safe_html }}</span>{% endfor %}
-        </div>
-        <div class="scarf">
-          <h3>{{ content.about.scarf.title }}</h3>
-          <p>{{ content.about.scarf.text }}</p>
-        </div>
+        {# About opens short: the title and a brief intro. The longer story, and the portrait, come with Read more #}
+        <details class="fold more">
+          <summary><span>{{ content.about.more }}</span><i></i></summary>
+          {% for p in content.about.paras %}<p>{{ p|safe_html }}</p>{% endfor %}
+          <div class="meta">
+            {% for k, v in content.about.meta %}<b>{{ k }}</b><span>{{ v|safe_html }}</span>{% endfor %}
+          </div>
+          <div class="scarf">
+            <h3>{{ content.about.scarf.title }}</h3>
+            <p>{{ content.about.scarf.text }}</p>
+          </div>
+        </details>
       </div>
-      <figure>
-        {{ pic("portrait", alt="Carlo De Marchis", sizes="(max-width:860px) 100vw, 38vw") }}
-        <figcaption>{{ site.person }}. <a href="{{ links.linkedin }}">LinkedIn ↗</a></figcaption>
-      </figure>
+      <div class="aboutside">
+        {# wide screens only: LinkedIn's own blue and logo, a gold Top Voice badge #}
+        {% set lc = content.about.linkedin_card %}
+        <aside class="lnk" aria-label="{{ lc.title }}">
+          <div class="lnk-top"><span class="bug">{{ icon("linkedin") }}</span><span class="chip">{{ lc.badge }}</span></div>
+          <h3>{{ lc.title }}</h3>
+          <p class="nums"><span><b>{{ numbers.linkedin_followers }}</b> followers</span><span><b>{{ numbers.newsletter_subscribers }}</b> newsletter subscribers</span></p>
+          <p>{{ lc.text }}</p>
+          <p class="acts"><a class="lbtn" href="{{ links.linkedin }}">{{ lc.follow }}&nbsp;↗</a><a class="llink" href="{{ links.linkedin_newsletter }}">{{ lc.newsletter }}&nbsp;↗</a></p>
+        </aside>
+        <figure>
+          {{ pic("portrait", alt="Carlo De Marchis", sizes="(max-width:860px) 100vw, 38vw") }}
+          <figcaption>{{ site.person }}. <a href="{{ links.linkedin }}">LinkedIn ↗</a></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>

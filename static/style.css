@@ -108,9 +108,38 @@ img{display:block;max-width:100%;height:auto}
 .aboutgrid .meta{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:14.5px;color:var(--dark-mute)}
 .aboutgrid .meta b{color:var(--dark-ink);font-weight:500}
 .aboutgrid figure{margin:0}
+.aboutgrid .more{margin-top:22px}
+.aboutgrid .more>p{margin-top:14px}
+.aboutgrid .more>summary{border-color:#fff;color:#fff}
+.aboutgrid .more>summary i::before,.aboutgrid .more>summary i::after{background:#fff}
+.aboutgrid .more>summary:hover{background:#fff;color:#111}
+.aboutgrid .more>summary:hover i::before,.aboutgrid .more>summary:hover i::after{background:#111}
+.aboutgrid .more[open]>summary{margin-bottom:8px}
+/* the portrait is small and belongs to the longer story: it shows once Read more is open */
+.aboutside figure{max-width:300px;margin-top:clamp(24px,3.5vw,40px)}
+@supports selector(:has(a)){.aboutgrid:not(:has(.more[open])) .aboutside figure{display:none}}
+/* the LinkedIn card under the portrait: LinkedIn's blue and logo, a gold Top Voice badge */
+.lnk{padding:clamp(20px,2vw,28px);border-radius:8px;background:#fff;color:#111}
+.lnk-top{display:flex;align-items:center;justify-content:space-between}
+.lnk .bug{display:block;width:40px;height:40px;color:#0A66C2}
+.lnk .bug svg{display:block;width:100%;height:100%}
+.lnk .chip{padding:4px 10px;border-radius:999px;background:#F5C75D;color:#3d2c00;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.lnk h3{margin:16px 0 10px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.aboutgrid .lnk p{margin:0;font-size:15px;line-height:1.45;color:#454545}
+.aboutgrid .lnk .nums{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:10px;color:#111}
+.aboutgrid .lnk .nums b{font-weight:600;color:#111}
+.aboutgrid .lnk .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.lnk .lbtn{display:inline-block;padding:10px 18px;border-radius:999px;background:#0A66C2;color:#fff;font-size:15px;font-weight:600;transition:background .2s}
+.lnk .lbtn:hover{background:#004182}
+.lnk .llink{color:#0A66C2;font-size:14.5px;font-weight:500}
+.lnk .llink:hover{text-decoration:underline}
 .aboutgrid figcaption{margin-top:10px;font-size:13.5px;color:var(--dark-mute)}
 .aboutgrid figcaption a{border-bottom:1px solid var(--dark-mute)}
-@media (max-width:860px){.aboutgrid{grid-template-columns:1fr}.aboutgrid figure{max-width:420px}}
+@media (max-width:860px){
+  .aboutgrid{grid-template-columns:1fr}
+  .lnk{display:none}
+  .aboutside figure{max-width:260px;margin-top:0}
+}
 
 .sub+.sub{margin-top:clamp(40px,6vh,68px);padding-top:clamp(36px,5vh,56px);border-top:1px solid var(--line)}
 .sub .subhead{font-weight:500;font-size:clamp(21px,2vw,27px)}
