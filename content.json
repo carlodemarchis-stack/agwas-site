@@ -313,8 +313,7 @@
   ],
   "availability": [
     "Remote or in person, Turin",
-    "Selective by design",
-    "Write on LinkedIn to start"
+    "Selective by design"
   ],
   "about": {
     "big": "I work at the intersection of sports, media and technology, helping leaders through the moments where strategy, product and business model collide.",
@@ -573,7 +572,13 @@
       "url": "https://www.sportspromedia.com/events/"
     }
   ],
-  "follow_lead": "Every channel, every platform. To get in touch, LinkedIn is the door: a message there reaches me the same day.",
+  "follow_lead": "Every channel, every platform. To get in touch, <a href=\"{linkedin}\">message me on LinkedIn ↗</a> or <a href=\"{email}\">email me</a>.",
+  "cta": {
+    "offer": "See what I offer",
+    "contact": "Message me on LinkedIn",
+    "email": "Email me",
+    "line": "Tell me what you are working on, and I will tell you if I can help."
+  },
   "brand": {
     "title": "Brand guidelines",
     "intro": "One person, one name, one mark. This page is for anyone who puts them on something: a conference slide, a partner page, a post, a credit line. It says what the mark is, which colours it uses, how the name is written, and what not to do. Everything on it can be downloaded below.",

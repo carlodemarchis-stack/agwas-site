@@ -19,6 +19,7 @@
       </p>
       <p class="answer"><span class="bar" id="answer"><b>{{ content.picker.who[content.picker.tour[0][0]] }}</b> On {{ content.picker.what[content.picker.tour[0][1]] }}.</span></p>
       <p class="who"><span class="bar">{{ content.byline[0] }}</span><br class="lb"><span class="bar">{{ content.byline[1] }}</span></p>
+      <p class="heroacts"><a class="hbtn" href="#services">{{ content.cta.offer }}</a><a class="hbtn alt" href="{{ links.linkedin }}">{{ content.cta.contact }}&nbsp;↗</a></p>
     </header>
   </div>
 </div>
@@ -67,7 +68,7 @@
 <div class="wrap">
   {# ---------- 2. Services ---------- #}
   <section class="sec first" id="services">
-    <div class="shead"><h2>Services</h2><a href="{{ links.linkedin }}">Start on LinkedIn ↗</a></div>
+    <div class="shead"><h2>Services</h2><a href="{{ links.linkedin }}">{{ content.cta.contact }} ↗</a></div>
     <div class="strip">
       {% for t in content.strip %}
       <a href="{{ t.href }}">{{ pic(t.img, alt="", sizes="(max-width:860px) 50vw, 25vw", pos=t.pos) }}<h3>{{ t.title }}{% if t.href.startswith('http') %}&nbsp;↗{% endif %}</h3><p>{{ t.text }}</p></a>
@@ -78,7 +79,11 @@
       <li id="s{{ loop.index }}"><span class="i">{{ "%02d"|format(loop.index) }}</span><h3>{{ s.name }}</h3><p>{{ s.text|safe_html }}</p></li>
       {% endfor %}
     </ol>
-    <div class="avail">{% for a in content.availability %}<span>{{ a }}</span>{% endfor %}</div>
+    <div class="cta">
+      <p>{{ content.cta.line }}</p>
+      <p class="acts"><a class="btn" href="{{ links.linkedin }}">{{ content.cta.contact }}&nbsp;↗</a><a class="btn ghost" href="{{ links.email }}">{{ content.cta.email }}</a></p>
+      <div class="avail">{% for a in content.availability %}<span>{{ a }}</span>{% endfor %}</div>
+    </div>
   </section>
 </div>
 
@@ -135,8 +140,8 @@
 <div class="wrap">
   {# ---------- 4. Follow me, contact included ---------- #}
   <section class="sec" id="follow">
-    <div class="shead"><h2>Follow me</h2><a href="{{ links.linkedin }}">Message me on LinkedIn ↗</a></div>
-    <p class="stagelead">{{ content.follow_lead }}</p>
+    <div class="shead"><h2>Follow me</h2><a href="{{ links.linkedin }}">{{ content.cta.contact }} ↗</a></div>
+    <p class="stagelead">{{ content.follow_lead|replace("{linkedin}", links.linkedin)|replace("{email}", links.email)|safe_html }}</p>
     {% if posts %}
     <div class="latest">
       <h3 class="subhead">Latest from the newsletter</h3>

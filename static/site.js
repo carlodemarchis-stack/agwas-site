@@ -74,3 +74,33 @@ document.addEventListener('click', function (e) {
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   start();
 })();
+
+/* arrows get a span so they can nudge on hover; blocks below the first screen rise in once.
+   Nothing is hidden unless this runs, and nothing moves for people who asked for less motion. */
+(function () {
+  document.querySelectorAll('a').forEach(function (a) {
+    var n = a.lastChild;
+    if (!n || n.nodeType !== 3) return;
+    var m = n.nodeValue.match(/^([\s\S]*?)(\S*)[\s\u00a0]*([\u2197\u2192])\s*$/); if (!m) return;
+    n.nodeValue = m[1];
+    var w = document.createElement('span'); w.className = 'nw'; w.textContent = m[2] ? m[2] + '\u00a0' : '';   /* the arrow stays with its word */
+    var s = document.createElement('span'); s.className = 'arr ' + (m[3] === '\u2197' ? 'ne' : 'e'); s.textContent = m[3];
+    w.appendChild(s); a.appendChild(w);
+  });
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '100000px 0px -8% 0px' });   /* anything already above the screen counts as seen */
+  var groups = ['.shead', '.strip a', '.services li', '.cta', '.sub > .subhead', '.stagerow', '.stagelead', '.upnext', '.fold', '.latest', '.ch', 'footer'];
+  groups.forEach(function (sel) {
+    var k = 0, lastTop = null;
+    document.querySelectorAll(sel).forEach(function (el) {
+      var top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight) return;            /* already on screen at load: leave it alone */
+      k = (lastTop !== null && Math.abs(top - lastTop) < 4) ? k + 1 : 0; lastTop = top;   /* stagger a row */
+      el.style.setProperty('--d', Math.min(k, 5) * 0.07 + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+  });
+})();
