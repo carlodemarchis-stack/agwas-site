@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stats · A Guy With A Scarf</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Hidden page: not linked, not in the sitemap, no Umami tag (it must not count itself).
+     Reads the self-hosted Umami API at m.aguywithascarf.com with your Umami login. -->
+<style>
+@font-face{font-family:"Inter";src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  --bg:#fff;--ink:#111;--text:#454545;--mute:#6f6f6f;--faint:#a3a3a3;--line:#e9e9e9;--grid:#efefef;
+  --tile:#f6f6f5;--hover:#f3f6fc;--mark:#2D6FD2;--mark-soft:#2D6FD24d;--avg:#111;--wkend:#f7f7f6;
+  --up:#1d7a46;--down:#c23a22;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141414;--ink:#f4f4f4;--text:#cfcfcf;--mute:#a8a8a8;--faint:#6c6c6c;--line:#2a2a2a;--grid:#232323;
+  --tile:#1c1c1c;--hover:#1b2230;--mark:#5B92E5;--mark-soft:#5B92E559;--avg:#f4f4f4;--wkend:#191919;
+  --up:#4cc283;--down:#ef7a63;
+}}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-feature-settings:"tnum"}
+main{max-width:1120px;margin:0 auto;padding:28px clamp(16px,3vw,36px) 64px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.top h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+.top h1 span{color:var(--mute);font-weight:400}
+.seg{display:flex;background:var(--tile);border-radius:999px;padding:3px;margin-left:auto}
+.seg button{padding:6px 14px;border-radius:999px;font-size:13.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0002}
+.meta{font-size:12.5px;color:var(--mute);display:flex;gap:12px;align-items:center}
+.meta button{text-decoration:underline;text-underline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--tile);border-radius:14px;padding:16px 18px 15px;text-align:left;position:relative;border:2px solid transparent}
+.kpi.pick{cursor:pointer}
+.kpi.pick:hover{border-color:var(--line)}
+.kpi[aria-pressed=true]{border-color:var(--mark)}
+.kpi .l{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.kpi .l i{font-style:normal;font-size:11.5px;color:var(--faint)}
+.kpi[aria-pressed=true] .l i{color:var(--mark)}
+.kpi .v{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 2px}
+.d{font-size:12.5px;font-weight:600;white-space:nowrap}
+.d.up{color:var(--up)}.d.down{color:var(--down)}.d.flat{color:var(--mute);font-weight:400}
+.d small{font-weight:400;color:var(--mute)}
+.chart{margin:26px 0 8px}
+.chart-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chart-h h2{font-size:15px;margin:0;font-weight:600}
+.chip{font-size:12.5px;background:var(--tile);border-radius:999px;padding:3px 10px 3px 12px;display:none}
+.chip.on{display:inline-flex;gap:6px;align-items:center}
+.chip button{color:var(--mute);font-size:14px;line-height:1}
+.legend{margin-left:auto;display:flex;gap:14px;font-size:12.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--mark)}
+.legend b.ln{height:2px;width:14px;border-radius:1px;background:var(--avg)}
+#plot{position:relative;height:250px}
+#plot svg{display:block;width:100%;height:100%;overflow:visible}
+.ax{font-size:11.5px;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.4;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);transition:opacity .08s;z-index:2}
+.tip b{font-size:15px}
+.tip .s{opacity:.7;font-size:11.5px;margin-top:3px}
+.note{font-size:12px;color:var(--faint);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:30px}
+th{font-size:12px;font-weight:500;color:var(--mute);text-align:right;padding:0 10px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--hover)}
+tbody tr.sel{background:var(--hover);box-shadow:inset 3px 0 0 var(--mark)}
+tbody tr.zero{color:var(--faint)}
+td .n{font-weight:600}
+td .dom{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
+td.sp{width:150px;padding-top:4px;padding-bottom:4px}
+td.sp svg{display:block;width:140px;height:28px;margin-left:auto}
+.share{display:inline-block;height:6px;border-radius:3px;background:var(--mark-soft);vertical-align:middle;margin-right:8px}
+.login{max-width:340px;margin:16vh auto 0}
+.login h1{font-size:20px;margin:0 0 4px}
+.login p{color:var(--mute);margin:0 0 20px;font-size:14px}
+.login input{display:block;width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.login button{width:100%;background:var(--ink);color:var(--bg);border-radius:10px;padding:11px;font-weight:600}
+.err{color:var(--down);font-size:13.5px;min-height:20px;margin-top:8px}
+.loading{color:var(--mute);font-size:14px;padding:60px 0;text-align:center}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:27px}
+  .seg{margin-left:0}
+  td.sp,th.sp,.c-vis{display:none}
+  #plot{height:210px}
+}
+</style>
+</head>
+<body>
+<main>
+  <form class="login" id="login" hidden>
+    <h1>Stats</h1>
+    <p>Sign in with your Umami account.</p>
+    <input name="username" autocomplete="username" placeholder="Username" required>
+    <input name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button type="submit">Sign in</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="top">
+      <h1>Stats <span>· all sites</span></h1>
+      <div class="seg" id="range">
+        <button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button>
+      </div>
+      <div class="meta"><span id="upd"></span><button id="refresh">Refresh</button><button id="out">Sign out</button></div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="chart">
+      <div class="chart-h">
+        <h2 id="ctitle">Visitors per day</h2>
+        <span class="chip" id="focus"><span id="fname"></span><button id="fclear" aria-label="Show all sites">×</button></span>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="plot"></div>
+      <p class="note" id="cnote"></p>
+    </section>
+
+    <table>
+      <thead><tr><th>Site</th><th class="sp" id="sph">Trend</th><th class="c-vis">Visitors</th><th>Pageviews</th><th>vs previous</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Each site counts its own visitors, so the all-sites visitor total counts someone who opens three sites three times. Visits and pageviews add up exactly. Click a row to see that site alone.</p>
+  </div>
+
+  <div class="loading" id="loading" hidden></div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const API = 'https://m.aguywithascarf.com/api';
+const TOKEN_KEY = 'agwas-stats-token', RANGE_KEY = 'agwas-stats-range';
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const $ = id => document.getElementById(id);
+
+const state = {
+  token: localStorage.getItem(TOKEN_KEY),
+  days: +(localStorage.getItem(RANGE_KEY) || 30),
+  metric: 'visitors',            // which daily series the chart and sparklines show
+  focus: null,                   // website id, or null for all sites
+  cache: {},                     // days -> loaded data
+};
+
+/* ---------------------------------------------------------------- API */
+class AuthError extends Error {}
+async function api(path) {
+  const r = await fetch(API + path, { headers: { Authorization: 'Bearer ' + state.token } });
+  if (r.status === 401) throw new AuthError();
+  if (!r.ok) throw new Error(r.status + ' ' + path);
+  return r.json();
+}
+
+// a few requests at a time: every request opens a database connection on a shared, small pool
+async function pool(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => {
+    while (i < items.length) { const k = i++; await fn(items[k], k); }
+  }));
+}
+
+const dayKey = d => d.toLocaleDateString('en-CA');           // YYYY-MM-DD in local time
+function dayList(n) {
+  const out = [], d = new Date(); d.setHours(12, 0, 0, 0);
+  for (let k = n - 1; k >= 0; k--) { const x = new Date(d); x.setDate(d.getDate() - k); out.push(dayKey(x)); }
+  return out;
+}
+
+async function load(days) {
+  if (state.cache[days]) return state.cache[days];
+  const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+  const q = `startAt=${start.getTime()}&endAt=${Date.now()}`;
+  const list = await api('/websites?pageSize=200');
+  const sites = (list.data || list).map(w => ({ id: w.id, name: w.name, domain: w.domain }));
+  // "Today" is drawn by hour, every other range by day
+  const hourly = days === 1, unit = hourly ? 'hour' : 'day';
+  const keys = hourly ? Array.from({ length: 24 }, (_, h) => dayKey(new Date()) + ' ' + String(h).padStart(2, '0')) : dayList(days);
+  const kl = hourly ? 13 : 10;
+  let done = 0;
+  await pool(sites, 3, async s => {
+    const [st, pv] = await Promise.all([
+      api(`/websites/${s.id}/stats?${q}`),
+      api(`/websites/${s.id}/pageviews?${q}&unit=${unit}&timezone=${encodeURIComponent(TZ)}`),
+    ]);
+    s.stats = st;
+    const byDay = arr => { const m = Object.fromEntries(keys.map(k => [k, 0])); for (const p of arr || []) { const k = String(p.x).replace('T', ' ').slice(0, kl); if (k in m) m[k] += +p.y; } return keys.map(k => m[k]); };
+    s.daily = { pageviews: byDay(pv.pageviews), visitors: byDay(pv.sessions) };
+    $('loading').textContent = `Loading ${++done} of ${sites.length} sites…`;
+  });
+  const data = { days, keys, hourly, sites, at: new Date() };
+  state.cache[days] = data;
+  return data;
+}
+
+/* ---------------------------------------------------------------- format */
+const nf = new Intl.NumberFormat('en-GB');
+const fmt = v => v >= 100000 ? new Intl.NumberFormat('en-GB', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : nf.format(Math.round(v));
+const dur = s => { s = Math.round(s); if (!s) return '0s'; const m = Math.floor(s / 60); return m ? `${m}m ${String(s % 60).padStart(2, '0')}s` : `${s}s`; };
+function delta(v, p, cls = 'd') {
+  if (!p && !v) return `<span class="${cls} flat">–</span>`;
+  if (!p) return `<span class="${cls} up">new</span>`;
+  const pct = (v - p) / p * 100, r = Math.round(pct);
+  if (r === 0) return `<span class="${cls} flat">±0%</span>`;
+  return `<span class="${cls} ${r > 0 ? 'up' : 'down'}">${r > 0 ? '▲' : '▼'} ${Math.abs(r)}%</span>`;
+}
+const dLabel = (k, opt) => new Date(k + 'T12:00:00').toLocaleDateString('en-GB', opt);
+
+/* ---------------------------------------------------------------- render */
+function sum(sites, key, which) { return sites.reduce((a, s) => a + (s.stats[key]?.[which] || 0), 0); }
+
+function render() {
+  const D = state.cache[state.days]; if (!D) return;
+  const sites = state.focus ? D.sites.filter(s => s.id === state.focus) : D.sites;
+  const focused = state.focus && sites[0];
+
+  // KPI tiles
+  const tot = k => [sum(sites, k, 'value'), sum(sites, k, 'prev')];
+  const [vi, viP] = tot('visitors'), [vs, vsP] = tot('visits'), [pv, pvP] = tot('pageviews'), [tt, ttP] = tot('totaltime');
+  const avg = vs ? tt / vs : 0, avgP = vsP ? ttP / vsP : 0;
+  const prevName = state.days === 1 ? 'yesterday, same time' : `previous ${state.days} days`;
+  const tile = (label, v, p, show, metric) => `
+    <${metric ? 'button' : 'div'} class="kpi${metric ? ' pick' : ''}" ${metric ? `data-m="${metric}" aria-pressed="${state.metric === metric}"` : ''}>
+      <div class="l">${label}${metric ? '<i>chart</i>' : ''}</div>
+      <div class="v">${show(v)}</div>
+      ${delta(v, p)} <span class="d"><small>vs ${prevName}</small></span>
+    </${metric ? 'button' : 'div'}>`;
+  $('kpis').innerHTML = tile('Visitors', vi, viP, fmt, 'visitors') + tile('Pageviews', pv, pvP, fmt, 'pageviews')
+    + tile('Visits', vs, vsP, fmt) + tile('Avg visit', avg, avgP, dur);
+
+  // focus chip + titles
+  $('focus').classList.toggle('on', !!focused);
+  $('fname').textContent = focused ? focused.name : '';
+  document.querySelector('.top h1 span').textContent = focused ? '· ' + focused.name : '· all sites';
+  const mName = state.metric === 'visitors' ? 'Visitors' : 'Pageviews';
+  $('ctitle').textContent = D.hourly ? `${mName} by hour, today` : `${mName} per day`;
+  $('sph').textContent = mName + ' trend';
+  $('upd').textContent = 'Updated ' + D.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  // daily series
+  const series = D.keys.map((_, i) => sites.reduce((a, s) => a + s.daily[state.metric][i], 0));
+  drawChart(D.keys, series, sites, D.hourly);
+
+  // rows: every site, sorted by the chart metric
+  const rows = [...D.sites].sort((a, b) => b.stats[state.metric].value - a.stats[state.metric].value || a.name.localeCompare(b.name));
+  const maxPv = Math.max(1, ...rows.map(s => s.stats.pageviews.value));
+  $('rows').innerHTML = rows.map(s => {
+    const st = s.stats, z = !st.pageviews.value;
+    return `<tr data-id="${s.id}" class="${z ? 'zero' : ''}${s.id === state.focus ? ' sel' : ''}">
+      <td><span class="n">${esc(s.name)}</span><span class="dom">${esc(s.domain || '')}</span></td>
+      <td class="sp">${spark(s.daily[state.metric])}</td>
+      <td class="c-vis">${fmt(st.visitors.value)}</td>
+      <td><span class="share" style="width:${Math.round(st.pageviews.value / maxPv * 60)}px"></span>${fmt(st.pageviews.value)}</td>
+      <td>${delta(st.pageviews.value, st.pageviews.prev)}</td></tr>`;
+  }).join('');
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function spark(vals) {
+  const W = 140, H = 28, max = Math.max(1, ...vals), n = vals.length;
+  const pts = vals.map((v, i) => `${(i / (n - 1) * (W - 4) + 2).toFixed(1)},${(H - 3 - v / max * (H - 6)).toFixed(1)}`);
+  const last = pts[pts.length - 1].split(',');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <polyline points="${pts.join(' ')}" fill="none" stroke="var(--mark)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="var(--mark)"/></svg>`;
+}
+
+// axis top = 4 round steps (1, 2, 2.5, 5 × 10^n), so every gridline label is a whole, round number
+function niceMax(v) {
+  const raw = Math.max(v, 4) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 && p >= 10 ? 2.5 : f <= 5 ? 5 : 10) * p * 4;
+}
+
+function drawChart(keys, vals, sites, hourly) {
+  const el = $('plot'), W = el.clientWidth, H = el.clientHeight;
+  const L = 40, R = 6, T = 8, B = 26, iw = W - L - R, ih = H - T - B;
+  const n = keys.length, now = new Date();
+  const today = hourly ? dayKey(now) + ' ' + String(now.getHours()).padStart(2, '0') : dayKey(now);
+  const nowIdx = keys.indexOf(today);
+  const yMax = niceMax(Math.max(...vals, 1)), y = v => T + ih - v / yMax * ih;
+  const slot = iw / n, bw = Math.max(2, Math.min(slot * (n > 40 ? 0.72 : 0.62), 46));
+  let s = '';
+
+  // weekend bands (behind everything), only where days are wide enough to read
+  if (!hourly) keys.forEach((k, i) => {
+    const wd = new Date(k + 'T12:00:00').getDay();
+    if (wd === 0 || wd === 6) s += `<rect x="${L + i * slot}" y="${T}" width="${slot}" height="${ih}" fill="var(--wkend)"/>`;
+  });
+  // grid + y labels
+  for (let g = 0; g <= 4; g++) {
+    const v = yMax / 4 * g, yy = y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${g ? 'var(--grid)' : 'var(--line)'}"/>`;
+    s += `<text class="ax" x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(v)}</text>`;
+  }
+  // bars: 4px rounded data end, anchored to the baseline; today is partial, so lighter
+  vals.forEach((v, i) => {
+    if (!v) return;
+    const x = L + i * slot + (slot - bw) / 2, top = y(v), h = T + ih - top, r = Math.min(4, bw / 2, h);
+    const fill = i === nowIdx ? 'var(--mark-soft)' : 'var(--mark)';
+    s += `<path d="M${x},${T + ih}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${T + ih}Z" fill="${fill}"/>`;
+  });
+  // 7-day average line for the longer ranges: the trend through the weekly rhythm
+  const showAvg = n >= 28;
+  if (showAvg) {
+    const pts = [];
+    vals.forEach((_, i) => { if (i < 6) return; const a = vals.slice(i - 6, i + 1).reduce((p, c) => p + c, 0) / 7; pts.push(`${(L + i * slot + slot / 2).toFixed(1)},${y(a).toFixed(1)}`); });
+    s += `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--avg)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  // x labels: thin out so they never collide
+  const every = hourly ? (W < 600 ? 6 : 3) : n <= 8 ? 1 : n <= 31 ? (W < 600 ? 7 : 3) : 14;
+  keys.forEach((k, i) => {
+    if ((n - 1 - i) % every) return;
+    const lab = hourly ? k.slice(11) + ':00' : n <= 8 ? dLabel(k, { weekday: 'short', day: 'numeric' }) : dLabel(k, { day: 'numeric', month: 'short' });
+    s += `<text class="ax" x="${L + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${lab}</text>`;
+  });
+  // hit targets: the full column, wider than the bar
+  keys.forEach((k, i) => s += `<rect data-i="${i}" x="${L + i * slot}" y="${T}" width="${slot}" height="${ih}" fill="transparent"/>`);
+
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${$('ctitle').textContent}">${s}</svg>`;
+  $('legend').innerHTML = showAvg ? '<span><b></b>Daily</span><span><b class="ln"></b>7-day average</span>' : '';
+  $('cnote').textContent = hourly ? 'The lighter bar is the hour in progress.' : 'Shaded columns are weekends. Today’s bar is lighter: the day isn’t over.';
+
+  const tip = $('tip'), mName = state.metric;
+  el.querySelectorAll('rect[data-i]').forEach(r => {
+    r.addEventListener('mouseenter', () => {
+      const i = +r.dataset.i, v = vals[i];
+      const top = !state.focus ? sites.map(s => [s.name, s.daily[mName][i]]).filter(a => a[1]).sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
+      const when = hourly ? `${keys[i].slice(11)}:00–${String(+keys[i].slice(11) + 1).padStart(2, '0')}:00` : dLabel(keys[i], { weekday: 'long', day: 'numeric', month: 'short' });
+      tip.innerHTML = `${when}${i === nowIdx ? ' · so far' : ''}<br><b>${fmt(v)}</b> ${mName}`
+        + (top.length ? `<div class="s">${top.map(a => `${esc(a[0])} ${fmt(a[1])}`).join(' · ')}</div>` : '');
+      const box = el.getBoundingClientRect(), x = L + i * slot + slot / 2;
+      tip.style.left = Math.min(Math.max(box.left + x + scrollX, 120), innerWidth - 120) + 'px';
+      tip.style.top = (box.top + scrollY + y(v) - 10) + 'px';
+      tip.style.opacity = 1;
+    });
+    r.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  });
+}
+
+/* ---------------------------------------------------------------- flow */
+function show(view) { for (const id of ['login', 'app', 'loading']) $(id).hidden = id !== view; }
+
+async function go() {
+  document.querySelectorAll('#range button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === state.days));
+  if (!state.cache[state.days]) { $('loading').textContent = 'Loading…'; show('loading'); }
+  try { await load(state.days); show('app'); render(); }
+  catch (e) {
+    if (e instanceof AuthError) { localStorage.removeItem(TOKEN_KEY); state.token = null; show('login'); }
+    else { $('loading').textContent = 'Could not load the stats (' + e.message + '). Try Refresh.'; show('loading'); }
+  }
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  $('err').textContent = '';
+  try {
+    const r = await fetch(API + '/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: f.get('username'), password: f.get('password') }) });
+    if (!r.ok) throw new Error(r.status === 401 ? 'Wrong username or password.' : 'Login failed (' + r.status + ').');
+    state.token = (await r.json()).token;
+    localStorage.setItem(TOKEN_KEY, state.token);
+    e.target.reset();
+    go();
+  } catch (err) { $('err').textContent = err.message; }
+});
+$('range').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.days = +b.dataset.d; localStorage.setItem(RANGE_KEY, state.days); go();
+});
+$('kpis').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  state.metric = b.dataset.m; render();
+});
+$('rows').addEventListener('click', e => {
+  const tr = e.target.closest('tr'); if (!tr) return;
+  state.focus = state.focus === tr.dataset.id ? null : tr.dataset.id; render();
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('fclear').addEventListener('click', () => { state.focus = null; render(); });
+$('refresh').addEventListener('click', () => { state.cache = {}; go(); });
+$('out').addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY); state.token = null; state.cache = {}; show('login'); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+
+state.token ? go() : show('login');
+</script>
+</body>
+</html>
