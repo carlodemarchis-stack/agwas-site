@@ -44,6 +44,9 @@ git add -A && git commit -m "content: …" && git push
 - Calls to action: the labels live in `content.json` → `cta` (the hero's two buttons, the block that closes
   Services, the footer). One label for the contact link everywhere; `/stage/` alone keeps "Book a moderator".
   The email address is `links.email` in `site.json`.
+- The top bar (`static/bar.js`, every page): the menu is sticky; past the first screen it shows the mark,
+  the current section and a "Message me" button, slides away on the way down and returns on the way up.
+  Sections have no sub-menus of their own.
 - Motion (home page only, `site.js` + the last block of `style.css`): the hero bars wipe in, blocks below the
   first screen rise in once, arrows nudge on hover, folds ease open. All of it is off under
   `prefers-reduced-motion`, and nothing is hidden unless the script runs. To check it, use a visible browser:

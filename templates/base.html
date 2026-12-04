@@ -30,17 +30,20 @@
 {% block head %}{% endblock %}
 </head>
 <body class="page-{{ page }}">
+<header class="top" id="top">
 <div class="wrap">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="/">A Guy With A Scarf <span>· {{ site.person }}</span></a>
+    <a class="brand" href="/"><img src="/brand/agwas-mark.svg" width="22" height="22" alt=""><b>A Guy With A Scarf</b> <span>· {{ site.person }}</span></a>
     <ul>
       <li><a href="/#about">About</a></li>
       <li><a href="/#services">Services</a></li>
       <li><a href="/#work" {% if page == 'stage' %}aria-current="page"{% endif %}>Work</a></li>
       <li><a href="/#follow">Follow me</a></li>
     </ul>
+    <a class="btn navbtn" href="{{ links.linkedin }}"><span class="l">Message me</span><span class="s">Message</span></a>
   </nav>
 </div>
+</header>
 {% block body %}{% endblock %}
 <div class="wrap">
   <footer>
@@ -53,6 +56,7 @@
     </div>
   </footer>
 </div>
+<script src="/bar.js?v={{ built }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

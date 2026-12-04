@@ -17,11 +17,36 @@ img{display:block;max-width:100%;height:auto}
 /* nav */
 .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:17px}
 .nav .brand{font-weight:500}
+.nav .brand b{font-weight:500}
+.nav .brand img{display:none;width:22px;height:22px;vertical-align:-5px;margin-right:9px}
+.nav .navbtn{display:none;padding:8px 14px;white-space:nowrap}
+.nav .navbtn .s{display:none}
 .nav .brand span{color:var(--mute);font-weight:400}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .nav a:hover,.nav a[aria-current]{color:var(--mute)}
 @media (max-width:700px){.nav{padding:14px 0;gap:10px}.nav .brand{white-space:nowrap;font-size:14px;flex:none}.nav ul{gap:11px;font-size:13.5px;flex:none}.nav ul a{white-space:nowrap}.nav .brand span{display:none}}
 @media (max-width:360px){.nav .brand{font-size:13px}.nav ul{gap:9px;font-size:13px}}
+/* the same menu as a bar: it stays reachable down the page, leaves when you scroll down to read and
+   returns when you scroll up; past the first screen it carries the mark, the current section and the button */
+.top{position:sticky;top:0;z-index:60;background:var(--paper);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.top.stuck{box-shadow:0 1px 0 var(--line)}
+.top.stuck .nav{padding:11px 0}
+.top.stuck .brand img{display:inline-block}
+.top.stuck .nav ul{margin-left:auto}
+.top.stuck .nav ul a{color:var(--mute)}
+.top.stuck .nav ul a:hover,.top.stuck .nav ul a.on,.top.stuck .nav ul a[aria-current]{color:var(--ink)}
+.top.stuck .nav ul a.on{background-size:100% 1px}
+.top.stuck .navbtn{display:inline-block;margin-left:26px}
+.top.away{transform:translateY(-101%)}
+@media (max-width:700px){
+  .top.stuck .nav{padding:9px 0}
+  .top.stuck .brand b{display:none}.top.stuck .brand img{margin-right:0}
+  .top.stuck .nav ul{margin-left:0}
+  .top.stuck .navbtn{margin-left:0;padding:7px 10px;font-size:13px}
+  .top.stuck .navbtn .l{display:none}.top.stuck .navbtn .s{display:inline}
+}
+@media (max-width:360px){.top.stuck .navbtn{display:none}}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
 
 /* hero: full-bleed photo; on landscape each line of text carries its own black bar */
 .herobg{position:relative;min-height:min(90vh,860px);display:flex;align-items:flex-end;background:#dfe6ee;overflow:hidden}
@@ -87,11 +112,6 @@ img{display:block;max-width:100%;height:auto}
 .aboutgrid figcaption a{border-bottom:1px solid var(--dark-mute)}
 @media (max-width:860px){.aboutgrid{grid-template-columns:1fr}.aboutgrid figure{max-width:420px}}
 
-/* sub-navigation under a section head */
-.subnav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:-8px 0 clamp(22px,3.5vh,36px);font-size:15.5px;color:var(--text)}
-.subnav a{padding-bottom:2px;white-space:nowrap}
-.subnav a:hover{color:var(--ink)}
-@media (max-width:700px){.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut));padding:0 var(--gut) 4px}.subnav::-webkit-scrollbar{display:none}}
 .sub+.sub{margin-top:clamp(40px,6vh,68px);padding-top:clamp(36px,5vh,56px);border-top:1px solid var(--line)}
 .sub .subhead{font-weight:500;font-size:clamp(21px,2vw,27px)}
 /* Work sits on its own ground, so Services, Work and Follow me read as three chapters */
@@ -101,8 +121,8 @@ img{display:block;max-width:100%;height:auto}
 .upnext{margin:clamp(20px,3vh,30px) 0 clamp(18px,3vh,26px)}
 .upnext h4{margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .subhead{margin:0 0 clamp(16px,2.5vh,24px);font-weight:400;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;color:var(--ink)}
-.services li{scroll-margin-top:24px}
-.sub{scroll-margin-top:24px}
+.services li{scroll-margin-top:76px}
+.sub{scroll-margin-top:76px}
 
 /* dark feature block */
 .feature{background:var(--dark);color:var(--dark-ink);padding:clamp(48px,7vh,88px) 0 clamp(48px,7vh,88px)}
@@ -423,8 +443,8 @@ a:hover .arr.ne{transform:translate(2px,-2px)}
 a:hover .arr.e{transform:translateX(3px)}
 @media print{.rv{opacity:1!important;transform:none!important}}
 /* underlines that grow from the left */
-.subnav a,.shead a,.foot a,.nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease,color .2s}
-.subnav a:hover,.shead a:hover,.foot a:hover,.nav ul a:hover{background-size:100% 1px}
+.shead a,.foot a,.nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease,color .2s}
+.shead a:hover,.foot a:hover,.nav ul a:hover{background-size:100% 1px}
 @media (prefers-reduced-motion:no-preference){
   /* the hero's bars arrive one after the other */
   @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
