@@ -50,6 +50,7 @@ git add -A && git commit -m "content: …" && git push
 - The top bar (`static/bar.js`, every page): the menu is sticky; past the first screen it shows the mark,
   the current section and a "Message me" button, slides away on the way down and returns on the way up.
   Sections have no sub-menus of their own.
+  The same script shows a round back-to-top button, bottom right, once you are more than a screen down.
 - Motion (home page only, `site.js` + the last block of `style.css`): the hero bars wipe in, blocks below the
   first screen rise in once, arrows nudge on hover, folds ease open. All of it is off under
   `prefers-reduced-motion`, and nothing is hidden unless the script runs. To check it, use a visible browser:

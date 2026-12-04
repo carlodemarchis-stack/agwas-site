@@ -46,7 +46,14 @@ img{display:block;max-width:100%;height:auto}
   .top.stuck .navbtn .l{display:none}.top.stuck .navbtn .s{display:inline}
 }
 @media (max-width:360px){.top.stuck .navbtn{display:none}}
-@media (prefers-reduced-motion:reduce){.top{transition:none}}
+/* back to the top: a thumb-sized button, bottom right, once you are well down the page */
+.totop{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s,background .2s}
+.totop svg{width:22px;height:22px}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,background .2s}
+.totop:hover{background:#000}
+@media (min-width:1000px){.totop{right:max(24px,calc((100vw - var(--max))/2 - 72px));bottom:28px}}
+@media print{.totop{display:none}}
+@media (prefers-reduced-motion:reduce){.top,.totop,.totop.show{transition:none}}
 
 /* hero: full-bleed photo; on landscape each line of text carries its own black bar */
 .herobg{position:relative;min-height:min(90vh,860px);display:flex;align-items:flex-end;background:#dfe6ee;overflow:hidden}

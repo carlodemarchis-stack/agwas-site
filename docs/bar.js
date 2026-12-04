@@ -4,6 +4,11 @@
 (function () {
   var top = document.getElementById('top'); if (!top) return;
   var last = window.scrollY, ticking = false;
+  var up = document.getElementById('totop');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (up) up.addEventListener('click', function (e) {   /* go up without leaving #top in the address */
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  });
   var links = [].slice.call(top.querySelectorAll('.nav ul a'));
   var secs = links.map(function (a) { return document.getElementById((a.getAttribute('href').split('#')[1] || '')); });
   function update() {
@@ -16,6 +21,7 @@
     if (y < 320) { top.classList.remove('away'); last = y; }
     else if (d > 12) { top.classList.add('away'); last = y; }            /* reading on: leave */
     else if (d < -12) { top.classList.remove('away'); last = y; }        /* looking for something: come back */
+    if (up) up.classList.toggle('show', y > window.innerHeight * 1.2);
     var cur = -1, line = window.innerHeight * 0.35;
     secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
