@@ -1,5 +1,21 @@
 [
  {
+  "title": "Ep. 62: Mercury intermedia - Can you copy Netflix and still get streaming UX right?",
+  "url": "https://aguywithascarf.substack.com/p/ep-62-mercury-intermedia-can-you",
+  "date": "10 Dec 2026",
+  "iso": "2026-12-10",
+  "paid": false,
+  "episode": true
+ },
+ {
+  "title": "What does beIN’s €1.5bn buy, and what does Ligue 1 give up? 10 things to consider",
+  "url": "https://aguywithascarf.substack.com/p/what-does-beins-15bn-buy-and-what",
+  "date": "8 Dec 2026",
+  "iso": "2026-12-08",
+  "paid": false,
+  "episode": false
+ },
+ {
   "title": "SportsPro Media Summit 2026, day 2 in Madrid: seven sessions in one read",
   "url": "https://aguywithascarf.substack.com/p/sportspro-media-summit-2026-day-2",
   "date": "3 Dec 2026",
@@ -20,22 +36,6 @@
   "url": "https://aguywithascarf.substack.com/p/is-it-time-to-leave-streaming-if",
   "date": "1 Dec 2026",
   "iso": "2026-12-01",
-  "paid": false,
-  "episode": false
- },
- {
-  "title": "FIFA has confirmed a criminal cyberattack",
-  "url": "https://aguywithascarf.substack.com/p/fifa-has-confirmed-a-criminal-cyberattack",
-  "date": "26 Nov 2026",
-  "iso": "2026-11-26",
-  "paid": false,
-  "episode": false
- },
- {
-  "title": "DAZN and FIBA launch BasketballTV: 10 things to consider",
-  "url": "https://aguywithascarf.substack.com/p/dazn-and-fiba-launch-basketballtv",
-  "date": "25 Nov 2026",
-  "iso": "2026-11-25",
   "paid": false,
   "episode": false
  }

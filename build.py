@@ -118,7 +118,8 @@ def latest_notes():
                 continue
             url = body.split("?")[0]          # the post itself, without the share tracking
             sub = (shared.get("subtitle") or "").strip()
-            body = "New article: " + shared["title"].strip().rstrip(".") + "." + (" " + sub if sub else "")
+            title = shared["title"].strip()
+            body = "New article: " + (title if title[-1] in "?!" else title.rstrip(".") + ".") + (" " + sub if sub else "")
         # Substack stamps notes in UTC; the band shows Carlo's own clock (and groups the day by it)
         when = (datetime.datetime.strptime(c["date"][:19], "%Y-%m-%dT%H:%M:%S")
                 .replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("Europe/Rome")))
