@@ -65,7 +65,7 @@
       "img": "writing-tile",
       "pos": "center top",
       "title": "Creator and LinkedIn Top Voice",
-      "text": "13,066 followers and 5,101 newsletter subscribers on LinkedIn, the long form on Substack, 62 recorded conversations, a course and a book."
+      "text": "13,231 followers and 5,171 newsletter subscribers on LinkedIn, the long form on Substack, 62 recorded conversations, a course and a book."
     },
     {
       "href": "#dataviz",
@@ -354,7 +354,7 @@
     {
       "href": "linkedin",
       "k": "LinkedIn",
-      "n": "13,066",
+      "n": "13,231",
       "unit": "followers",
       "title": "Daily notes",
       "text": "Streaming, live sport and the business of media technology, most days.",
@@ -363,7 +363,7 @@
     {
       "href": "linkedin_newsletter",
       "k": "LinkedIn newsletter",
-      "n": "5,101",
+      "n": "5,171",
       "unit": "subscribers",
       "title": "A guy with a scarf",
       "text": "An original take on technology in the world of sports and media. Weekly.",
