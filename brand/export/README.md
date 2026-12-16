@@ -25,14 +25,14 @@ Rendered from the SVGs in `brand/`. Upload as they are; no cropping needed.
 | `square-1080.png`, `square-1080-dark.png` | Instagram, avatars, slides, any square slot |
 
 ## Video (16:9 overlays)
-Square 2160 px PNGs with an alpha channel: the bars with the name below on two lines, so the block fills the
-square. The name is always written out, never abbreviated. Made by `make_video_logo.py` in this folder
+Square 2160 px PNGs: the bars with the name below on one line (the stacked lockup, unchanged). The name is
+always written out, never abbreviated. Made by `make_video_logo.py` in this folder
 (`python3 brand/export/make_video_logo.py`); the vector sources are `brand/video-logo-*.svg`.
 
 | File | Where |
 |---|---|
-| `video-logo-tile-2160.png` | Over any footage: solid ink tile, rounded corners. Reads from about 200 px |
-| `video-logo-on-dark-2160.png` | No tile, white text: dark footage, intro and end cards |
-| `video-logo-on-light-2160.png` | No tile, ink text: light backgrounds |
+| `video-logo-black-2160.png` | Over any footage: solid black square (#000000), no alpha. Reads from about 220 px |
+| `video-logo-on-dark-2160.png` | Transparent, white text: dark footage, intro and end cards |
+| `video-logo-on-light-2160.png` | Transparent, ink text: light backgrounds |
 
 Regenerate: the renderer lives in the brand study's scratchpad; the geometry and colours are in `brand/README.md`.
