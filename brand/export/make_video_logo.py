@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Square logos to lay over 16:9 video: the four bars plus the name or the initials,
-transparent (white or ink text) and on a solid ink tile.
+"""Square logos to lay over 16:9 video: the four bars with the name below, on two lines so the
+block fills the square. Three finishes: a solid ink tile, and transparent with white or ink text.
 
     python3 brand/export/make_video_logo.py
 
 Writes video-logo-*.svg next to the other brand sources and video-logo-*-2160.png here.
+The name is never abbreviated: the letters come from the outline in lockup-stacked.svg.
 The PNGs are rendered by a headless Chromium (Brave or Chrome) with a transparent page.
 """
-import pathlib, re, subprocess, sys
-from fontTools.ttLib import TTCollection
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
+import pathlib, re, subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 BRAND = HERE.parent
 SIZE = 2160          # px, square
-MARGIN = 0.08        # of the square, left and right
-TILE_MARGIN = 0.14   # the same, when the square is a solid tile
+MARGIN = 0.03        # of the square, left and right, on the transparent versions
+TILE_MARGIN = 0.09   # the same, inside the solid tile
 WHITE, INK = "#ffffff", "#111111"
+WIDTH = 118.6        # the bars and their last particle, in the mark's own units
+BARS_TOP, BARS_H = 1.79, 29.02
+GAP = 10.0           # bars to the top of the capitals
+LEADING = 1.16       # line to line, in font sizes
 BROWSERS = ["/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
 
@@ -26,27 +28,34 @@ def inner(svg):
     return re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1)
 
 
-def initials_path(text, width, fill):
-    """AGWAS in Helvetica Neue Medium, outlined, scaled to `width`; returns (path, cap height)."""
-    font = next(f for f in TTCollection("/System/Library/Fonts/HelveticaNeue.ttc").fonts
-                if f["name"].getDebugName(4) == "Helvetica Neue Medium")
-    glyphs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
-    names = [cmap[ord(c)] for c in text]
-    lsb = hmtx[names[0]][1]
-    # the ink runs from the first glyph's left bearing to the last glyph's right edge
-    pen0 = SVGPathPen(glyphs)
-    advance = sum(hmtx[n][0] for n in names)
-    from fontTools.pens.boundsPen import BoundsPen
-    bp = BoundsPen(glyphs); x = 0
-    for n in names:
-        glyphs[n].draw(TransformPen(bp, (1, 0, 0, 1, x, 0))); x += hmtx[n][0]
-    x0, y0, x1, y1 = bp.bounds
-    k = width / (x1 - x0)
-    x = 0
-    for n in names:
-        glyphs[n].draw(TransformPen(pen0, (k, 0, 0, -k, (x - x0) * k, 0))); x += hmtx[n][0]
-    cap = font["OS/2"].sCapHeight * k
-    return '<path d="%s" fill="%s"/>' % (pen0.getCommands(), fill), cap
+def name_lines():
+    """Split the one-line name outline into 'A Guy With' and 'A Scarf'; returns [(d, x0, x1)], cap height."""
+    d = re.search(r'<path transform="[^"]*" d="([^"]+)"', (BRAND / "lockup-stacked.svg").read_text()).group(1)
+    lines, cap = [[], []], 0.0
+    for sub in re.findall(r"M[^M]*", d):
+        xs, ys = [], []
+        for cmd, args in re.findall(r"([MLHVQZ])([^MLHVQZ]*)", sub):
+            n = [float(v) for v in re.findall(r"-?\d+\.?\d*(?:e-?\d+)?", args)]
+            if cmd == "H": xs += n
+            elif cmd == "V": ys += n
+            else: xs += n[0::2]; ys += n[1::2]
+        lines[0 if min(xs) < 72 else 1].append((sub, min(xs), max(xs)))   # the space after "With" sits at x 70 to 74
+        cap = max(cap, -min(ys))
+    return [("".join(s for s, _, _ in ln), min(a for _, a, _ in ln), max(b for _, _, b in ln)) for ln in lines], cap
+
+
+def block(fill):
+    """Bars with the two-line name below, WIDTH wide; returns (svg body, height)."""
+    bars = inner((BRAND / "mark-dissolve-wide.svg").read_text())
+    (d1, a1, b1), (d2, a2, _) = name_lines()[0]
+    cap = name_lines()[1]
+    k = WIDTH / (b1 - a1)                      # the longer line spans the bars
+    size = cap / 0.714 * k                     # Helvetica Neue capitals are 0.714 of the font size
+    base1 = BARS_H + GAP + cap * k
+    base2 = base1 + size * LEADING
+    text = "".join('<path transform="translate(%.3f %.3f) scale(%.4f)" d="%s" fill="%s"/>' % (-a * k, y, k, d, fill)
+                   for d, a, y in ((d1, a1, base1), (d2, a2, base2)))
+    return '<g transform="translate(0 %.2f)">%s</g>%s' % (-BARS_TOP, bars, text), base2
 
 
 def square(body, w, h, tile=None):
@@ -58,22 +67,11 @@ def square(body, w, h, tile=None):
 
 
 def build():
-    out = {}
-    bars = inner((BRAND / "mark-dissolve-wide.svg").read_text())
-    for tone, fill in (("on-dark", WHITE), ("on-light", INK)):
-        # the name: the stacked lockup as it is
-        src = "lockup-stacked-on-dark.svg" if tone == "on-dark" else "lockup-stacked.svg"
-        name = inner((BRAND / src).read_text())
-        out["video-logo-name-%s" % tone] = square(name, 120, 55.90)
-        # the initials, as wide as the bars and their particles
-        path, cap = initials_path("AGWAS", 118.6, fill)
-        gap = 9.0
-        body = bars + '<g transform="translate(0 %.2f)">%s</g>' % (30.9 + gap + cap, path)
-        out["video-logo-agwas-%s" % tone] = square(body, 118.6, 30.9 + gap + cap)
-        if tone == "on-dark":   # solid ink tile, for footage that changes under the logo
-            out["video-logo-name-tile"] = square(name, 120, 55.90, tile=INK)
-            out["video-logo-agwas-tile"] = square(body, 118.6, 30.9 + gap + cap, tile=INK)
-    return out
+    white, h = block(WHITE)
+    ink, _ = block(INK)
+    return {"video-logo-tile": square(white, WIDTH, h, tile=INK),      # over any footage
+            "video-logo-on-dark": square(white, WIDTH, h),             # no tile, dark footage
+            "video-logo-on-light": square(ink, WIDTH, h)}              # no tile, light backgrounds
 
 
 def render(svg_path, png_path):
