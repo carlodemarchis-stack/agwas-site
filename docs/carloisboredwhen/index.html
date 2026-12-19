@@ -132,7 +132,7 @@ function show(i){
   M[i].split(' ').forEach((w,k,a)=>{const s=document.createElement('span');s.textContent=w;s.style.animationDelay=(0.3+k*0.22)+'s';cap.append(s);if(k<a.length-1)cap.append(' ')});
   cap.setAttribute('aria-label',M[i]);
   try{localStorage.setItem('bored-last',String(i))}catch(e){}
-  share.href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(M[i]+"\n\nTrying very hard not to be this guy.");
+  share.href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(M[i]+"\n\nTrying very hard not to be this guy.\n\nhttps://aguywithascarf.com/carloisboredwhen/"+(i+1)+"/");
   copy.textContent='Copy the text';
   foot.textContent=seen.size+' of '+M.length;
   end.classList.remove('on');v.parentElement.classList.remove('done');
