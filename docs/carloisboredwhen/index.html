@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlo is bored when</title>
+<meta name="claude:search" content="A joke page that plays a short vertical video with a 'me when' caption about conference and tech industry annoyances, all on one screen with no scrolling. Each load picks a different caption that builds word by word over the video; a blurred copy of the video fills the background. At the end a line appears with buttons to see another one or share it on LinkedIn, like an Instagram story or meme generator.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Carlo is bored when…">
+<meta property="og:description" content="Things that annoy me in sports media and tech, and that I try very hard not to do.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--ink:#f5f2ee;--accent:#8a1538;--mute:#d0cac4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- Umami --><script>try{/[?&#]noumami\b/.test(location.href)&&localStorage.setItem('umami.disabled','1')}catch(e){}</script><script defer src="https://m.aguywithascarf.com/k.js" data-website-id="4399b241-9305-4c4d-917f-bc57e06bfa28"></script><!-- End Umami -->
+</head>
+<body>
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;filter:blur(28px) brightness(.5) saturate(1.2);transform:scale(1.2);pointer-events:none}
+header{flex:none;width:100%;max-width:1240px;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header h1{margin:0;font-size:clamp(18px,3.5vw,26px);font-weight:800;line-height:1.05;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+header .r{display:flex;gap:14px;align-items:baseline;font-size:13px;color:var(--mute);white-space:nowrap}
+header a{text-decoration:none}
+header a:hover{color:var(--ink)}
+</style>
+<canvas id="bg" width="48" height="85" aria-hidden="true"></canvas>
+<header>
+  <h1>Carlo is bored when…</h1>
+  <div class="r"><span id="foot"></span><a href="https://aguywithascarf.com">A Guy With A Scarf</a></div>
+</header>
+
+<style>
+.wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;padding:0 12px 12px}
+.stage{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);container-type:size}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top{position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0));pointer-events:none;transition:opacity .5s}
+.cap{position:absolute;left:6%;right:6%;bottom:16%;transition:opacity .4s;margin:0;font-weight:800;font-size:clamp(18px,8cqw,40px);line-height:1.08;text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.8);text-wrap:balance}
+.cap span{display:inline-block;opacity:0;transform:translateY(.25em);animation:w .4s ease-out forwards}
+@keyframes w{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cap span{opacity:1;transform:none}}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
+.bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.6);transition:width .25s linear}
+.snd{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px}
+.end{position:absolute;inset:0 0 auto;height:62%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;padding:24px 16px 20px;background:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,.65) 55%,rgba(0,0,0,0) 100%);opacity:0;pointer-events:none;transition:opacity .5s}
+.end.on{opacity:1;pointer-events:auto}
+.done .snd{opacity:0;pointer-events:none}
+.end p{margin:0;font-size:clamp(15px,4.6cqw,19px);font-weight:500;text-align:center;line-height:1.3}
+.end .sig{font-size:13px;color:var(--mute)}
+.end .sig a{color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:0;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--accent);color:#fff}
+.share{background:#fff;color:#111}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;transition:opacity .2s}
+.nav:hover{background:rgba(0,0,0,.7)}
+.nav:disabled{opacity:.25;cursor:default}
+#prev{left:8px}#next{right:8px}
+.copy{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);font-weight:500;font-size:14px}
+</style>
+<div class="wrap">
+<main class="stage">
+  <video id="v" src="reel.mp4" playsinline muted autoplay preload="auto"></video>
+  <div class="top" aria-hidden="true"></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <button class="snd" id="snd" type="button">Tap for sound</button>
+  <div class="end" id="end">
+    <p>Trying very hard not to be this guy.</p>
+    <div class="row">
+      <button class="btn go" id="again" type="button">I'm bored again</button>
+      <a class="btn share" id="share" href="#" rel="noopener">Share on LinkedIn</a>
+    </div>
+    <button class="btn copy" id="copy" type="button">Copy the text</button>
+    <p class="sig">More from <a href="https://aguywithascarf.com">A Guy With A Scarf</a></p>
+  </div>
+  <button class="nav" id="prev" type="button" aria-label="Previous moment">&#8249;</button>
+  <button class="nav" id="next" type="button" aria-label="Next moment">&#8250;</button>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+</main>
+</div>
+
+<script>
+{
+const M=[
+ "Me when yet another vendor's conference session turns into a sales pitch",
+ "Me when someone posts \u201clook what I built with a single prompt\u201d",
+ "Me when a panel of five agrees with each other for 45 minutes",
+ "Me when every product deck has an \u201cAI-powered\u201d sticker on a feature that's been there since 2019",
+ "Me when someone says \u201cgreat question\u201d and then answers a different one",
+ "Me when an AI hot take gets posted the day after the model launch, from someone who hasn't tried it yet",
+ "Me when the RFP asks for innovation and the scoring gives 70% to price",
+ "Me when a vendor answers \u201cyes, we can do that\u201d before hearing the question",
+ "Me when an RFP asks for total innovation and then picks the safest same-old-same-old solution",
+ "Me when recruiting says they want someone innovative and a lateral thinker, then hires the person who was doing the same job at a similar company",
+ "Me when a league says it wants to \u201cown the fan relationship\u201d and the app still asks fans to log in three times",
+ "Me when the innovation workshop ends with 40 sticky notes, zero owners and a follow-up meeting to schedule the follow-up meeting",
+ "Me when a federation announces a \u201cdigital transformation\u201d and the press release comes as a PDF",
+ "Me when someone presents a \u201cfan engagement strategy\u201d and nobody in the room has asked a fan anything",
+ "Me when a streaming platform launches \u201cpersonalisation\u201d and recommends the match I'm already watching",
+ "Me when the sponsor-appointed moderator reads the questions to the panelists with zero interest in the answers",
+ "Me when the app I'm watching the match on sends me a score alert for a goal the \u201clive\u201d stream hasn't shown yet"
+];
+const $=id=>document.getElementById(id);
+const v=$('v'),cap=$('cap'),end=$('end'),snd=$('snd'),share=$('share'),copy=$('copy'),foot=$('foot'),prog=$('prog');
+const bg=$('bg'),bx=bg.getContext('2d');
+let cur=-1,seen=new Set();
+try{const l=parseInt(localStorage.getItem('bored-last'),10);if(l>=0)cur=l}catch(e){}
+
+const fromHash=()=>{const m=/^#m([1-9]\d*)$/.exec(location.hash);const i=m?+m[1]-1:-1;return i>=0&&i<M.length?i:-1};
+const pick=()=>{if(seen.size>=M.length)seen.clear();let i;do{i=Math.floor(Math.random()*M.length)}while((seen.has(i)||i===cur)&&M.length>1);return i};
+const paint=()=>{try{if(v.readyState>=2)bx.drawImage(v,0,0,bg.width,bg.height)}catch(e){}};
+const loop=()=>{paint();if(!v.paused&&!v.ended)requestAnimationFrame(loop)};
+
+function show(i){
+  cur=i;seen.add(i);
+  cap.textContent='';
+  M[i].split(' ').forEach((w,k,a)=>{const s=document.createElement('span');s.textContent=w;s.style.animationDelay=(0.3+k*0.22)+'s';cap.append(s);if(k<a.length-1)cap.append(' ')});
+  cap.setAttribute('aria-label',M[i]);
+  try{localStorage.setItem('bored-last',String(i))}catch(e){}
+  share.href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(M[i]+"\n\nTrying very hard not to be this guy.");
+  copy.textContent='Copy the text';
+  foot.textContent=seen.size+' of '+M.length;
+  end.classList.remove('on');v.parentElement.classList.remove('done');
+  prog.style.width='0';
+  try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(e){}
+}
+
+v.addEventListener('play',()=>requestAnimationFrame(loop));
+v.addEventListener('loadeddata',paint);v.addEventListener('seeked',paint);
+v.addEventListener('timeupdate',()=>{if(v.duration)prog.style.width=(Math.min(v.currentTime/v.duration,1)*100)+'%'});
+v.addEventListener('ended',()=>{prog.style.width='100%';end.classList.add('on');v.parentElement.classList.add('done');$('again').focus({preventScroll:true})});
+let hist=[],pos=-1;
+const pb=$('prev');
+const go=i=>{show(i);pb.disabled=pos<=0};
+const next=()=>{if(pos<hist.length-1){pos++;go(hist[pos])}else{const i=pick();hist.push(i);pos=hist.length-1;go(i)}};
+const prev=()=>{if(pos>0){pos--;go(hist[pos])}};
+$('again').addEventListener('click',next);
+$('next').addEventListener('click',next);
+pb.addEventListener('click',prev);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+snd.addEventListener('click',()=>{v.muted=!v.muted;snd.textContent=v.muted?'Tap for sound':'Sound on';const p=v.play();p&&p.catch(()=>{})});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(M[cur]+"\n\nTrying very hard not to be this guy.");copy.textContent='Copied'}catch(e){copy.textContent='Copy failed, select the caption instead'}});
+
+const h=fromHash();
+if(h>=0){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+{const i=h>=0?h:pick();hist.push(i);pos=0;go(i)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
