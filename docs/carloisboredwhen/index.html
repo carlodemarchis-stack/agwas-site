@@ -56,6 +56,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){.cap span{opacity:1;transform:none}}
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
 .bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.6);transition:width .25s linear}
+.num{position:absolute;left:12px;top:9px;z-index:2;margin:0;font-weight:800;font-size:14px;line-height:1;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
 .snd{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:22px;min-height:44px;padding:0 16px;font-size:14px}
 .end{position:absolute;inset:0 0 auto;height:62%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;padding:24px 16px 20px;background:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,.65) 55%,rgba(0,0,0,0) 100%);opacity:0;pointer-events:none;transition:opacity .5s}
 .end.on{opacity:1;pointer-events:auto}
@@ -78,6 +79,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   <video id="v" src="reel.mp4" playsinline muted autoplay preload="auto"></video>
   <div class="top" aria-hidden="true"></div>
   <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="num" id="num" aria-hidden="true"></p>
   <button class="snd" id="snd" type="button">Tap for sound</button>
   <div class="end" id="end">
     <p>Trying very hard not to be this guy.</p>
@@ -148,7 +150,7 @@ const M=[
  "Me when the data provider's API docs were last updated two seasons ago and the endpoint in the example returns a 404"
 ];
 const $=id=>document.getElementById(id);
-const v=$('v'),cap=$('cap'),end=$('end'),snd=$('snd'),share=$('share'),copy=$('copy'),foot=$('foot'),prog=$('prog');
+const v=$('v'),cap=$('cap'),end=$('end'),snd=$('snd'),share=$('share'),copy=$('copy'),foot=$('foot'),prog=$('prog'),num=$('num');
 const bg=$('bg'),bx=bg.getContext('2d');
 let cur=-1,seen=new Set();
 try{const l=parseInt(localStorage.getItem('bored-last'),10);if(l>=0)cur=l}catch(e){}
@@ -163,6 +165,7 @@ function show(i){
   cap.textContent='';
   M[i].split(' ').forEach((w,k,a)=>{const s=document.createElement('span');s.textContent=w;s.style.animationDelay=(0.3+k*0.22)+'s';cap.append(s);if(k<a.length-1)cap.append(' ')});
   cap.setAttribute('aria-label',M[i]);
+  num.textContent='#'+(i+1);
   try{localStorage.setItem('bored-last',String(i))}catch(e){}
   share.href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(M[i]+"\n\nTrying very hard not to be this guy.\n\nhttps://aguywithascarf.com/carloisboredwhen/"+(i+1)+"/");
   copy.textContent='Copy the text';
