@@ -19,6 +19,16 @@ Rendered from the SVGs in `brand/`. Upload as they are; no cropping needed.
 | `linkedin-profile-banner-1584x396.png` | Personal profile background, no photo | `-white` alternative |
 | `linkedin-post-1200x627.png` | Link / post image | `-dark` alternative |
 
+## LinkedIn showcase page: 10 Things to Consider
+A sub-brand of A Guy With A Scarf: the same ink tile, bars and Helvetica Neue, with a large 10 as its own
+sign. Made by `make_ten_things.py` in this folder (`python3 brand/export/make_ten_things.py`); the vector
+sources are `brand/ten-things-logo.svg` and `brand/ten-things-cover.svg`, with the text outlined.
+
+| File | Where | Note |
+|---|---|---|
+| `linkedin-10things-logo-400.png` | Page logo (300×300 min, square) | `linkedin-10things-logo-1024.png` if a larger upload is wanted |
+| `linkedin-10things-cover-2256x382.png` | Page cover (shown at 1128×191) | content starts right of the logo, which covers the lower left on desktop and phone |
+
 ## Anywhere
 | File | Where |
 |---|---|
