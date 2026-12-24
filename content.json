@@ -54,11 +54,18 @@
   },
   "strip": [
     {
+      "href": "#s1",
+      "img": "portrait-studio",
+      "pos": "50% 20%",
+      "title": "Advisory and consultancy",
+      "text": "Mid to long-term advisory and fractional roles for executive teams, founders and boards, at moments of transition."
+    },
+    {
       "href": "#stage",
       "img": "stage-tile",
       "pos": "50% 20%",
       "title": "On stage, online and on air",
-      "text": "Moderator and keynote speaker, nine stages since October 2025; host of Retention Zone and the conversations; advisor to executive teams, founders and boards."
+      "text": "Moderator and keynote speaker, nine stages since October 2025; host of Retention Zone and the conversations."
     },
     {
       "href": "#follow",
@@ -73,13 +80,6 @@
       "pos": "left top",
       "title": "Interactive Sport Experiences",
       "text": "Ten sports, one card or tower at a time, from official feeds and updated every night. F1, tennis, football, NFL, NBA, NHL and more."
-    },
-    {
-      "href": "https://research.aguywithascarf.com/",
-      "img": "research-tile",
-      "pos": "center top",
-      "title": "Research, sources attached",
-      "text": "The IBC2026 vendor scan, automated match video, the season on YouTube: datasets published with their methods."
     }
   ],
   "stage_photos": [

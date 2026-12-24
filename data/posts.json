@@ -1,5 +1,13 @@
 [
  {
+  "title": "😎 My 2026 in three minutes: A guy with a scarf",
+  "url": "https://aguywithascarf.substack.com/p/my-2026-in-three-minutes-a-guy-with",
+  "date": "22 Dec 2026",
+  "iso": "2026-12-22",
+  "paid": false,
+  "episode": false
+ },
+ {
   "title": "Nine mini Super Bowls abroad: what is the NFL building? 10 things to consider",
   "url": "https://aguywithascarf.substack.com/p/nine-mini-super-bowls-abroad-what",
   "date": "21 Dec 2026",
@@ -30,13 +38,5 @@
   "iso": "2026-12-10",
   "paid": false,
   "episode": true
- },
- {
-  "title": "What does beIN’s €1.5bn buy, and what does Ligue 1 give up? 10 things to consider",
-  "url": "https://aguywithascarf.substack.com/p/what-does-beins-15bn-buy-and-what",
-  "date": "8 Dec 2026",
-  "iso": "2026-12-08",
-  "paid": false,
-  "episode": false
  }
 ]
