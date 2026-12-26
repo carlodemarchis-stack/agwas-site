@@ -74,7 +74,8 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nav:hover{background:rgba(0,0,0,.7)}
 .nav:disabled{opacity:.25;cursor:default}
 #prev{left:8px}#next{right:8px}
-.copy{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);font-weight:500;font-size:14px}
+.copy,.love{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);font-weight:500;font-size:14px}
+.love[aria-pressed=true]{background:#fff;color:#c1121f;border-color:#fff;font-weight:800;cursor:default}
 </style>
 <div class="wrap">
 <main class="stage">
@@ -89,7 +90,10 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
       <button class="btn go" id="again" type="button">I'm bored again</button>
       <a class="btn share" id="share" href="#" rel="noopener">Share on LinkedIn</a>
     </div>
-    <button class="btn copy" id="copy" type="button">Copy the text</button>
+    <div class="row">
+      <button class="btn love" id="love" type="button" aria-pressed="false"></button>
+      <button class="btn copy" id="copy" type="button">Copy the text</button>
+    </div>
     <p class="sig">More from <a href="https://aguywithascarf.com">A Guy With A Scarf</a></p>
   </div>
   <button class="nav" id="prev" type="button" aria-label="Previous moment">&#8249;</button>
@@ -162,11 +166,14 @@ const M=[
  "Me when the sports industry awards are handed out and most of the trophies go to the companies that sponsored the evening"
 ];
 const $=id=>document.getElementById(id);
-const v=$('v'),cap=$('cap'),end=$('end'),snd=$('snd'),share=$('share'),copy=$('copy'),foot=$('foot'),prog=$('prog'),num=$('num');
+const v=$('v'),cap=$('cap'),end=$('end'),snd=$('snd'),share=$('share'),copy=$('copy'),foot=$('foot'),prog=$('prog'),num=$('num'),love=$('love');
 const bg=$('bg'),bx=bg.getContext('2d');
 let cur=-1,seen=new Set();
 try{const l=parseInt(localStorage.getItem('bored-last'),10);if(l>=0)cur=l}catch(e){}
 try{JSON.parse(localStorage.getItem('bored-seen')||'[]').forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<M.length)seen.add(i)})}catch(e){}
+const loved=new Set();
+try{JSON.parse(localStorage.getItem('bored-loved')||'[]').forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<M.length)loved.add(i)})}catch(e){}
+const heart=()=>{const on=loved.has(cur);love.setAttribute('aria-pressed',on);love.textContent=on?'\u2665\uFE0E Loved':'\u2665\uFE0E Love this one'};
 
 const fromHash=()=>{const m=/^#m([1-9]\d*)$/.exec(location.hash);const i=m?+m[1]-1:-1;return i>=0&&i<M.length?i:-1};
 const pick=()=>{if(seen.size>=M.length)seen.clear();let i;do{i=Math.floor(Math.random()*M.length)}while((seen.has(i)||i===cur)&&M.length>1);return i};
@@ -182,6 +189,7 @@ function show(i){
   try{localStorage.setItem('bored-last',String(i));localStorage.setItem('bored-seen',JSON.stringify([...seen]))}catch(e){}
   share.href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(M[i]+"\n\nTrying very hard not to be this guy.\n\nhttps://aguywithascarf.com/carloisboredwhen/"+(i+1)+"/");
   copy.textContent='Copy the text';
+  heart();
   foot.textContent=seen.size+' of '+M.length;
   end.classList.remove('on');v.parentElement.classList.remove('done');
   prog.style.width='0';
@@ -202,6 +210,8 @@ $('next').addEventListener('click',next);
 pb.addEventListener('click',prev);
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
 snd.addEventListener('click',()=>{v.muted=!v.muted;snd.textContent=v.muted?'Tap for sound':'Sound on';const p=v.play();p&&p.catch(()=>{})});
+// one love per moment per browser; the count lives in Umami as event "love" with the moment number
+love.addEventListener('click',()=>{if(loved.has(cur))return;loved.add(cur);try{localStorage.setItem('bored-loved',JSON.stringify([...loved]))}catch(e){}try{window.umami&&umami.track('love',{moment:String(cur+1)})}catch(e){}heart()});
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(M[cur]+"\n\nTrying very hard not to be this guy.");copy.textContent='Copied'}catch(e){copy.textContent='Copy failed, select the caption instead'}});
 
 const h=fromHash();
