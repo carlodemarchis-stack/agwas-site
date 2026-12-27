@@ -39,5 +39,6 @@
   "releases_url": "https://dataviz.aguywithascarf.com/releases.json",
   "substack_archive": "https://aguywithascarf.substack.com/api/v1/archive?sort=new&limit=12",
   "substack_notes": "https://substack.com/api/v1/reader/feed/profile/83102742?types[]=note",
-  "substack_user_id": 83102742
+  "substack_user_id": 83102742,
+  "hidden_notes": [422727149]
 }

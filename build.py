@@ -110,6 +110,8 @@ def latest_notes():
         body = (c.get("body") or "").strip()
         if c.get("ancestor_path") or not body:
             continue                      # replies and empty notes
+        if c["id"] in SITE.get("hidden_notes", []):
+            continue                      # notes Carlo asked to keep off the site
         url = f"https://substack.com/@aguywithascarf/note/c-{c['id']}"
         if body.startswith("http") and " " not in body:
             # a note that only shares a link: keep it when it shares one of his own posts, as that post
