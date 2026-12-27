@@ -74,6 +74,7 @@ img{display:block;max-width:100%;height:auto}
 .answer .bar,.who .bar{background:#111;padding:.12em .45em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .fade{opacity:0}
 .who{margin:12px 0 0;font-size:13.5px;line-height:1.9;color:#bdbdbd}
+.who h1{display:inline;margin:0;font:inherit;letter-spacing:inherit}
 /* the two actions of the page: see the offer, or write */
 .heroacts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .hbtn{display:inline-block;padding:11px 18px;border-radius:3px;border:1px solid #fff;background:#fff;color:#111;font-size:15px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
@@ -178,10 +179,10 @@ img{display:block;max-width:100%;height:auto}
 .sec.first{padding-top:clamp(40px,6vh,72px)}
 .shead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:18px;margin-bottom:clamp(24px,4vh,40px)}
 .shead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left center}
-.shead h2{margin:0;font-weight:400;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.025em;line-height:1.05}
+.shead h1,.shead h2{margin:0;font-weight:400;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.025em;line-height:1.05}
 .shead a{font-size:15px;color:var(--mute);white-space:nowrap}
 /* the mark before every chapter title on the home and stage pages (the brand page keeps its own heads) */
-.page-home .shead h2::before,.page-stage .shead h2::before,.page-home .feature h2::before{content:"";display:inline-block;width:.74em;height:.74em;margin-right:.3em;background:url(/brand/agwas-mark.svg) center/contain no-repeat;vertical-align:-.04em}
+.page-home .shead h2::before,.page-stage .shead h1::before,.page-stage .shead h2::before,.page-home .feature h2::before{content:"";display:inline-block;width:.74em;height:.74em;margin-right:.3em;background:url(/brand/agwas-mark.svg) center/contain no-repeat;vertical-align:-.04em}
 .shead a:hover{color:var(--ink)}
 .lead{margin:0;max-width:70ch;font-size:clamp(17px,1.5vw,21px);line-height:1.45;letter-spacing:-.01em}
 .page-head .lead{margin-bottom:clamp(28px,4vh,44px)}

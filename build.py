@@ -12,9 +12,11 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.request
+from html import unescape
 from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -216,6 +218,76 @@ def og_image():
     im.save(out, "JPEG", quality=86)
 
 
+# ---------------------------------------------------------------- for search engines and AI assistants
+def structured_data():
+    """schema.org graph for every page's head: who Carlo is, the brand, and the things he has made.
+    Only facts the pages already state."""
+    base, L, N = SITE["base_url"], SITE["links"], SITE["numbers"]
+    book = next(c for c in CONTENT["channels"] if c.get("book"))
+    me, org = {"@id": base + "/#person"}, {"@id": base + "/#brand"}
+    graph = [
+        {"@type": "WebSite", "@id": base + "/#website", "url": base + "/", "name": SITE["site_name"],
+         "description": SITE["description"], "inLanguage": "en", "publisher": me},
+        {"@type": "Person", **me, "name": SITE["person"], "alternateName": SITE["site_name"], "url": base + "/",
+         "image": base + "/img/portrait-xl.webp", "description": SITE["description"],
+         "jobTitle": "Advisor in sports and media technology",
+         "address": {"@type": "PostalAddress", "addressLocality": "Turin", "addressCountry": "IT"},
+         "knowsAbout": ["Sports media technology"] + [k[0].upper() + k[1:] for k in CONTENT["picker"]["what"]],
+         "knowsLanguage": ["en", "it"], "award": "LinkedIn Top Voice", "worksFor": org,
+         "alumniOf": [{"@type": "Organization", "name": "Deltatre"},
+                      {"@type": "CollegeOrUniversity", "name": "Harvard Business School"}],
+         "sameAs": [L[k] for k in ("linkedin", "substack", "youtube", "instagram", "x", "spotify")]},
+        {"@type": "Organization", **org, "name": SITE["site_name"], "url": base + "/",
+         "logo": base + "/apple-touch-icon.png", "founder": me,
+         "sameAs": [L["linkedin_page"], L["substack"], L["youtube"]]},
+        {"@type": "Book", "name": book["title"], "alternateName": book["sub"], "author": me,
+         "numberOfPages": int(book["n"]), "description": book["text"], "url": L["amazon"]},
+        {"@type": "Course", "name": book["sub"], "provider": me, "url": L["course"],
+         "description": "Twelve video lessons for technology vendors in sports and media, with a companion book."},
+        {"@type": "PodcastSeries", "name": "A guy with a scarf", "author": me, "url": L["spotify"],
+         "sameAs": [L["youtube"]],
+         "description": f"Recorded interviews with the people who build, buy and run sports media technology. {N['episodes']} episodes."},
+    ]
+    return Markup(json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def md(s):
+    """A line of site copy as Markdown: links kept with full addresses, other tags and arrows dropped."""
+    def link(m):
+        href, text = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).replace("\u2197", "").replace("\u2192", "").strip()
+        return f"[{text}]({SITE['base_url'] + '/' + href if href.startswith('#') else href})"
+    s = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', link, s)
+    return unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def llms_txt(posts):
+    """docs/llms.txt: the site as one plain page for AI assistants, written from the same copy as the pages."""
+    C, L, N, base = CONTENT, SITE["links"], SITE["numbers"], SITE["base_url"]
+    o = [f"# {SITE['person']} · {SITE['site_name']}", "", f"> {SITE['description']}", "",
+         f"{SITE['site_name']} is the name {SITE['person']} publishes and works under. Site: {base}/", "",
+         "## About", ""]
+    o += [f"- {k}: {md(v)}" for k, v in C["about"]["meta"]]
+    o += ["", "In his own words:", "", md(C["about"]["big"]), "", md(C["feature"]["title"]) + " " + md(C["feature"]["text"]), ""]
+    for p in C["about"]["paras"][1:]:
+        o += [md(p), ""]
+    o += ["## Services", ""]
+    o += [f"- {s['name']}: {md(s['text'])}" for s in C["services"]]
+    o += ["", " · ".join(C["availability"]) + ".", "", f"## {C['stage_page']['title']}", "", C["stage_lead"], ""]
+    o += [f"- {s['date']}, {s['role'].lower()}: {md(s['where'])} {md(s['what'])}" for s in C["stages"]]
+    o += ["", "Hosted online:", ""]
+    o += [f"- {a['name']} ({a['n']} {a['unit']}): {md(a['text'])}" for a in C["air"]]
+    o += ["", md(C["stage_page"]["offer"]), f"[The full stage record]({base}/stage/)", "", "## Interactive sport experiences and research", ""]
+    o += [f"- [{w['name']}]({w['href']}): {md(w['text'])}" for w in C["work"]]
+    o += ["", md(C["footer_note"]), "", "## Where to follow", ""]
+    for c in C["channels"]:
+        n = " ".join(x for x in (c.get("n", ""), c.get("unit", "")) if x)
+        o.append(f"- [{c['k']}: {c['title']}]({L[c['href']]}) ({n}). {md(c['text'])}")
+    o += ["", f"Numbers as of {N['as_of']}.", "", "## Latest articles", ""]
+    o += [f"- [{p['title']}]({p['url']}), {p['date']}" for p in posts]
+    o += ["", "## Contact", "", f"{C['cta']['line']} [{C['cta']['contact']}]({L['linkedin']})", ""]
+    open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8").write("\n".join(o))
+
+
 # ---------------------------------------------------------------- render
 def main():
     os.makedirs(IMG, exist_ok=True)
@@ -223,6 +295,7 @@ def main():
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
     env.globals.update(pic=pic, site=SITE, content=CONTENT, links=SITE["links"], numbers=SITE["numbers"],
                        base=SITE["base_url"], rel=releases(), posts=latest_posts(), notes=latest_notes(), year=datetime.date.today().year,
+                       ld=structured_data(),
                        built=datetime.date.today().isoformat())
     env.filters["safe_html"] = lambda s: Markup(s)
     env.filters["excerpt"] = note_excerpt
@@ -259,6 +332,7 @@ def main():
         for u in ("/", "/stage/", "/brand/"):
             f.write(f"  <url><loc>{SITE['base_url']}{u}</loc></url>\n")
         f.write("</urlset>\n")
+    llms_txt(env.globals["posts"])
     open(os.path.join(DOCS, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE['base_url']}/sitemap.xml\n")
     n = sum(len(fs) for _, _, fs in os.walk(DOCS))
     print(f"built {len(pages)} pages, {len(IMAGES)} images x {len(SIZES)} sizes, {n} files in docs/")
