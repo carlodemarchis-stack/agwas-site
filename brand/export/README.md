@@ -46,4 +46,14 @@ always written out, never abbreviated. Made by `make_video_logo.py` in this fold
 | `video-logo-on-dark-2160.png` | Transparent, white text: dark footage, intro and end cards |
 | `video-logo-on-light-2160.png` | Transparent, ink text: light backgrounds |
 
+## YouTube channel
+
+Made by `make_youtube.py` in this folder (`python3 brand/export/make_youtube.py`); the vector sources are
+`brand/youtube-picture.svg` and `brand/youtube-banner.svg`.
+
+| File | Where |
+|---|---|
+| `youtube-picture-1024.png` | Channel picture. YouTube crops it to a circle, so the square mark is smaller than on the LinkedIn tile and the ink fills the whole square |
+| `youtube-banner-2560x1440.png` | Channel banner. The page cover's lockup on Night, kept inside the middle 1546 × 423 that every device shows; the rest is plain Night for TVs |
+
 Regenerate: the renderer lives in the brand study's scratchpad; the geometry and colours are in `brand/README.md`.
