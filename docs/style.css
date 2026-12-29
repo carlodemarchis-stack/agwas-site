@@ -193,14 +193,19 @@ img{display:block;max-width:100%;height:auto}
 .stagerow img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%;background:#111}
 .stagerow.big img{aspect-ratio:3/2}
 .stagerow figcaption{margin-top:8px;font-size:14px;color:var(--text)}
-.stagerow.work4{grid-template-columns:repeat(4,1fr)}
-.work4 .tile{display:block;min-width:0}
+/* the experiences strip: a row of all ten, four in view; site.js makes it drift (.drift), otherwise it scrolls sideways */
+.stagerow.work4{--g:clamp(14px,2vw,28px);display:block;overflow-x:auto;scrollbar-width:none}
+.work4::-webkit-scrollbar{display:none}
+.work4 .track{display:flex;gap:var(--g)}
+.work4 .tile{display:block;min-width:0;flex:0 0 calc((100% - 3*var(--g))/4)}
+.work4.drift{overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .work4 .tile img{aspect-ratio:3/2;object-position:top;background:#f3f3f3}
 .work4 figcaption{margin-top:8px;font-size:14px;color:var(--text);display:block}
 .work4 figcaption b{color:var(--ink);font-weight:500;margin-right:4px}
 .work4 .tile:hover b{text-decoration:underline}
 @media (max-width:700px){
-  .stagerow,.stagerow.work4{display:flex;overflow-x:auto;gap:10px;margin:0 0 18px;padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stagerow{display:flex;overflow-x:auto;gap:10px;margin:0 0 18px;padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stagerow.work4{--g:10px}
   .stagerow::-webkit-scrollbar{display:none}
   .stagerow figure,.work4 .tile{flex:0 0 68%;scroll-snap-align:start}
   .stagerow img{aspect-ratio:3/2}.stagerow figcaption{font-size:12px}

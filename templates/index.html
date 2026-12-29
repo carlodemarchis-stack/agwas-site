@@ -9,6 +9,7 @@
   </picture>
   <div class="wrap">
     <header class="hero">
+      <div class="say">
       <p class="sentence"><span class="bar">I work with
         <span class="pick"><span id="whoTxt">{{ content.picker.tour[0][0] }}</span><select id="who" aria-label="Who I work with">
           {% for k in content.picker.who %}<option>{{ k }}</option>{% endfor %}
@@ -19,6 +20,7 @@
         </select></span></span>
       </p>
       <p class="answer"><span class="bar" id="answer"><b>{{ content.picker.who[content.picker.tour[0][0]] }}</b> On {{ content.picker.what[content.picker.tour[0][1]] }}.</span></p>
+      </div>
       <div class="who"><h1 class="bar">{{ content.byline[0] }}</h1><br class="lb"><span class="bar">{{ content.byline[1] }}</span></div>
       <p class="heroacts"><a class="hbtn" href="#services">{{ content.cta.offer }}</a><a class="hbtn alt" href="{{ links.linkedin }}">{{ content.cta.contact }}&nbsp;↗</a></p>
     </header>
@@ -130,11 +132,11 @@
 
     <div class="sub" id="dataviz">
       <h3 class="subhead">Interactive Sport Experiences</h3>
-      <div class="stagerow work4">
+      <div class="stagerow work4"><div class="track">
         {% for w in work_strip %}
         <a class="tile" href="{{ w.href }}">{{ pic(w.img, alt=w.name, sizes="(max-width:700px) 68vw, 25vw") }}<figcaption><b>{{ w.name }}</b> {{ w.short }}</figcaption></a>
         {% endfor %}
-      </div>
+      </div></div>
       <p class="stagelead">{{ (rel.count|words)|capitalize }} live experiences built from official feeds and updated every night: {{ rel.total }} releases since {{ rel.since }}, every one dated and noted. Best in landscape on a laptop or an iPad, fine on a phone. <a href="{{ links.dataviz }}">Open the hub ↗</a></p>
       <details class="fold">
         <summary><span>All {{ rel.count|words }}, and the research hub</span><i></i></summary>

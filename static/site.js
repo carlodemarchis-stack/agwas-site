@@ -46,7 +46,28 @@
     document.querySelector('.sentence').addEventListener(ev, stop, { passive: true });
   });
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-  paint(); start();
+  paint();
+
+  /* the sentence and its line of copy keep the height of the tallest pairing in the rotation, so the
+     sentence above and the byline and buttons below stay where they are while the words change */
+  var say = document.querySelector('.say'), probe = null, rt = null;
+  function reserve() {
+    if (!probe) {
+      var box = document.createElement('div'); box.setAttribute('aria-hidden', 'true');
+      box.style.cssText = 'height:0;overflow:hidden;visibility:hidden';
+      probe = say.cloneNode(true);
+      probe.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+      box.appendChild(probe); say.parentNode.appendChild(box);
+    }
+    var t = probe.querySelectorAll('.pick > span:first-child'), ans = probe.querySelector('.answer .bar'), max = 0;
+    TOUR.forEach(function (p) {
+      t[0].textContent = p[0]; t[1].textContent = p[1]; ans.innerHTML = '<b>' + A[p[0]] + '</b> On ' + B[p[1]] + '.';
+      max = Math.max(max, probe.offsetHeight);
+    });
+    say.style.minHeight = max + 'px';
+  }
+  if (say) { reserve(); window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reserve, 150); }); }
+  start();
 })();
 
 /* a link to something inside a closed fold opens the fold first */
@@ -73,6 +94,63 @@ document.addEventListener('click', function (e) {
   band.addEventListener('touchstart', stop, { passive: true });
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   start();
+})();
+
+/* the experiences strip: all ten drift slowly to the left and loop. Hover or keyboard focus holds
+   it; a drag, a sideways swipe or a sideways scroll moves it by hand. Without this script, or for
+   people who asked for less motion, it stays a plain row that scrolls sideways. */
+(function () {
+  var box = document.querySelector('.work4'), track = box && box.querySelector('.track'); if (!track) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var n = track.children.length, i, c;
+  for (i = 0; i < n; i++) {                       /* a second set, so the loop has no seam */
+    c = track.children[i].cloneNode(true);
+    c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c);
+  }
+  box.classList.add('drift');
+  var SPEED = 28;                                 /* px a second */
+  var pos = 0, last = 0, raf = 0, seen = !('IntersectionObserver' in window), hover = false, focus = false, drag = null, moved = false;
+  function put() {
+    var p = track.children[n].offsetLeft - track.children[0].offsetLeft;   /* one full set */
+    pos = ((pos % p) + p) % p;
+    track.style.transform = 'translate3d(' + -pos + 'px,0,0)';
+  }
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    if (last) pos += SPEED * Math.min(t - last, 100) / 1000;
+    last = t; put();
+  }
+  function sync() {
+    var on = seen && !hover && !focus && !drag && !document.hidden;
+    if (on && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  if (!seen) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }).observe(box);
+  document.addEventListener('visibilitychange', sync);
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+  box.addEventListener('pointerleave', function () { hover = false; sync(); });
+  box.addEventListener('focusin', function (e) {          /* tabbing in: stop and bring that tile to the left edge */
+    var tile = e.target.closest('.tile'); if (!tile || !tile.matches(':focus-visible')) return;
+    focus = true; sync(); box.scrollLeft = 0; pos = tile.offsetLeft; put();
+  });
+  box.addEventListener('focusout', function () { focus = false; sync(); });
+  box.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, pos: pos, id: e.pointerId }; moved = false; sync(); });
+  box.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) < 6) return;
+    if (!moved) { moved = true; box.setPointerCapture(drag.id); }
+    pos = drag.pos - dx; put();
+  });
+  function drop() { drag = null; sync(); }
+  box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+  box.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);   /* a drag is not a click */
+  box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  box.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); pos += e.deltaX; put();
+  }, { passive: false });
+  put(); sync();
 })();
 
 /* arrows get a span so they can nudge on hover; blocks below the first screen rise in once.
