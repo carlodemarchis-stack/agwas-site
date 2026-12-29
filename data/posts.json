@@ -1,5 +1,13 @@
 [
  {
+  "title": "Sportitalia: the free Italian sports channel that Cairo, DAZN and others tried to buy",
+  "url": "https://aguywithascarf.substack.com/p/sportitalia-the-free-italian-sports",
+  "date": "29 Dec 2026",
+  "iso": "2026-12-29",
+  "paid": false,
+  "episode": false
+ },
+ {
   "title": "😎 My 2026 in three minutes: A guy with a scarf",
   "url": "https://aguywithascarf.substack.com/p/my-2026-in-three-minutes-a-guy-with",
   "date": "22 Dec 2026",
@@ -30,13 +38,5 @@
   "iso": "2026-12-14",
   "paid": false,
   "episode": false
- },
- {
-  "title": "Ep. 62: Mercury intermedia - Can you copy Netflix and still get streaming UX right?",
-  "url": "https://aguywithascarf.substack.com/p/ep-62-mercury-intermedia-can-you",
-  "date": "10 Dec 2026",
-  "iso": "2026-12-10",
-  "paid": false,
-  "episode": true
  }
 ]
