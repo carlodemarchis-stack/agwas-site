@@ -18,20 +18,19 @@ img{display:block;max-width:100%;height:auto}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:17px}
 .nav .brand{font-weight:500}
 .nav .brand b{font-weight:500}
-.nav .brand img{display:none;width:22px;height:22px;vertical-align:-5px;margin-right:9px}
+.nav .brand img{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:9px}
 .nav .navbtn{display:none;padding:8px 14px;white-space:nowrap}
 .nav .navbtn .s{display:none}
 .nav .brand span{color:var(--mute);font-weight:400}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .nav a:hover,.nav a[aria-current]{color:var(--mute)}
-@media (max-width:700px){.nav{padding:14px 0;gap:10px}.nav .brand{white-space:nowrap;font-size:14px;flex:none}.nav ul{gap:11px;font-size:13.5px;flex:none}.nav ul a{white-space:nowrap}.nav .brand span{display:none}}
+@media (max-width:700px){.nav{padding:14px 0;gap:10px}.nav .brand{white-space:nowrap;font-size:14px;flex:none}.nav ul{gap:11px;font-size:13.5px;flex:none}.nav ul a{white-space:nowrap}.nav .brand span{display:none}.nav .brand img{display:none}}
 @media (max-width:360px){.nav .brand{font-size:13px}.nav ul{gap:9px;font-size:13px}}
 /* the same menu as a bar: it stays reachable down the page, leaves when you scroll down to read and
    returns when you scroll up; past the first screen it carries the mark, the current section and the button */
 .top{position:sticky;top:0;z-index:60;background:var(--paper);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .top.stuck{box-shadow:0 1px 0 var(--line)}
 .top.stuck .nav{padding:11px 0}
-.top.stuck .brand img{display:inline-block}
 .top.stuck .nav ul{margin-left:auto}
 .top.stuck .nav ul a{color:var(--mute)}
 .top.stuck .nav ul a:hover,.top.stuck .nav ul a.on,.top.stuck .nav ul a[aria-current]{color:var(--ink)}
@@ -40,7 +39,7 @@ img{display:block;max-width:100%;height:auto}
 .top.away{transform:translateY(-101%)}
 @media (max-width:700px){
   .top.stuck .nav{padding:9px 0}
-  .top.stuck .brand b{display:none}.top.stuck .brand img{margin-right:0}
+  .top.stuck .brand b{display:none}.top.stuck .brand img{display:inline-block;margin-right:0}
   .top.stuck .nav ul{margin-left:0}
   .top.stuck .navbtn{margin-left:0;padding:7px 10px;font-size:13px}
   .top.stuck .navbtn .l{display:none}.top.stuck .navbtn .s{display:inline}
@@ -66,6 +65,11 @@ img{display:block;max-width:100%;height:auto}
 .pick:hover,.pick:focus-within{border-color:#111}
 .pick::after{content:"";width:.3em;height:.3em;border-right:1.5px solid #111;border-bottom:1.5px solid #111;transform:translateY(-.3em) rotate(45deg);margin-left:3px}
 .pick select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+/* while the pairings rotate (site.js sets .run), a thread in the mark's four colours runs under the first word, then the second; at its end both change */
+.sentence.run .pick::before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:0 0 3px 3px;pointer-events:none;background:linear-gradient(90deg,#E3A95F 50%,#1FA6BD 50%);animation:thread1 10s linear both}
+.sentence.run .pick~.pick::before{background:linear-gradient(90deg,#2D6FD2 50%,#D7442B 50%);animation-name:thread2}
+@keyframes thread1{0%{clip-path:inset(0 100% 0 0)}50%,100%{clip-path:inset(0)}}
+@keyframes thread2{0%,50%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
 .pick .ghost{position:absolute;left:.3em;top:0;white-space:nowrap;pointer-events:none;transition:opacity .45s ease}
 .pick .measure{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:inherit}
 #whoTxt,#whatTxt{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;transition:width .6s cubic-bezier(.2,.7,.2,1),opacity .55s ease}

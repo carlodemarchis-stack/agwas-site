@@ -1,5 +1,6 @@
 /* The hero sentence: two pickers, a line of copy that follows them, and a ten-second rotation
-   that cross-fades between pairings until a visitor touches either picker. */
+   that cross-fades between pairings until a visitor touches either picker. A thin line under the
+   two words counts the ten seconds down and goes away when the rotation stops. */
 (function () {
   var data = JSON.parse(document.getElementById('picker-data').textContent);
   var A = data.who, B = data.what, TOUR = data.tour;
@@ -38,12 +39,14 @@
   }
   var step = 0, timer = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function tick() { step = (step + 1) % TOUR.length; fadeTo(function () { who.value = TOUR[step][0]; what.value = TOUR[step][1]; }); }
-  function start() { if (reduce || timer) return; timer = setInterval(tick, 10000); }
-  function stop() { clearInterval(timer); timer = null; }
+  var sentence = document.querySelector('.sentence');
+  function thread() { sentence.classList.remove('run'); void sentence.offsetWidth; sentence.classList.add('run'); }   /* the ten-second line under the words starts again */
+  function tick() { step = (step + 1) % TOUR.length; fadeTo(function () { who.value = TOUR[step][0]; what.value = TOUR[step][1]; }); thread(); }
+  function start() { if (reduce || timer) return; timer = setInterval(tick, 10000); thread(); }
+  function stop() { clearInterval(timer); timer = null; sentence.classList.remove('run'); }
   who.onchange = what.onchange = function () { stop(); paint(); };
   ['pointerdown', 'focusin', 'touchstart'].forEach(function (ev) {
-    document.querySelector('.sentence').addEventListener(ev, stop, { passive: true });
+    sentence.addEventListener(ev, stop, { passive: true });
   });
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   paint();
