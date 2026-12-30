@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages of the sport apps and the Research Hub, all on subdomains of this domain. Hand-kept list:
+     add a line when an app gains a public page. Submitted in Google Search Console (domain property). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dataviz.aguywithascarf.com/</loc></url>
+  <url><loc>https://dataviz.aguywithascarf.com/releases/</loc></url>
+  <url><loc>https://f1.aguywithascarf.com/</loc></url>
+  <url><loc>https://f1.aguywithascarf.com/help/</loc></url>
+  <url><loc>https://f1.aguywithascarf.com/replay/</loc></url>
+  <url><loc>https://tennis.aguywithascarf.com/</loc></url>
+  <url><loc>https://tennis.aguywithascarf.com/draws.html</loc></url>
+  <url><loc>https://tennis.aguywithascarf.com/wta.html</loc></url>
+  <url><loc>https://worldcupbracket.aguywithascarf.com/</loc></url>
+  <url><loc>https://top5.aguywithascarf.com/</loc></url>
+  <url><loc>https://top5.aguywithascarf.com/coaches.html</loc></url>
+  <url><loc>https://top5.aguywithascarf.com/scorers.html</loc></url>
+  <url><loc>https://top5.aguywithascarf.com/teams.html</loc></url>
+  <url><loc>https://nfl.aguywithascarf.com/</loc></url>
+  <url><loc>https://nba.aguywithascarf.com/</loc></url>
+  <url><loc>https://nba.aguywithascarf.com/index-2026-27.html</loc></url>
+  <url><loc>https://nba.aguywithascarf.com/towers-2026-27.html</loc></url>
+  <url><loc>https://nba.aguywithascarf.com/towers.html</loc></url>
+  <url><loc>https://nhl.aguywithascarf.com/</loc></url>
+  <url><loc>https://nhl.aguywithascarf.com/index-2026-27.html</loc></url>
+  <url><loc>https://nhl.aguywithascarf.com/towers-2026-27.html</loc></url>
+  <url><loc>https://nhl.aguywithascarf.com/towers.html</loc></url>
+  <url><loc>https://golf.aguywithascarf.com/</loc></url>
+  <url><loc>https://athletics.aguywithascarf.com/</loc></url>
+  <url><loc>https://athletics.aguywithascarf.com/help/</loc></url>
+  <url><loc>https://athletics.aguywithascarf.com/toplists/</loc></url>
+  <url><loc>https://athletics.aguywithascarf.com/ultimate/</loc></url>
+  <url><loc>https://elections.aguywithascarf.com/</loc></url>
+  <url><loc>https://elections.aguywithascarf.com/help/</loc></url>
+  <url><loc>https://elections.aguywithascarf.com/scorecard/</loc></url>
+  <url><loc>https://elections.aguywithascarf.com/sources/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/ibc2026/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/ibc2026/sources/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/swiss-sportstech/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/all/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/bundesliga/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/la-liga/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/ligue-1/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/premier-league/</loc></url>
+  <url><loc>https://research.aguywithascarf.com/youtube-season/serie-a/</loc></url>
+</urlset>
