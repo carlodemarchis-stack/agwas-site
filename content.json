@@ -290,7 +290,7 @@
   "services": [
     {
       "name": "Advisory",
-      "text": "Mid to long-term advisory roles at moments of transition, where strategy, product and business model have to move together. <b>Executive teams, founders, boards.</b>"
+      "text": "Mid to long-term advisory roles at moments of transition, where strategy, product and business model have to move together. <b>Executive teams, founders, boards.</b> <a class=\"u\" href=\"/advisory/\">How advisory works →</a>"
     },
     {
       "name": "Fractional roles",
@@ -310,11 +310,11 @@
     },
     {
       "name": "Courses and the book",
-      "text": "<b>Becoming a Better B2B Tech Vendor in Sports and Media</b>: <a class=\"u\" href=\"https://b2b.aguywithascarf.com/\">twelve video lessons ↗</a> and a 200-page companion book, <i>10 Things to Consider</i>, <a class=\"u\" href=\"https://www.amazon.it/dp/B0GP66Q1ZK\">on Amazon ↗</a>."
+      "text": "<b>Becoming a Better B2B Tech Vendor in Sports and Media</b>: <a class=\"u\" href=\"https://b2b.aguywithascarf.com/\">twelve video lessons ↗</a> and a 200-page companion book, <i>10 Things to Consider</i>, <a class=\"u\" href=\"https://www.amazon.it/dp/B0GP66Q1ZK\">on Amazon ↗</a>. <a class=\"u\" href=\"/vendors/\">For technology vendors →</a>"
     },
     {
       "name": "Data experiences",
-      "text": "Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product. <a class=\"u\" href=\"#dataviz\">The ten experiences →</a>"
+      "text": "Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product. <a class=\"u\" href=\"#dataviz\">The ten experiences →</a> <a class=\"u\" href=\"/rights-holders/\">For leagues and rights holders →</a>"
     }
   ],
   "availability": [
@@ -466,7 +466,30 @@
   "stage_page": {
     "title": "On stage, online and on air",
     "intro": "I prepare a panel the way I would prepare an interview. Before we go on stage I read what each guest has published in the last year, and I drop the questions they have already answered in public. On the day I keep time, and I interrupt when an answer turns into a sales pitch. When two guests disagree, I let them. A keynote gets one argument and the numbers that support it, with few enough slides that the room looks at me.",
-    "offer": "Available as moderator, host or keynote speaker for conferences, client events, webinars and podcasts, in English and Italian, remote or in person. Turin is the base; London, Madrid, Düsseldorf and Monaco have been the stages since October 2025."
+    "offer": "Available as moderator, host or keynote speaker for conferences, client events, webinars and podcasts, in English and Italian, remote or in person. Turin is the base; London, Madrid, Düsseldorf and Monaco have been the stages since October 2025.",
+    "head_title": "Moderator, host and keynote speaker for sports media events",
+    "faq": [
+      {
+        "q": "What do you do on stage?",
+        "a": "I moderate panels, round tables, webinars and live podcasts, and I give keynotes on streaming economics, AI in production and selling technology to sport."
+      },
+      {
+        "q": "How do you prepare a panel?",
+        "a": "The way I would prepare an interview. I read what each guest has published in the last year and drop the questions they have already answered in public. On the day I keep time, and I interrupt when an answer turns into a sales pitch."
+      },
+      {
+        "q": "Where have you been on stage?",
+        "a": "Nine stages since October 2025, in five countries, at SportsPro, SportsInnovation, SVG Europe, Festival della Serie A and SPORTEL among others. London, Madrid, Düsseldorf and Monaco have been the cities so far."
+      },
+      {
+        "q": "Which languages do you work in, and do you travel?",
+        "a": "English and Italian, remote or in person. I am based in Turin and I travel for the work."
+      },
+      {
+        "q": "How do I book you?",
+        "a": "Tell me the event, the date and the audience. <a class=\"u\" href=\"{linkedin}\">Message me on LinkedIn ↗</a> or <a class=\"u\" href=\"{email}\">email me</a>."
+      }
+    ]
   },
   "offer_page": {
     "title": "Your story, told on A Guy With A Scarf",
@@ -476,7 +499,10 @@
     ],
     "tagline": "Where decision-makers at the intersection of sports, media and technology come to listen",
     "badge": "50% off",
-    "strip": ["Vendor offer", "until 30 January 2027"],
+    "strip": [
+      "Vendor offer",
+      "until 30 January 2027"
+    ],
     "kicker": "For selected tech vendors only",
     "intro": "A video episode and an article about your company, prepared with you and published on my channels.",
     "callout": {
@@ -759,5 +785,183 @@
         "size": "1584 × 396"
       }
     ]
+  },
+  "pages": {
+    "advisory": {
+      "path": "/advisory/",
+      "nav": "Advisory and fractional roles",
+      "title": "Advisory and fractional roles",
+      "head_title": "Advisory and fractional roles in sports and media technology",
+      "desc": "Carlo De Marchis advises executive teams, founders and boards in sports and media technology on streaming, retention, monetisation and the practical impact of AI, in mid to long-term advisory and fractional roles.",
+      "lead": "I work with executive teams, founders and boards at moments of transition, where strategy, product and business model have to move together. Thirty-five years on the vendor side of sports and media technology come with me: Olympics, FIFA World Cups, UEFA, the NFL and Formula 1.",
+      "blocks": [
+        {
+          "title": "Who I work with",
+          "who": [
+            "executive teams",
+            "founders",
+            "boards"
+          ]
+        },
+        {
+          "title": "What we work on",
+          "what": [
+            "streaming economics",
+            "product and platform strategy",
+            "retention and monetisation",
+            "the practical impact of AI"
+          ]
+        },
+        {
+          "title": "How it works",
+          "services": [
+            "Advisory",
+            "Fractional roles"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between an advisory role and a fractional role?",
+          "a": "An advisory role runs over the mid to long term, at a moment of transition, next to the executive team, the founder or the board. A fractional role puts me inside your team as chief product, chief evangelist or chief strategy, with a start and an end date."
+        },
+        {
+          "q": "Which subjects do you advise on?",
+          "a": "Streaming economics, product and platform strategy, retention and monetisation, and the practical impact of AI."
+        },
+        {
+          "q": "Who is Carlo De Marchis?",
+          "a": "I am an advisor in sports and media technology, based in Turin, Italy. From 1988 to 2023 I was at Deltatre, as Group CTO, Chief Product &amp; Marketing Officer and Group Chief Evangelist, working on Olympics, FIFA World Cups, UEFA, the NFL and Formula 1. I publish as A Guy With A Scarf."
+        },
+        {
+          "q": "Where are you based, and do you travel?",
+          "a": "I am based in Turin, Italy, and I travel for the work. Engagements run remote or in person, in English or Italian."
+        },
+        {
+          "q": "Are you independent of the companies you write about?",
+          "a": "I advise companies in this industry, Dolby OptiView and Mercury Intermedia among them, so read the writing as interested rather than neutral. Collaborations are disclosed inside the paragraph where they appear."
+        },
+        {
+          "q": "How do I start?",
+          "a": "Tell me what you are working on, and I will tell you if I can help. I am selective by design. <a class=\"u\" href=\"{linkedin}\">Message me on LinkedIn ↗</a> or <a class=\"u\" href=\"{email}\">email me</a>."
+        }
+      ],
+      "theme": "streaming"
+    },
+    "vendors": {
+      "path": "/vendors/",
+      "nav": "For technology vendors",
+      "title": "For technology vendors",
+      "head_title": "For technology vendors in sports and media",
+      "desc": "For technology vendors selling into sport and media: positioning, pricing, delivery and renewal, from Carlo De Marchis, who spent his career on the vendor side. Advisory, a course and a book, content partnerships.",
+      "lead": "Positioning, pricing, delivery and surviving the renewal: I did all four from the vendor side. I was at Deltatre from 1988 to 2023, as Group CTO, Chief Product &amp; Marketing Officer and Group Chief Evangelist. Selling technology to sport is now the subject of my course and my book.",
+      "blocks": [
+        {
+          "title": "What I do with vendors",
+          "services": [
+            "Advisory",
+            "Fractional roles",
+            "Courses and the book",
+            "Content partnerships"
+          ]
+        },
+        {
+          "title": "What we work on",
+          "what": [
+            "selling technology to sport",
+            "product and platform strategy",
+            "telling the story in public"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What do you offer technology vendors?",
+          "a": "Advisory and fractional roles, the course <i>Becoming a Better B2B Tech Vendor in Sports and Media</i> with its companion book <i>10 Things to Consider</i>, and selective content partnerships through A Guy With A Scarf."
+        },
+        {
+          "q": "What is a content partnership?",
+          "a": "A booth tour, an interview series or event coverage, published on my channels with the disclosure written inside the paragraph. Dolby OptiView and Mercury Intermedia were the partners in 2026."
+        },
+        {
+          "q": "What is in the course and the book?",
+          "a": "The course is twelve video lessons, with the decks and the audio. The companion book, <i>10 Things to Consider</i>, is 200 pages and is <a class=\"u\" href=\"https://www.amazon.it/dp/B0GP66Q1ZK\">on Amazon ↗</a>."
+        },
+        {
+          "q": "Who is Carlo De Marchis?",
+          "a": "I am an advisor in sports and media technology, based in Turin, Italy. From 1988 to 2023 I was at Deltatre, as Group CTO, Chief Product &amp; Marketing Officer and Group Chief Evangelist, working on Olympics, FIFA World Cups, UEFA, the NFL and Formula 1. I publish as A Guy With A Scarf."
+        },
+        {
+          "q": "Where are you based, and do you travel?",
+          "a": "I am based in Turin, Italy, and I travel for the work. Engagements run remote or in person, in English or Italian."
+        },
+        {
+          "q": "How do I start?",
+          "a": "Tell me what you are working on, and I will tell you if I can help. I am selective by design. <a class=\"u\" href=\"{linkedin}\">Message me on LinkedIn ↗</a> or <a class=\"u\" href=\"{email}\">email me</a>."
+        }
+      ],
+      "theme": "ai"
+    },
+    "rights-holders": {
+      "path": "/rights-holders/",
+      "nav": "For leagues and rights holders",
+      "title": "For leagues and rights holders",
+      "head_title": "For leagues and rights holders: reading the sports technology market",
+      "desc": "For leagues and rights holders: a reading of the sports technology market from Carlo De Marchis, who sold into it for a living. Streaming economics, the practical impact of AI, live data experiences.",
+      "lead_who": "leagues and rights holders",
+      "lead": "I know how a vendor positions, prices and delivers, because for thirty-five years I was the one across the table.",
+      "blocks": [
+        {
+          "title": "What we work on",
+          "what": [
+            "the practical impact of AI",
+            "streaming economics",
+            "retention and monetisation"
+          ]
+        },
+        {
+          "title": "How it works",
+          "services": [
+            "Advisory",
+            "Data experiences",
+            "Keynotes and talks"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What do you do for leagues and rights holders?",
+          "a": "I read the technology market for you from the vendor side: which streaming, data and AI products ship, which ones only demo, and who runs the tools."
+        },
+        {
+          "q": "Do you build data experiences for rights holders?",
+          "a": "Yes. I design and direct live sport data visualisation. Ten public experiences built from official feeds are online at <a class=\"u\" href=\"{dataviz}\">dataviz.aguywithascarf.com ↗</a>, and I bring the same craft to your product."
+        },
+        {
+          "q": "Who is Carlo De Marchis?",
+          "a": "I am an advisor in sports and media technology, based in Turin, Italy. From 1988 to 2023 I was at Deltatre, as Group CTO, Chief Product &amp; Marketing Officer and Group Chief Evangelist, working on Olympics, FIFA World Cups, UEFA, the NFL and Formula 1. I publish as A Guy With A Scarf."
+        },
+        {
+          "q": "Where are you based, and do you travel?",
+          "a": "I am based in Turin, Italy, and I travel for the work. Engagements run remote or in person, in English or Italian."
+        },
+        {
+          "q": "Are you independent of the companies you write about?",
+          "a": "I advise companies in this industry, Dolby OptiView and Mercury Intermedia among them, so read the writing as interested rather than neutral. Collaborations are disclosed inside the paragraph where they appear."
+        },
+        {
+          "q": "How do I start?",
+          "a": "Tell me what you are working on, and I will tell you if I can help. I am selective by design. <a class=\"u\" href=\"{linkedin}\">Message me on LinkedIn ↗</a> or <a class=\"u\" href=\"{email}\">email me</a>."
+        }
+      ],
+      "theme": "streaming"
+    }
+  },
+  "writing_page": {
+    "title": "Writing",
+    "head_title": "Writing on sports media, streaming and AI",
+    "desc": "Articles by Carlo De Marchis on streaming, rights deals, AI and technology in sports media, grouped by theme. The long form of A Guy With A Scarf, published on Substack.",
+    "lead": "The long reads of A Guy With A Scarf since July 2026, grouped by theme. Each one has a page here with what it covers, and the full text is on Substack.",
+    "premium": "Premium"
   }
 }

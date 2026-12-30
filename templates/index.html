@@ -164,7 +164,7 @@
         <li><span class="d"><time datetime="{{ p.iso }}">{{ p.date }}</time></span><span class="r">{% if p.episode %}Episode{% elif p.paid %}Premium{% else %}Article{% endif %}</span><span class="t"><a href="{{ p.url }}"><b>{{ p.title }}</b></a></span></li>
         {% endfor %}
       </ul>
-      <p class="more"><a href="{{ links.substack }}">All articles on Substack ↗</a></p>
+      <p class="more"><a href="/writing/">The writing, by theme →</a> &nbsp;·&nbsp; <a href="{{ links.substack }}">All articles on Substack ↗</a></p>
     </div>
     {% endif %}
     <div class="channels">

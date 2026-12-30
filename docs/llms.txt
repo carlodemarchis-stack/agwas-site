@@ -22,15 +22,19 @@ I advise companies in this industry, Dolby OptiView and Mercury Intermedia among
 
 ## Services
 
-- Advisory: Mid to long-term advisory roles at moments of transition, where strategy, product and business model have to move together. Executive teams, founders, boards.
+- Advisory: Mid to long-term advisory roles at moments of transition, where strategy, product and business model have to move together. Executive teams, founders, boards. [How advisory works](https://aguywithascarf.com/advisory/)
 - Fractional roles: Chief product, chief evangelist, chief strategy, for a season rather than a slide deck. Inside your team, with a start and an end date.
 - Content partnerships: Selective collaborations through A Guy with a Scarf: booth tours, interview series, event coverage, with the disclosure written inside the paragraph. Dolby OptiView and Mercury Intermedia in 2026.
 - Moderation, live and online: Panels, round tables, webinars and live podcasts, prepared like an interview and run to time. Nine stages since October 2025 and five formats hosted online. [The stage record](https://aguywithascarf.com/#stage)
 - Keynotes and talks: Streaming economics, AI in production, selling technology to sport. SportsPro, SportsInnovation, SVG Europe, Festival della Serie A, SPORTEL. [The stage record](https://aguywithascarf.com/#stage)
-- Courses and the book: Becoming a Better B2B Tech Vendor in Sports and Media: [twelve video lessons](https://b2b.aguywithascarf.com/) and a 200-page companion book, 10 Things to Consider, [on Amazon](https://www.amazon.it/dp/B0GP66Q1ZK).
-- Data experiences: Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product. [The ten experiences](https://aguywithascarf.com/#dataviz)
+- Courses and the book: Becoming a Better B2B Tech Vendor in Sports and Media: [twelve video lessons](https://b2b.aguywithascarf.com/) and a 200-page companion book, 10 Things to Consider, [on Amazon](https://www.amazon.it/dp/B0GP66Q1ZK). [For technology vendors](https://aguywithascarf.com/vendors/)
+- Data experiences: Design and direction of live sport data visualisation. Ten public experiences built from official feeds, and the same craft for your product. [The ten experiences](https://aguywithascarf.com/#dataviz) [For leagues and rights holders](https://aguywithascarf.com/rights-holders/)
 
 Remote or in person · Based in Turin, I travel for the work · Selective by design.
+
+- [Advisory and fractional roles](https://aguywithascarf.com/advisory/): Carlo De Marchis advises executive teams, founders and boards in sports and media technology on streaming, retention, monetisation and the practical impact of AI, in mid to long-term advisory and fractional roles.
+- [For technology vendors](https://aguywithascarf.com/vendors/): For technology vendors selling into sport and media: positioning, pricing, delivery and renewal, from Carlo De Marchis, who spent his career on the vendor side. Advisory, a course and a book, content partnerships.
+- [For leagues and rights holders](https://aguywithascarf.com/rights-holders/): For leagues and rights holders: a reading of the sports technology market from Carlo De Marchis, who sold into it for a living. Streaming economics, the practical impact of AI, live data experiences.
 
 ## On stage, online and on air
 
@@ -96,6 +100,101 @@ Numbers as of 2026-12-14.
 - [Nine mini Super Bowls abroad: what is the NFL building? 10 things to consider](https://aguywithascarf.substack.com/p/nine-mini-super-bowls-abroad-what), 21 Dec 2026
 - [Golden Boy 2026 in Turin: young players, legendary execs and World Cup winners](https://aguywithascarf.substack.com/p/golden-boy-2026-in-turin-young-players), 15 Dec 2026
 - [Are we ready for this? Big AI walks into sports tech with GPT-6.3 Astra](https://aguywithascarf.substack.com/p/are-we-ready-for-this-big-ai-walks), 14 Dec 2026
+
+## Writing, by theme (https://aguywithascarf.com/writing/)
+
+### Conversations
+
+- [Ep. 62: Mercury intermedia - Can you copy Netflix and still get streaming UX right?](https://aguywithascarf.com/writing/ep-62-mercury-intermedia-can-you/), 10 Dec 2026: Rusty Mitchell and Jessi Juart from Mercury Intermedia's design team: why most streaming apps copy the Netflix template, where those copies break on TV, in sport and across platforms.
+- [Ep. 61: What six years running sport at AWS taught Julie Souza](https://aguywithascarf.com/writing/ep-61-what-six-years-running-sport/), 16 Oct 2026: A conversation on the three-bucket test for any technology project, who should quarterback a multi-vendor deal, and where the next generation’s judgement comes from if AI takes the junior jobs.
+- [A guy with a scarf asks a question to Jan Ozer](https://aguywithascarf.com/writing/a-guy-with-a-scarf-asks-a-question/), 7 Sep 2026: Untangling MOQ in streaming before the IBC 2026
+- [Ep. 59: Gabriella Vacca - International Executive in Telco and Streaming - Movement Is Life](https://aguywithascarf.com/writing/ep-59-gabriella-vacca-international/), 5 Aug 2026: Thirty years from Olivetti, to the USA, to SKY, and what must change when your team becomes too large to know everyone by name
+- [Ep. 58: Dani Markovits - Why LinkedIn Now Measures the Person Behind the Post](https://aguywithascarf.com/writing/ep-58-dani-markovits-why-linkedin/), 15 Jul 2026: The Shake Content CCO on the platform’s credibility shift, why athletes are finally moving in, and why the person now carries the brand
+- [Ep. 83: Philipp Männer - How Rally Built a Direct-to-Fan Business](https://aguywithascarf.com/writing/ep-83-philipp-manner-how-rally-built/), 14 Jul 2026: WRC All Live, Rally.TV, and the localization playbook for a sport where the US is already the number one digital market
+
+### From the events
+
+- [Golden Boy 2026 in Turin: young players, legendary execs and World Cup winners](https://aguywithascarf.com/writing/golden-boy-2026-in-turin-young-players/), 15 Dec 2026: Tuttosport crowned Europe’s best young players in Turin with Laporta, Mendes and Berta in the room and almost every winner on a video link, a year before the award’s 25th edition.
+- [SportsPro Media Summit 2026, day 2 in Madrid: seven sessions in one read](https://aguywithascarf.com/writing/sportspro-media-summit-2026-day-2/), 3 Dec 2026: The BBC put my F1Viz on its slides as an example of fans building their own products, and the rest of day two in Madrid, from JioStar’s billion screens to DAZN, YouTube, FAST, media rights
+- [SportsPro Media Summit 2026, day 1 in Madrid: ten sessions in one read](https://aguywithascarf.com/writing/sportspro-media-summit-2026-day-1/), 2 Dec 2026: My two panels, on basketball’s two routes to DTC with FIBA, LBA and Big Blue Marble and on AI in production with Lenovo and Telefónica, Dolby OptiView’s live personalisation demo, and the rest of day
+- [SFS26 in Torino: a morning at a sport conference in my city (for once)](https://aguywithascarf.com/writing/sfs26-in-torino-a-morning-at-a-sport/), 10 Nov 2026: Notes from a morning at the Allianz Stadium, where Serie A showed up in force and showed it can build
+- [SPORTEL Monaco 2026 Day 1: A summary](https://aguywithascarf.com/writing/sportel-monaco-2026-day-1-a-summary/), 20 Oct 2026: Eight sessions on the Speakers Stage Ravel, from AI governance and YouTube to Ligue 1+, the Olympics and the World Athletics Ultimate Championship, plus what I saw on the floor.
+- [Dolby OptiView IBC 2026, booth tour in three interviews and my take on it](https://aguywithascarf.com/writing/dolby-optiview-ibc-2026-booth-tour/), 14 Oct 2026: Three days at Stand 5.F86, three recorded conversations with the people who build the product, a Google Ad Manager certification, and a close look at the demos that drew the crowd.
+- [Wave 2026 in Turin: Berners-Lee, Ive, Kalshi and DeepMind on stage](https://aguywithascarf.com/writing/wave-2026-in-turin-berners-lee-ive/), 7 Oct 2026: Berners-Lee on the end of the click, Beeple’s robot dogs, a 22 billion dollar prediction market, Jony Ive on the Ferrari Luce, and DeepMind reading a World Cup final with Chiellini.
+- [What a Broadcaster, a Content Platform and a Video Infrastructure Vendor Say About Building a Sports Media Stack for AI](https://aguywithascarf.com/writing/what-a-broadcaster-a-content-platform/), 30 Sep 2026: Sean Hunter of Fox, Daniel Kirschner of Greenfly and Chris Wilson of MediaKind on the panel I moderated at SportsPro AI and Tech 2026.
+- [SportsPro AI + Tech 2026: what sport is getting back from AI](https://aguywithascarf.com/writing/sportspro-ai-tech-2026-what-sport/), 30 Sep 2026: SportsPro AI + Tech · London Stadium · 29 September 2026
+- [10 Questions I Took to IBC 2026. Which Ones Got Answered?](https://aguywithascarf.com/writing/10-questions-i-took-to-ibc-2026-which/), 16 Sep 2026: Four answered, three partly, three still open. The post-show report on my own to-do list
+- [10 Questions I Am Taking to IBC 2026](https://aguywithascarf.com/writing/10-questions-i-am-taking-to-ibc-2026/), 31 Aug 2026: My personal curiosity vibe-checking to-do list
+
+### Data and fan experience
+
+- [Love this: NBA Prime 360 videos - deep dive](https://aguywithascarf.com/writing/love-this-nba-prime-360-videos-deep/), 16 Nov 2026: Amazon’s AI replays rebuild NBA plays in 3D and fly a virtual camera through them. How Prime 360 works, what Amazon hasn’t disclosed, and which sports could use it next.
+- [Ronaldo hands back the No.7. How he and the other top players use YouTube](https://aguywithascarf.com/writing/ronaldo-hands-back-the-no7-how-he/), 6 Nov 2026: 19 player channels, 119 million subscribers and a posting habit that looks like an events calendar, with numbers from my YouTube Football Tracker platform
+- [Following Belotti to Modena: what Torino fans tell us about knowing and owning the fan](https://aguywithascarf.com/writing/following-belotti-to-modena-what/), 1 Nov 2026: Torino fans still follow their former captain, now scoring in Serie B for Modena. What that tells clubs about knowing the fan, and why nobody owns one.
+- [10 things to consider about the Two Circles Fan Economy 2026 report](https://aguywithascarf.com/writing/10-things-to-consider-about-the-two/), 21 Oct 2026: What the report says, where I agree, and why five ten-year-olds in Turin make me doubt the word “ownership”
+- [FIFA wants fan journey tech for the Women’s World Cup 2027, next-generation wearables and connected substitution boards](https://aguywithascarf.com/writing/fifa-wants-fan-journey-tech-for-the/), 4 Oct 2026: The FIFA Innovation Programme has opened three challenges: a tournament-specific one for Brazil 2027, and two open-ended ones for player wearables and digital substitution boards.
+- [Athletics: Every world record ever set, as a film.](https://aguywithascarf.com/writing/athletics-every-world-record-ever/), 11 Sep 2026: The World Record Film turns the whole history of athletics records into cards you flip through — one film for the men, one for the women, 33 cards each.
+- [I finally built the NFL standings I designed years ago. Love it? Hate it?](https://aguywithascarf.com/writing/i-finally-built-the-nfl-standings/), 8 Sep 2026: The NFL Season Tower puts all 272 regular-season games on one screen and shows the standings as a shape: wins stack up, losses hang down, and you can replay the season week by week.
+- [F1 Season Interactive Experience](https://aguywithascarf.com/writing/f1-season-interactive-experience/), 12 Aug 2026: After World Cup and Tennis, my third attempt at creating an alternative experience for interactive sport. A showcase.
+- [Road to the Final: A field guide to the World Cup 2026 bracket app](https://aguywithascarf.com/writing/road-to-the-final-a-field-guide-to/), 19 Jul 2026: My way to enjoy this FIFA World Cup building interactive fan experiences I always dreamt I could design, develop and launch.
+- [16 Teams Left and What a Night: An Interactive Experience](https://aguywithascarf.com/writing/16-teams-left-and-what-a-night-an/), 4 Jul 2026: The last 16 are set, and the next round starts deciding who reaches the quarter finals.
+- [Road to the Final — or how a bracket refused to leave me alone](https://aguywithascarf.com/writing/road-to-the-final-or-how-a-bracket/), 1 Jul 2026: A scroll-stopping infographic by Emilio Sansolini, a stubborn itch, and a little web page I’ll keep tinkering with.
+
+### AI and technology
+
+- [Are we ready for this? Big AI walks into sports tech with GPT-6.3 Astra](https://aguywithascarf.com/writing/are-we-ready-for-this-big-ai-walks/), 14 Dec 2026: OpenAI’s new flagship model watches and listens to video, and it chose sport for its launch demos. What shipped, what the demos show, which vendors are exposed, and why live sport sits outside this.
+- [“There is no indication that this is due to a cyber attack”](https://aguywithascarf.com/writing/there-is-no-indication-that-this/), 18 Nov 2026: Outages, breaches and AI: what four weeks of security notices in my own tech stack taught me about building, troubleshooting and explaining failures
+- [Vizrt buys Chyron: what the deal means for broadcasters, venues and the graphics market](https://aguywithascarf.com/writing/vizrt-buys-chyron-what-the-deal-means/), 13 Nov 2026: Ten questions on the acquisition that brings the company behind the lower third into Vizrt, with reactions so far and a history of both companies
+- [After the PHP flaw, who in football is running PHP?](https://aguywithascarf.com/writing/after-the-php-flaw-who-in-football/), 23 Oct 2026: A passive scan of the 96 club websites in Europe’s top five leagues, read from the front door on one morning: which stacks they run, what sits in front of them, and where a bug would hurt most.
+- [Mercury Quicksilver Stream, a streaming platform you can change without rebuilding it](https://aguywithascarf.com/writing/mercury-quicksilver-stream-and-a/), 6 Oct 2026: Stephen Tallent, CEO and CTO, on swapping vendors behind the apps, no lock-in including themselves, customer control and ownership, and an AI integration that lets producers change the app easily.
+- [What if there is another way to buy a streaming tech stack?](https://aguywithascarf.com/writing/what-if-there-is-another-way-to-buy/), 10 Sep 2026: Own the platform, rent the expertise, keep the right to change your mind on every supplier.
+
+### Streaming, rights and the business of sport
+
+- [Sportitalia: the free Italian sports channel that Cairo, DAZN and others tried to buy](https://aguywithascarf.com/writing/sportitalia-the-free-italian-sports/), 29 Dec 2026: The story of a small free-to-air football channel, from bankruptcy to the journalist who now owns it and the failed bids by the publisher of La Gazzetta dello Sport and DAZN
+- [Nine mini Super Bowls abroad: what is the NFL building? 10 things to consider](https://aguywithascarf.com/writing/nine-mini-super-bowls-abroad-what/), 21 Dec 2026: A record nine games on four continents in 2026, read through Vogue’s diary of the parties and tunnel walks and through the business behind them
+- [What does beIN’s €1.5bn buy, and what does Ligue 1 give up? 10 things to consider](https://aguywithascarf.com/writing/what-does-beins-15bn-buy-and-what/), 8 Dec 2026: beIN Sports takes every Ligue 1 match in France from 2027 to 2032, Disney loses the auction, and Ligue 1+ gets one last season as the home of the league.
+- [Is it time to leave streaming if you’re looking for a job?](https://aguywithascarf.com/writing/is-it-time-to-leave-streaming-if/), 1 Dec 2026: Dan Rayburn just told people looking for work in media streaming to look outside the industry, and I think he was right to write it.
+- [DAZN and FIBA launch BasketballTV: 10 things to consider](https://aguywithascarf.com/writing/dazn-and-fiba-launch-basketballtv/), 25 Nov 2026: FIBA’s Courtside 1891 is now BasketballTV, exclusive on DAZN, the latest rights holder’s own streaming service to move onto the DAZN app
+- [Is Netflix really the frontrunner for the 2030 World Cup in the US? 10 things to consider](https://aguywithascarf.com/writing/is-netflix-really-the-frontrunner/), 20 Nov 2026: The Guardian named Netflix the favourite for the US rights on the word of one unnamed buyer, Dan Rayburn called the coverage that followed misleading.
+- [What the World Cup taught us about streaming live sport](https://aguywithascarf.com/writing/what-the-world-cup-taught-us-about/), 12 Nov 2026: At Streaming Media Connect with Matt Stagg, Jon Giegengack, Tony Marlow and Tim Westcott: how the 2026 World Cup was streamed and what comes next
+- [Munich wants the Olympics back. Is it a good idea?](https://aguywithascarf.com/writing/munich-wants-the-olympics-back-is/), 29 Sep 2026: Germany has picked Munich as its candidate for the 2036, 2040 or 2044 Summer Games, reusing the 1972 Olympic Park.
+- [World Athletics Ultimate Championship: An Innovation Attempt - I will Be Watching](https://aguywithascarf.com/writing/world-athletics-ultimate-championship/), 9 Aug 2026: A brave attempt to innovate a very traditional sport
+- [10 Things to Consider About Streaming the World Cup](https://aguywithascarf.com/writing/10-things-to-consider-about-streaming/), 6 Aug 2026: It took me some weeks to figure out what happened in streaming during last month an a half for the World Cup.
+
+## Questions
+
+**What is the difference between an advisory role and a fractional role?** An advisory role runs over the mid to long term, at a moment of transition, next to the executive team, the founder or the board. A fractional role puts me inside your team as chief product, chief evangelist or chief strategy, with a start and an end date.
+
+**Which subjects do you advise on?** Streaming economics, product and platform strategy, retention and monetisation, and the practical impact of AI.
+
+**Who is Carlo De Marchis?** I am an advisor in sports and media technology, based in Turin, Italy. From 1988 to 2023 I was at Deltatre, as Group CTO, Chief Product & Marketing Officer and Group Chief Evangelist, working on Olympics, FIFA World Cups, UEFA, the NFL and Formula 1. I publish as A Guy With A Scarf.
+
+**Where are you based, and do you travel?** I am based in Turin, Italy, and I travel for the work. Engagements run remote or in person, in English or Italian.
+
+**Are you independent of the companies you write about?** I advise companies in this industry, Dolby OptiView and Mercury Intermedia among them, so read the writing as interested rather than neutral. Collaborations are disclosed inside the paragraph where they appear.
+
+**How do I start?** Tell me what you are working on, and I will tell you if I can help. I am selective by design. [Message me on LinkedIn](https://www.linkedin.com/in/carlodemarchis/) or [email me](mailto:carlodemarchis@gmail.com).
+
+**What do you offer technology vendors?** Advisory and fractional roles, the course Becoming a Better B2B Tech Vendor in Sports and Media with its companion book 10 Things to Consider, and selective content partnerships through A Guy With A Scarf.
+
+**What is a content partnership?** A booth tour, an interview series or event coverage, published on my channels with the disclosure written inside the paragraph. Dolby OptiView and Mercury Intermedia were the partners in 2026.
+
+**What is in the course and the book?** The course is twelve video lessons, with the decks and the audio. The companion book, 10 Things to Consider, is 200 pages and is [on Amazon](https://www.amazon.it/dp/B0GP66Q1ZK).
+
+**What do you do for leagues and rights holders?** I read the technology market for you from the vendor side: which streaming, data and AI products ship, which ones only demo, and who runs the tools.
+
+**Do you build data experiences for rights holders?** Yes. I design and direct live sport data visualisation. Ten public experiences built from official feeds are online at [dataviz.aguywithascarf.com](https://dataviz.aguywithascarf.com/), and I bring the same craft to your product.
+
+**What do you do on stage?** I moderate panels, round tables, webinars and live podcasts, and I give keynotes on streaming economics, AI in production and selling technology to sport.
+
+**How do you prepare a panel?** The way I would prepare an interview. I read what each guest has published in the last year and drop the questions they have already answered in public. On the day I keep time, and I interrupt when an answer turns into a sales pitch.
+
+**Where have you been on stage?** Nine stages since October 2025, in five countries, at SportsPro, SportsInnovation, SVG Europe, Festival della Serie A and SPORTEL among others. London, Madrid, Düsseldorf and Monaco have been the cities so far.
+
+**Which languages do you work in, and do you travel?** English and Italian, remote or in person. I am based in Turin and I travel for the work.
+
+**How do I book you?** Tell me the event, the date and the audience. [Message me on LinkedIn](https://www.linkedin.com/in/carlodemarchis/) or [email me](mailto:carlodemarchis@gmail.com).
 
 ## Contact
 

@@ -16,6 +16,7 @@ import re
 import shutil
 import sys
 import urllib.request
+import urllib.parse
 from html import unescape
 from zoneinfo import ZoneInfo
 
@@ -89,6 +90,81 @@ def latest_posts(n=5):
         os.makedirs(os.path.dirname(POSTS_CACHE), exist_ok=True)
         json.dump(out, open(POSTS_CACHE, "w"), indent=1, ensure_ascii=False)
     return out or cached
+
+
+# ---------------------------------------------------------------- the writing section
+ARTICLES_CACHE = os.path.join(ROOT, "data", "articles.json")
+SKIP_HEADINGS = {"sources", "links", "guests", "my take", "executive summary", "full video episode on youtube",
+                 "the directory behind this article", "so", "subscribe", "disclosure"}
+
+
+def plain(h):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", h)).replace("\u00a0", " ")).strip()
+
+
+def article_detail(slug):
+    """What an article page shows beyond the title and subtitle: the article's own section headings
+    and the paragraph it opens with. Carlo's words only; nothing here is written by the build."""
+    body = fetch_json(f"{SITE['links']['substack']}api/v1/posts/{slug}").get("body_html") or ""
+    heads = [(int(l), plain(t)) for l, t in re.findall(r"<h([2-4])[^>]*>(.*?)</h\1>", body, flags=re.S)]
+    heads = [(l, t) for l, t in heads if t and t.lower().rstrip(":.") not in SKIP_HEADINGS]
+    points = [t for l, t in heads if l == 2]
+    if len(points) < 3:
+        points = [t for l, t in heads]
+    opening, n = [], 0
+    for p in re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S):
+        t = plain(p)
+        if len(t.split()) < 8:
+            continue
+        opening.append(t); n += len(t.split())
+        if n >= 45 or len(opening) == 2:
+            break
+    return {"points": points[:12], "opening": opening}
+
+
+def articles():
+    """Long-form pieces since SITE.writing.since, newest first. Free ones get a page on the site; premium ones
+    are listed and link to Substack. The list comes from Substack's archive (cursor-paged, 25 at a time); each
+    article's headings are fetched once and kept in data/articles.json, which is also what a build without
+    Substack (the nightly Action) serves."""
+    W = SITE["writing"]
+    cached = json.load(open(ARTICLES_CACHE)) if os.path.exists(ARTICLES_CACHE) else []
+    known = {a["slug"]: a for a in cached}
+    out, cursor = [], None
+    try:
+        while True:
+            d = fetch_json(SITE["links"]["substack"] + "api/v1/archive?sort=new&limit=25"
+                           + ("&cursor=" + urllib.parse.quote(cursor) if cursor else ""))
+            page = d.get("posts", [])
+            for p in page:
+                iso = p["post_date"][:10]
+                if iso < W["since"] or p.get("type") not in ("newsletter", "podcast") or (p.get("wordcount") or 0) < W["min_words"]:
+                    continue
+                a = {"slug": p["slug"], "title": p["title"].strip(), "subtitle": (p.get("subtitle") or "").strip(),
+                     "url": p["canonical_url"], "iso": iso, "words": p["wordcount"],
+                     "paid": p.get("audience") == "only_paid"}
+                old = known.get(a["slug"], {})
+                if not a["paid"]:
+                    a.update({k: old[k] for k in ("points", "opening")} if "points" in old else article_detail(a["slug"]))
+                out.append(a)
+            cursor = d.get("nextCursor")
+            if not cursor or not page or page[-1]["post_date"][:10] < W["since"]:
+                break
+    except Exception as e:
+        print(f"substack: writing section served from cache, {len(cached)} articles ({e})")
+        out = cached
+    if out and out != cached:
+        os.makedirs(os.path.dirname(ARTICLES_CACHE), exist_ok=True)
+        json.dump(out, open(ARTICLES_CACHE, "w"), indent=1, ensure_ascii=False)
+    themes = W["themes"]
+    for a in out:
+        hay = f" {a['title']} {a['subtitle']} ".lower()
+        a["theme"] = next((t for t in themes if any(a["title"].lower().startswith(s) for s in t.get("starts", []))
+                           or any(w in hay for w in t["words"])), themes[-1])
+        a["date"] = datetime.date.fromisoformat(a["iso"]).strftime("%-d %b %Y")
+        a["minutes"] = max(1, round(a["words"] / 230))
+        a["path"] = None if a["paid"] else f"/writing/{a['slug']}/"
+    return out
 
 
 # ---------------------------------------------------------------- the latest day of Substack Notes
@@ -251,16 +327,31 @@ def structured_data():
     return Markup(json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/"))
 
 
+def fill(s):
+    """{linkedin}, {email}, {dataviz} in a line of copy become the addresses in site.json."""
+    return re.sub(r"\{(\w+)\}", lambda m: SITE["links"].get(m.group(1), m.group(0)), s)
+
+
+def page_ld(*nodes):
+    return Markup(json.dumps({"@context": "https://schema.org", "@graph": list(nodes)}, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def faq_ld(url, faq):
+    return {"@type": "FAQPage", "@id": url + "#faq", "url": url, "mainEntity": [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(fill(f["a"])).replace("\u2197", "").strip()}} for f in faq]}
+
+
 def md(s):
     """A line of site copy as Markdown: links kept with full addresses, other tags and arrows dropped."""
     def link(m):
         href, text = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).replace("\u2197", "").replace("\u2192", "").strip()
-        return f"[{text}]({SITE['base_url'] + '/' + href if href.startswith('#') else href})"
+        href = SITE["base_url"] + "/" + href if href.startswith("#") else SITE["base_url"] + href if href.startswith("/") else href
+        return f"[{text}]({href})"
     s = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', link, s)
     return unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
 
-def llms_txt(posts):
+def llms_txt(posts, arts):
     """docs/llms.txt: the site as one plain page for AI assistants, written from the same copy as the pages."""
     C, L, N, base = CONTENT, SITE["links"], SITE["numbers"], SITE["base_url"]
     o = [f"# {SITE['person']} · {SITE['site_name']}", "", f"> {SITE['description']}", "",
@@ -272,7 +363,9 @@ def llms_txt(posts):
         o += [md(p), ""]
     o += ["## Services", ""]
     o += [f"- {s['name']}: {md(s['text'])}" for s in C["services"]]
-    o += ["", " · ".join(C["availability"]) + ".", "", f"## {C['stage_page']['title']}", "", C["stage_lead"], ""]
+    o += ["", " · ".join(C["availability"]) + ".", ""]
+    o += [f"- [{p['nav']}]({base}{p['path']}): {p['desc']}" for p in C["pages"].values()]
+    o += ["", f"## {C['stage_page']['title']}", "", C["stage_lead"], ""]
     o += [f"- {s['date']}, {s['role'].lower()}: {md(s['where'])} {md(s['what'])}" for s in C["stages"]]
     o += ["", "Hosted online:", ""]
     o += [f"- {a['name']} ({a['n']} {a['unit']}): {md(a['text'])}" for a in C["air"]]
@@ -284,7 +377,17 @@ def llms_txt(posts):
         o.append(f"- [{c['k']}: {c['title']}]({L[c['href']]}) ({n}). {md(c['text'])}")
     o += ["", f"Numbers as of {N['as_of']}.", "", "## Latest articles", ""]
     o += [f"- [{p['title']}]({p['url']}), {p['date']}" for p in posts]
-    o += ["", "## Contact", "", f"{C['cta']['line']} [{C['cta']['contact']}]({L['linkedin']})", ""]
+    o += ["", f"## Writing, by theme ({base}/writing/)", ""]
+    for t in SITE["writing"]["themes"]:
+        mine = [a for a in arts if a["theme"]["id"] == t["id"] and a["path"]]
+        if mine:
+            o += [f"### {t['name']}", ""] + [f"- [{a['title']}]({base}{a['path']}), {a['date']}" + (f": {a['subtitle']}" if a["subtitle"] else "") for a in mine] + [""]
+    o += ["## Questions", ""]
+    seen = set()
+    for f in [f for p in C["pages"].values() for f in p["faq"]] + C["stage_page"]["faq"]:
+        if f["q"] not in seen:
+            seen.add(f["q"]); o += [f"**{f['q']}** {md(fill(f['a']))}", ""]
+    o += ["## Contact", "", f"{C['cta']['line']} [{C['cta']['contact']}]({L['linkedin']})", ""]
     open(os.path.join(DOCS, "llms.txt"), "w", encoding="utf-8").write("\n".join(o))
 
 
@@ -298,6 +401,12 @@ def main():
                        ld=structured_data(),
                        built=datetime.date.today().isoformat())
     env.filters["safe_html"] = lambda s: Markup(s)
+    env.filters["fill"] = fill
+    env.filters["cap"] = lambda s: s[0].upper() + s[1:]
+    what = CONTENT["picker"]["what"]
+    env.filters["what_text"] = lambda k: (lambda t: t[0].upper() + t[1:] + ("" if t[-1] in ".?!" else "."))(what[k][len(k):].lstrip(" :,"))
+    env.filters["here"] = lambda s, path: s.replace('href="#', 'href="/#').replace(f' <a class="u" href="{path}">', "\x00").split("\x00")[0]   # anchors point home; no link to the page itself
+    env.globals["services"] = {s["name"]: s["text"] for s in CONTENT["services"]}
     env.filters["excerpt"] = note_excerpt
     WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
     env.filters["words"] = lambda n: WORDS[n] if 0 <= int(n) < len(WORDS) else str(n)
@@ -317,6 +426,40 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w").write(html)
 
+    # ---- the writing section and the service pages
+    base, me = SITE["base_url"], {"@id": SITE["base_url"] + "/#person"}
+    arts = articles()
+    own = [a for a in arts if a["path"]]
+    themes = [dict(t, articles=[a for a in arts if a["theme"]["id"] == t["id"]]) for t in SITE["writing"]["themes"]]
+    themes = [t for t in themes if t["articles"]]
+
+    def write(out, tpl, page, **kw):
+        path = os.path.join(DOCS, out)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, "w").write(env.get_template(tpl).render(page=page, **kw))
+
+    shutil.rmtree(os.path.join(DOCS, "writing"), ignore_errors=True)      # an unpublished article loses its page
+    write("writing/index.html", "writing.html", "writing", themes=themes, page_ld=page_ld(
+        {"@type": "CollectionPage", "@id": base + "/writing/", "url": base + "/writing/", "name": CONTENT["writing_page"]["head_title"],
+         "description": CONTENT["writing_page"]["desc"], "author": me,
+         "hasPart": [{"@type": "Article", "headline": a["title"], "url": base + a["path"], "datePublished": a["iso"]} for a in own]}))
+    for a in own:
+        same = [x for x in own if x["theme"]["id"] == a["theme"]["id"] and x is not a]
+        i = next((n for n, x in enumerate(same) if x["iso"] < a["iso"]), 0)
+        write(a["path"].strip("/") + "/index.html", "article.html", "article", a=a, more=(same[i:] + same[:i])[:4], page_ld=page_ld(
+            {"@type": "Article", "@id": base + a["path"] + "#article", "headline": a["title"], "description": a["subtitle"],
+             "datePublished": a["iso"], "inLanguage": "en", "author": me, "publisher": {"@id": base + "/#brand"},
+             "url": base + a["path"], "mainEntityOfPage": base + a["path"], "isBasedOn": a["url"], "sameAs": a["url"],
+             "articleSection": a["theme"]["name"]}))
+    P = CONTENT["pages"]
+    for key, sp in P.items():
+        url = base + sp["path"]
+        write(sp["path"].strip("/") + "/index.html", "service.html", "service", sp=sp,
+              related=[a for a in own if a["theme"]["id"] == sp["theme"]][:4], others=[o for k, o in P.items() if k != key] + [{"path": "/stage/", "nav": "On stage, online and on air"}],
+              page_ld=page_ld({"@type": "Service", "@id": url + "#service", "name": sp["head_title"], "description": sp["desc"],
+                               "url": url, "provider": me, "areaServed": "Worldwide"}, faq_ld(url, sp["faq"])))
+    write("stage/index.html", "stage.html", "stage", page_ld=page_ld(faq_ld(base + "/stage/", CONTENT["stage_page"]["faq"])))
+
     for f in os.listdir(os.path.join(ROOT, "static")):
         src = os.path.join(ROOT, "static", f)
         if os.path.isdir(src):
@@ -329,13 +472,13 @@ def main():
     open(os.path.join(DOCS, "CNAME"), "w").write(SITE["domain"] + "\n")
     with open(os.path.join(DOCS, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for u in ("/", "/stage/", "/brand/"):
+        for u in ["/", "/stage/"] + [sp["path"] for sp in P.values()] + ["/writing/"] + [a["path"] for a in own] + ["/brand/"]:
             f.write(f"  <url><loc>{SITE['base_url']}{u}</loc></url>\n")
         f.write("</urlset>\n")
-    llms_txt(env.globals["posts"])
+    llms_txt(env.globals["posts"], arts)
     open(os.path.join(DOCS, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE['base_url']}/sitemap.xml\n")
     n = sum(len(fs) for _, _, fs in os.walk(DOCS))
-    print(f"built {len(pages)} pages, {len(IMAGES)} images x {len(SIZES)} sizes, {n} files in docs/")
+    print(f"built {len(pages) + len(P) + 1} pages and {len(own)} article pages, {len(IMAGES)} images x {len(SIZES)} sizes, {n} files in docs/")
 
 
 if __name__ == "__main__":

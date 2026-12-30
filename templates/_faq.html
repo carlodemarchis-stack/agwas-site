@@ -1,0 +1,8 @@
+<section class="sec">
+  <div class="shead"><h2>Questions</h2><a href="{{ links.linkedin }}">{{ content.cta.contact }} ↗</a></div>
+  <ol class="services plain">
+    {% for f in faq %}
+    <li><h3>{{ f.q }}</h3><p>{{ f.a|fill|safe_html }}</p></li>
+    {% endfor %}
+  </ol>
+</section>

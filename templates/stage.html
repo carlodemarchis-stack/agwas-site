@@ -1,7 +1,8 @@
 {% extends "base.html" %}
-{% block title %}On stage, online and on air · {{ site.title }}{% endblock %}
+{% block title %}{{ content.stage_page.head_title }} · {{ site.person }}{% endblock %}
 {% block desc %}Carlo De Marchis as moderator, host and keynote speaker: nine stages since October 2025, five formats hosted online, in English and Italian. The full record, 2025 to 2026.{% endblock %}
 {% block canon %}{{ base }}/stage/{% endblock %}
+{% block head %}<script type="application/ld+json">{{ page_ld }}</script>{% endblock %}
 {% block body %}
 <div class="wrap">
   <section class="sec first page-head">
@@ -32,5 +33,7 @@
     <p class="lead">{{ content.stage_page.offer }}</p>
     <div class="avail">{% for a in content.availability %}<span>{{ a }}</span>{% endfor %}</div>
   </section>
+
+  {% with faq = content.stage_page.faq %}{% include "_faq.html" %}{% endwith %}
 </div>
 {% endblock %}

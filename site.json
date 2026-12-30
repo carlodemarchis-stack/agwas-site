@@ -40,5 +40,89 @@
   "substack_archive": "https://aguywithascarf.substack.com/api/v1/archive?sort=new&limit=12",
   "substack_notes": "https://substack.com/api/v1/reader/feed/profile/83102742?types[]=note",
   "substack_user_id": 83102742,
-  "hidden_notes": [422727149]
+  "hidden_notes": [
+    422727149
+  ],
+  "writing": {
+    "since": "2026-07-01",
+    "min_words": 900,
+    "themes": [
+      {
+        "id": "conversations",
+        "name": "Conversations",
+        "text": "Recorded interviews with the people who build, buy and run sports media technology.",
+        "starts": [
+          "ep. ",
+          "ep "
+        ],
+        "words": [
+          "asks a question"
+        ]
+      },
+      {
+        "id": "events",
+        "name": "From the events",
+        "text": "Conference floors written up session by session.",
+        "words": [
+          "sportspro",
+          "sportel",
+          "ibc 2026",
+          "ibc2026",
+          "wave 2026",
+          "sfs26",
+          "golden boy",
+          "booth tour",
+          "summit",
+          "debrief"
+        ]
+      },
+      {
+        "id": "data",
+        "name": "Data and fan experience",
+        "text": "How sport is shown, counted and followed, including the experiences I build.",
+        "words": [
+          "dataviz",
+          "interactive",
+          "bracket",
+          "standings",
+          "world record",
+          "prime 360",
+          "youtube",
+          "fans tell",
+          "fan economy",
+          "fan journey",
+          "var "
+        ]
+      },
+      {
+        "id": "ai",
+        "name": "AI and technology",
+        "text": "What ships, what demos, and who runs the tools.",
+        "words": [
+          " ai ",
+          " ai,",
+          " ai:",
+          "ai +",
+          "gpt",
+          "openai",
+          "cyber",
+          "php",
+          "vizrt",
+          "cloudflare",
+          "tech stack",
+          "latency",
+          "genius sports",
+          "sportsbook",
+          "vendor",
+          "sportstech"
+        ]
+      },
+      {
+        "id": "streaming",
+        "name": "Streaming, rights and the business of sport",
+        "text": "Who pays for live sport, who carries it, and what the fan will pay.",
+        "words": []
+      }
+    ]
+  }
 }

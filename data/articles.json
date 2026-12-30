@@ -1,0 +1,1029 @@
+[
+ {
+  "slug": "sportitalia-the-free-italian-sports",
+  "title": "Sportitalia: the free Italian sports channel that Cairo, DAZN and others tried to buy",
+  "subtitle": "The story of a small free-to-air football channel, from bankruptcy to the journalist who now owns it and the failed bids by the publisher of La Gazzetta dello Sport and DAZN",
+  "url": "https://aguywithascarf.substack.com/p/sportitalia-the-free-italian-sports",
+  "iso": "2026-12-29",
+  "words": 3033,
+  "paid": false,
+  "points": [
+   "What Sportitalia is",
+   "From launch to bankruptcy and back",
+   "Who bought it and who tried",
+   "Cairo’s plan to bring back Gazzetta TV",
+   "What we know about the DAZN talks",
+   "Appendix: who is Michele Criscitiello",
+   "Appendix: Urbano Cairo, RCS and La Gazzetta dello Sport"
+  ],
+  "opening": [
+   "According to Calcio e Finanza, which broke the story on 24 December, DAZN tried last summer to buy a majority of Sportitalia, a free-to-air sports channel you have probably never watched if you live outside Italy. The talks reportedly ended because DAZN considered the price too high."
+  ]
+ },
+ {
+  "slug": "nine-mini-super-bowls-abroad-what",
+  "title": "Nine mini Super Bowls abroad: what is the NFL building? 10 things to consider",
+  "subtitle": "A record nine games on four continents in 2026, read through Vogue’s diary of the parties and tunnel walks and through the business behind them",
+  "url": "https://aguywithascarf.substack.com/p/nine-mini-super-bowls-abroad-what",
+  "iso": "2026-12-21",
+  "words": 2889,
+  "paid": false,
+  "points": [
+   "1. The size of the 2026 international slate",
+   "2. The fan festival week around each game",
+   "3. What host cities pay and what they get back",
+   "4. TV audiences and kickoff times",
+   "5. A separate media rights package for international games",
+   "6. Streaming outside the US",
+   "7. Merchandise, fashion and local club identity",
+   "8. Operations at new venues",
+   "9. Pricing and fatigue in London",
+   "10. More games, fewer protected home games, and the cost for teams"
+  ],
+  "opening": [
+   "Vogue sent Raymond Braun to all nine of the NFL’s international games this season, from Melbourne in September to Mexico City in November, and his piece, published on 16 December, reads as a party and fashion diary, with a wedding dress made from 22 jerseys, black-tie dinners at the US ambassador’s residence in Paris and players planning their tunnel looks weeks ahead. It is the first time one of my research pieces has started from a Vogue article, and read next to the business, media and local coverage of the same games it gives the clearest picture I have found of how the league runs its international business, which is to export the whole Super Bowl week into a new city and sell it several times over, to the host government, to broadcasters at home and abroad, and to the brands and fans who turn up."
+  ]
+ },
+ {
+  "slug": "golden-boy-2026-in-turin-young-players",
+  "title": "Golden Boy 2026 in Turin: young players, legendary execs and World Cup winners",
+  "subtitle": "Tuttosport crowned Europe’s best young players in Turin with Laporta, Mendes and Berta in the room and almost every winner on a video link, a year before the award’s 25th edition.",
+  "url": "https://aguywithascarf.substack.com/p/golden-boy-2026-in-turin-young-players",
+  "iso": "2026-12-15",
+  "words": 1520,
+  "paid": false,
+  "points": [
+   "What happened on the night",
+   "Why recognising young players matters now, especially in Italy",
+   "Most of the winners joined by video",
+   "What the 25th edition in 2027 could do"
+  ],
+  "opening": [
+   "Tuttosport handed out the 2026 Golden Boy awards in Turin on Monday night, at La Centrale inside Lavazza’s Nuvola headquarters, and the trophy for the best Under-21 player in Europe went to Pau Cubarsí, who collected it on a video link from Barcelona. Most of the young winners did the same, so the people on stage were mainly presidents, executives and agents, Jorge Mendes, Joan Laporta and Andrea Berta among them."
+  ]
+ },
+ {
+  "slug": "are-we-ready-for-this-big-ai-walks",
+  "title": "Are we ready for this? Big AI walks into sports tech with GPT-6.3 Astra",
+  "subtitle": "OpenAI’s new flagship model watches and listens to video, and it chose sport for its launch demos. What shipped, what the demos show, which vendors are exposed, and why live sport sits outside this.",
+  "url": "https://aguywithascarf.substack.com/p/are-we-ready-for-this-big-ai-walks",
+  "iso": "2026-12-14",
+  "words": 2110,
+  "paid": false,
+  "points": [
+   "What OpenAI shipped",
+   "The two sport demos and their open questions",
+   "How the model produces video",
+   "Files today, with live video still missing",
+   "Which vendors should pay attention",
+   "From a 30 minute demo to a production system"
+  ],
+  "opening": [
+   "Your LinkedIn stream maybe full of videos showing off the impact of the new GPT-6.3 Astra, this is not one of them.",
+   "OpenAI released GPT-6.3 Astra on 11 December 2026, and the model now takes audio and video as direct input."
+  ]
+ },
+ {
+  "slug": "ep-62-mercury-intermedia-can-you",
+  "title": "Ep. 62: Mercury intermedia - Can you copy Netflix and still get streaming UX right?",
+  "subtitle": "Rusty Mitchell and Jessi Juart from Mercury Intermedia's design team: why most streaming apps copy the Netflix template, where those copies break on TV, in sport and across platforms.",
+  "url": "https://aguywithascarf.substack.com/p/ep-62-mercury-intermedia-can-you",
+  "iso": "2026-12-10",
+  "words": 1698,
+  "paid": false,
+  "points": [
+   "Copying the template",
+   "Shared obfuscation",
+   "Sport breaks the template",
+   "Inside the Quicksilver Stream demo",
+   "Shorts on the big screen",
+   "When AI writes the code"
+  ],
+  "opening": [
+   "I have spent the last few months working with Mercury Intermedia as an advisor, and a good part of that time went into debating UX with their design team. Those conversations were too good to keep inside one company, so I asked two of them onto episode 62 of A Guy With A Scarf to share their approach. Rusty Mitchell has led design at Mercury for about 20 years, since before the mobile boom. Jessi Juart is design director on Rusty’s team and has been there about15 years. The experience a fan has inside the app is the part of streaming I have cared about longest and argued about most in management meetings, usually on my own. I am close to the subject and close to the guests, so read what follows with both in mind."
+  ]
+ },
+ {
+  "slug": "what-does-beins-15bn-buy-and-what",
+  "title": "What does beIN’s €1.5bn buy, and what does Ligue 1 give up? 10 things to consider",
+  "subtitle": "beIN Sports takes every Ligue 1 match in France from 2027 to 2032, Disney loses the auction, and Ligue 1+ gets one last season as the home of the league.",
+  "url": "https://aguywithascarf.substack.com/p/what-does-beins-15bn-buy-and-what",
+  "iso": "2026-12-08",
+  "words": 3103,
+  "paid": false,
+  "points": [
+   "1. What was announced, and what is still reporting",
+   "2. How the price moved in five days",
+   "3. €300m against the last ten years",
+   "4. What Ligue 1+ was earning",
+   "5. The verdict on DTC, and what I saw from inside",
+   "6. What happens to Ligue 1+ after 2026-27",
+   "7. beIN’s history with the league",
+   "8. Canal+ did not bid and may still show Ligue 1",
+   "9. Disney as a bidder for European football",
+   "10. What changes for the fan"
+  ],
+  "opening": [
+   "On Tuesday 8 December 2026 the LFP board and the LFP Media supervisory committee awarded the French rights to all of Ligue 1 to beIN Sports for five seasons, 2027-28 to 2031-32, and the league confirmed it in a communiqué the same evening. The fixed minimum is €1.5bn, an average of €300m a season, and Disney+ was the only other bidder."
+  ]
+ },
+ {
+  "slug": "sportspro-media-summit-2026-day-2",
+  "title": "SportsPro Media Summit 2026, day 2 in Madrid: seven sessions in one read",
+  "subtitle": "The BBC put my F1Viz on its slides as an example of fans building their own products, and the rest of day two in Madrid, from JioStar’s billion screens to DAZN, YouTube, FAST, media rights",
+  "url": "https://aguywithascarf.substack.com/p/sportspro-media-summit-2026-day-2",
+  "iso": "2026-12-03",
+  "words": 2953,
+  "paid": false,
+  "points": [
+   "1. How JioStar is reimagining sports content for the next billion fans",
+   "2. Reinventing public service media with the BBC",
+   "3. From broadcast to community: inside DAZN’s global content strategy",
+   "4. OTT & FAST: finding the right lane for monetisation",
+   "5. The YouTube playbook: unlocking distribution, monetisation & creator power",
+   "6. Navigating fragmentation and the future of media rights",
+   "7. What will sports media look like in five years?"
+  ],
+  "opening": [
+   "Day two of the SportsPro Media Summit at the Meliá Castilla in Madrid had seven sessions I followed and posted live notes from, on the Main Stage and the Commercial, Strategy & Distribution track. For me the big moment came on the Main Stage at 10:15, when Arun Krishnamoorthy, who heads live experiences product at the BBC, put F1Viz, one of my sport interactive experiences, on his slides as an example of fans building their own products, a day after IMG’s Lewis Wiltshire named builder creators as one of the trends in the IMG Digital Trends Report."
+  ]
+ },
+ {
+  "slug": "sportspro-media-summit-2026-day-1",
+  "title": "SportsPro Media Summit 2026, day 1 in Madrid: ten sessions in one read",
+  "subtitle": "My two panels, on basketball’s two routes to DTC with FIBA, LBA and Big Blue Marble and on AI in production with Lenovo and Telefónica, Dolby OptiView’s live personalisation demo, and the rest of day",
+  "url": "https://aguywithascarf.substack.com/p/sportspro-media-summit-2026-day-1",
+  "iso": "2026-12-02",
+  "words": 3927,
+  "paid": false,
+  "points": [
+   "1. Four shifts, one fan: who wins the sports attention battle?",
+   "2. Redefining the digital landscape",
+   "3. From acquisition to acceleration: inside the RTL powerhouse",
+   "4. Building the future of sports: ESPN globally and on Disney+ across EMEA",
+   "5. From reach to revenue: what does true DTC look like?",
+   "6. Beyond efficiency: rethinking how sports content is managed and experienced with AI",
+   "7. The direct-to-consumer blueprint for transforming fan engagement",
+   "8. Every moment, understood: personalising live sports for each fan",
+   "9. The homepage is dead. Long live the homepage. What’s next for Olympics.com?",
+   "10. Redefining sports across EMEA: how Prime Video is scaling live rights and storytelling"
+  ],
+  "opening": [
+   "Day one of the SportsPro Media Summit at the Meliá Castilla in Madrid had ten sessions across the Main Stage and the two tracks, and I moderated two of them. Between sessions I was introducing Quicksilver Stream, Mercury Intermedia’s in-house streaming platform, to the people I met, since I represent Mercury Intermedia at the summit. I was also showing a lot of people my work as a builder creator, interactive sport experiences, and the feedback was quite positive, so now the path to bring them to major sport and media properties begins, and whether I can succeed I have no idea for now. Here is each session with its speakers, one line in their own words and what they said, and my opinions are at the end under My take."
+  ]
+ },
+ {
+  "slug": "is-it-time-to-leave-streaming-if",
+  "title": "Is it time to leave streaming if you’re looking for a job?",
+  "subtitle": "Dan Rayburn just told people looking for work in media streaming to look outside the industry, and I think he was right to write it.",
+  "url": "https://aguywithascarf.substack.com/p/is-it-time-to-leave-streaming-if",
+  "iso": "2026-12-01",
+  "words": 2004,
+  "paid": false,
+  "points": [
+   "What Dan wrote",
+   "The numbers behind it",
+   "Moving your skills to another industry",
+   "Leaving an industry you belong to",
+   "Consulting as a way out",
+   "The pitch problem",
+   "OTTRED and Chris Redmond",
+   "Dawid Prokopowicz and the sports jobs tracker",
+   "Accountability"
+  ],
+  "opening": [
+   "This autumn the job market has moved into our kitchen. Someone in my family is going through a very complicated professional moment, it is their story and not mine to tell, and it has turned a lot of our conversations into talk about the job market, what is out there, how long a search takes and how many doors you can knock on before you start doubting yourself."
+  ]
+ },
+ {
+  "slug": "dazn-and-fiba-launch-basketballtv",
+  "title": "DAZN and FIBA launch BasketballTV: 10 things to consider",
+  "subtitle": "FIBA’s Courtside 1891 is now BasketballTV, exclusive on DAZN, the latest rights holder’s own streaming service to move onto the DAZN app",
+  "url": "https://aguywithascarf.substack.com/p/dazn-and-fiba-launch-basketballtv",
+  "iso": "2026-11-25",
+  "words": 3415,
+  "paid": false,
+  "points": [
+   "1. What changed on Monday",
+   "2. The third name in about five years",
+   "3. Two Circles and the move to DAZN",
+   "4. NFL Game Pass on DAZN, the template",
+   "5. What is in the box, and who is missing",
+   "6. NBA Europe and the media rights question",
+   "7. Latin America and BASKET.TV",
+   "8. The US local play",
+   "9. Features, the calendar and the free tier",
+   "10. Your own OTT or a channel on an aggregator"
+  ],
+  "opening": [
+   "On Monday 23 November FIBA’s streaming service changed its name for the second time in under five years. Courtside 1891 is now BasketballTV, it lives exclusively on DAZN, existing subscribers move across automatically at the same price, and the first proper test comes straight away with Window 5 of the FIBA Basketball World Cup 2027 Qualifiers, from 26 November to 1 December."
+  ]
+ },
+ {
+  "slug": "is-netflix-really-the-frontrunner",
+  "title": "Is Netflix really the frontrunner for the 2030 World Cup in the US? 10 things to consider",
+  "subtitle": "The Guardian named Netflix the favourite for the US rights on the word of one unnamed buyer, Dan Rayburn called the coverage that followed misleading.",
+  "url": "https://aguywithascarf.substack.com/p/is-netflix-really-the-frontrunner",
+  "iso": "2026-11-20",
+  "words": 3264,
+  "paid": false,
+  "points": [
+   "1. What FIFA’s tender offers in the US",
+   "2. How one anonymous opinion became a market headline",
+   "3. Who is still in the room after the first round",
+   "4. Why Disney, Apple, NBC and Skydance stayed out",
+   "5. Netflix already has a relationship with FIFA",
+   "6. Why most bidders left the 2034 option alone",
+   "7. The free-to-air question in a country with no rule",
+   "8. Hydration breaks and the advertising maths",
+   "9. The NFL bill lands in the same window",
+   "10. What happens between the first round and the final one"
+  ],
+  "opening": [
+   "Carlo De Marchis, A Guy With A Scarf, 20 November 2026",
+   "FIFA opened the tender for the US and Puerto Rico media rights to the 2030 World Cup on 22 October, with an option on 2034, and first-round bids closed at noon Eastern on 19 November. On offer is the centenary World Cup, played mostly in Spain, Portugal and Morocco, five to six hours ahead of New York, in the market where the 2026 tournament has just set US viewing records by FIFA’s own count, plus an option on a 2034 edition in Saudi Arabia whose month FIFA has not fixed yet."
+  ]
+ },
+ {
+  "slug": "there-is-no-indication-that-this",
+  "title": "“There is no indication that this is due to a cyber attack”",
+  "subtitle": "Outages, breaches and AI: what four weeks of security notices in my own tech stack taught me about building, troubleshooting and explaining failures",
+  "url": "https://aguywithascarf.substack.com/p/there-is-no-indication-that-this",
+  "iso": "2026-11-18",
+  "words": 3229,
+  "paid": false,
+  "points": [
+   "What hit my own stack in four weeks",
+   "More outages, or more coverage of outages",
+   "Why listening to the public conversation is painful",
+   "Where AI comes into it - a double take",
+   "Will we ever learn?",
+   "How I ended up in the middle of it",
+   "What live sport taught me about troubleshooting",
+   "Appendix: how to read Downdetector"
+  ],
+  "opening": [
+   "“There is no indication that this is due to a cyber attack”I now read that sentence attached to almost every outage story coming out of the United States, so often that I am seriously thinking of printing it on a t-shirt, and at the same time two platforms in my own small tech stack spent the last four weeks sending me security incident notices."
+  ]
+ },
+ {
+  "slug": "love-this-nba-prime-360-videos-deep",
+  "title": "Love this: NBA Prime 360 videos - deep dive",
+  "subtitle": "Amazon’s AI replays rebuild NBA plays in 3D and fly a virtual camera through them. How Prime 360 works, what Amazon hasn’t disclosed, and which sports could use it next.",
+  "url": "https://aguywithascarf.substack.com/p/love-this-nba-prime-360-videos-deep",
+  "iso": "2026-11-16",
+  "words": 3043,
+  "paid": false,
+  "points": [
+   "What immersive means to me",
+   "What Prime 360 is and how producers use it",
+   "How it works, from camera ring to finished frame",
+   "Under the hood: how reconstruction, diffusion and tiling fit together",
+   "How it looks: real footage or AI-generated",
+   "What Amazon has not disclosed, and what I would ask",
+   "Earlier 360 replays and what has changed",
+   "Data ownership, sponsor inventory and how long the edge lasts",
+   "Where to watch Prime 360 clips",
+   "Which sports could use this next",
+   "Why this matters beyond the NBA",
+   "And now the big question"
+  ],
+  "opening": [
+   "16 Nov 2026 · Carlo De Marchis - A Guy With A Scarf",
+   "Very often I get asked what AI can do for sport in terms of fan engagement, and Prime 360, the AI replay system Amazon added to NBA on Prime this season, is a good example, because you see it working in a few seconds of footage."
+  ]
+ },
+ {
+  "slug": "vizrt-buys-chyron-what-the-deal-means",
+  "title": "Vizrt buys Chyron: what the deal means for broadcasters, venues and the graphics market",
+  "subtitle": "Ten questions on the acquisition that brings the company behind the lower third into Vizrt, with reactions so far and a history of both companies",
+  "url": "https://aguywithascarf.substack.com/p/vizrt-buys-chyron-what-the-deal-means",
+  "iso": "2026-11-13",
+  "words": 3942,
+  "paid": false,
+  "points": [
+   "Reactions so far: press, analysts and people who know both companies",
+   "1. The private equity owners behind both companies and what this deal means for them",
+   "2. What happens to the Chyron brand",
+   "3. Why the deal is about the US market",
+   "4. How Vizrt’s AI platform strategy fits a company with decades of installed workflows",
+   "5. Where the two product lines overlap and what that means for roadmaps",
+   "6. Chyron’s venue business and stadium screens",
+   "7. Chyron’s sports data history, from TRACAB to EA",
+   "8. Fewer graphics vendors for US broadcasters: Vizrt, Ross and who else",
+   "9. What Chyron customers should ask Vizrt now",
+   "10. How the deal was reported",
+   "Working with me"
+  ],
+  "opening": [
+   "Will someone produce a new series? Twelve years after going private in the same week, Vizrt and Chyron are one company, and US broadcasters have one fewer graphics supplier to call.",
+   "On 12 November 2026 Vizrt announced it had completed the acquisition of Chyron, the Melville, New York company that built the first broadcast character generator and gave American newsrooms a noun for the lower third. Terms were not disclosed. Vizrt says the deal expands its presence in the US, in regional networks and in sports, and gives Chyron customers a path into what it now calls its AI platform."
+  ]
+ },
+ {
+  "slug": "what-the-world-cup-taught-us-about",
+  "title": "What the World Cup taught us about streaming live sport",
+  "subtitle": "At Streaming Media Connect with Matt Stagg, Jon Giegengack, Tony Marlow and Tim Westcott: how the 2026 World Cup was streamed and what comes next",
+  "url": "https://aguywithascarf.substack.com/p/what-the-world-cup-taught-us-about",
+  "iso": "2026-11-12",
+  "words": 2100,
+  "paid": false,
+  "points": [
+   "An hour on the World Cup with the panel",
+   "How fans watched this World Cup",
+   "Sync, spoilers and the ads around the match",
+   "Fan choice, creators and sponsorship",
+   "What I would change before the next tournament",
+   "Why owning the streaming stack matters for all of this",
+   "Where I stand after this World Cup",
+   "Who was on the panel",
+   "About Streaming Media Connect"
+  ],
+  "opening": [
+   "Yesterday afternoon I joined Matt Stagg on Streaming Media Connect for an hour on what the 2026 World Cup taught us about streaming live sport, with Jon Giegengack of Hub Entertainment Research, Tony Marlow of Genius Sports and Tim Westcott of Omdia bringing audience research, sports data and advertising, and rights into the same conversation. Matt framed it from the fan’s side, asking whether people could find the match, whether the stream held up at the crucial moment and whether their phone told them about a goal before they saw it, and these are my notes on what we covered and what I think about it."
+  ]
+ },
+ {
+  "slug": "sfs26-in-torino-a-morning-at-a-sport",
+  "title": "SFS26 in Torino: a morning at a sport conference in my city (for once)",
+  "subtitle": "Notes from a morning at the Allianz Stadium, where Serie A showed up in force and showed it can build",
+  "url": "https://aguywithascarf.substack.com/p/sfs26-in-torino-a-morning-at-a-sport",
+  "iso": "2026-11-10",
+  "words": 1818,
+  "paid": false,
+  "points": [
+   "How I planned the day",
+   "The four sessions I followed",
+   "What I noticed, from one morning",
+   "The people"
+  ],
+  "opening": [
+   "Lega Serie A’s CEO Luigi De Siervo opening the event.",
+   "I have been to a few editions of the Social Football Summit in Rome, and this year, for the second time, it came to Torino, at the Allianz Stadium, which for me means an industry event I can reach without an airport and a morning that ends with dinner at home. I spent the whole morning in the sessions and stayed through lunch to meet people, and I will try to get back tomorrow if my schedule allows it."
+  ]
+ },
+ {
+  "slug": "ronaldo-hands-back-the-no7-how-he",
+  "title": "Ronaldo hands back the No.7. How he and the other top players use YouTube",
+  "subtitle": "19 player channels, 119 million subscribers and a posting habit that looks like an events calendar, with numbers from my YouTube Football Tracker platform",
+  "url": "https://aguywithascarf.substack.com/p/ronaldo-hands-back-the-no7-how-he",
+  "iso": "2026-11-06",
+  "words": 3235,
+  "paid": false,
+  "points": [
+   "What 19 player channels look like next to 110 club channels",
+   "The dormant giants",
+   "The ones who publish",
+   "Inside UR · Cristiano: 153 videos, four bursts and long silences",
+   "So why do the active ones leave the channel idle?",
+   "What Ronaldo leaves behind, in this one respect",
+   "Go and check your own players, it is free"
+  ],
+  "opening": [
+   "Just to be clear, this is not a post about Cristiano Ronaldo’s announcement. Or is it? It is about how he and the other top players use YouTube, beyond the headlines you are all reading this week.",
+   "Cristiano Ronaldo published a five-minute video called “OBRIGADO, PORTUGAL” on his channel yesterday, and the international career that started in 2003 is over. The noise around it has been running since he left the Portugal camp in Copenhagen on 30 September, and I have nothing to add to the noise. What caught my eye was a LinkedIn post from Whisper, the production company that launched UR · Cristiano in July 2024. By their account the channel hit one million subscribers in 90 minutes, set a Guinness World Record with 20 million in the first 24 hours, and sits today at 83.6 million. The YouTube Football Tracker, my own database, pulled the same 83.6 million this morning, so at least the headline figure checks out. The same tracker notes that his 83.6 million is more than every club channel in La Liga, the Premier League and Serie A put together."
+  ]
+ },
+ {
+  "slug": "10-things-to-consider-about-the-swiss",
+  "title": "10 things to consider about the Swiss SportsTech Report",
+  "subtitle": "Swiss Olympic has counted 402 sportstech companies, CHF 8bn in revenue and 60 international federations within a train ride of each other.",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-about-the-swiss",
+  "iso": "2026-11-05",
+  "words": 3514,
+  "paid": true
+ },
+ {
+  "slug": "following-belotti-to-modena-what",
+  "title": "Following Belotti to Modena: what Torino fans tell us about knowing and owning the fan",
+  "subtitle": "Torino fans still follow their former captain, now scoring in Serie B for Modena. What that tells clubs about knowing the fan, and why nobody owns one.",
+  "url": "https://aguywithascarf.substack.com/p/following-belotti-to-modena-what",
+  "iso": "2026-11-01",
+  "words": 2838,
+  "paid": false,
+  "points": [
+   "Three kinds of football loyalty",
+   "The Belotti story, from the Curva Maratona to the Braglia",
+   "Why this happens in Torino",
+   "Knowing the fan and owning the fan",
+   "Who in our business is working on this",
+   "What ten-year-olds told me about the same thing",
+   "So why is nobody buying Torino FC?"
+  ],
+  "opening": [
+   "On Saturday Andrea Belotti scored again at the Braglia, the opener in a 1-1 draw with Mantova and his seventh Serie B goal in six consecutive games for Modena, and some of the people happiest about that goal live in Turin, support another club and have no reason, on paper, to care what happens in Serie B on a Saturday afternoon in Emilia."
+  ]
+ },
+ {
+  "slug": "after-the-php-flaw-who-in-football",
+  "title": "After the PHP flaw, who in football is running PHP?",
+  "subtitle": "A passive scan of the 96 club websites in Europe’s top five leagues, read from the front door on one morning: which stacks they run, what sits in front of them, and where a bug would hurt most.",
+  "url": "https://aguywithascarf.substack.com/p/after-the-php-flaw-who-in-football",
+  "iso": "2026-10-23",
+  "words": 2542,
+  "paid": false,
+  "points": [
+   "How I looked",
+   "What the 96 club sites are running",
+   "The league split",
+   "What sits in front of the origin",
+   "Where the PHP comes from",
+   "The sharp end",
+   "Did it land anywhere in sport?"
+  ],
+  "opening": [
+   "A Guy With A Scarf, 23 October 2026",
+   "I have spent most of my career on sport websites, so I get twitchy on days like Wednesday. I have tried three times to build a platform to review them, and this time it is almost ready, but that is a different story and I will spare you."
+  ]
+ },
+ {
+  "slug": "10-things-to-consider-about-the-two",
+  "title": "10 things to consider about the Two Circles Fan Economy 2026 report",
+  "subtitle": "What the report says, where I agree, and why five ten-year-olds in Turin make me doubt the word “ownership”",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-about-the-two",
+  "iso": "2026-10-21",
+  "words": 1766,
+  "paid": false,
+  "points": [
+   "What the report says, in ten points",
+   "Where the report is strong",
+   "Why I doubt the ownership language"
+  ],
+  "opening": [
+   "Two Circles have put a number on fandom, $1.94tn across sports and entertainment in 2025, and the report they built around it is better than most of what lands in my inbox with a trillion in the title. I read it twice. Most of the map holds up, platforms, media companies and rights owners in layers around the fan, and the report says itself that no layer wins alone."
+  ]
+ },
+ {
+  "slug": "sportel-monaco-2026-day-1-a-summary",
+  "title": "SPORTEL Monaco 2026 Day 1: A summary",
+  "subtitle": "Eight sessions on the Speakers Stage Ravel, from AI governance and YouTube to Ligue 1+, the Olympics and the World Athletics Ultimate Championship, plus what I saw on the floor.",
+  "url": "https://aguywithascarf.substack.com/p/sportel-monaco-2026-day-1-a-summary",
+  "iso": "2026-10-20",
+  "words": 2916,
+  "paid": false,
+  "points": [
+   "The sessions I followed",
+   "Recap with Paola Marinone",
+   "What I take home from Monaco",
+   "Follow A Guy With A Scarf",
+   "Work with me"
+  ],
+  "opening": [
+   "By Carlo De Marchis, A Guy With A Scarf. Media partner, SPORTEL Monaco 2026.",
+   "I was in Monaco only for the first day of SPORTEL this year, in the car from Torino at 5am and back home the same night to a rainy Torino, so this is one day of sessions, coffees and corridor conversations, written while the rest of the event carries on without me."
+  ]
+ },
+ {
+  "slug": "ep-61-what-six-years-running-sport",
+  "title": "Ep. 61: What six years running sport at AWS taught Julie Souza",
+  "subtitle": "A conversation on the three-bucket test for any technology project, who should quarterback a multi-vendor deal, and where the next generation’s judgement comes from if AI takes the junior jobs.",
+  "url": "https://aguywithascarf.substack.com/p/ep-61-what-six-years-running-sport",
+  "iso": "2026-10-16",
+  "words": 2543,
+  "paid": false,
+  "points": [
+   "How a business development person ended up in cloud",
+   "Why a team’s metaverse locker room never got built",
+   "Measuring outcomes over years: the three-bucket test",
+   "Who should integrate, and how much control a rights holder should keep",
+   "AI’s infrastructure and safety problems, and what it is doing to junior jobs",
+   "On being a fan"
+  ],
+  "opening": [
+   "YouTube: https://youtu.be/e2xW6BbmGAoPodcast: https://creators.spotify.com/pod/profile/a-guy-with-a-scarf/episodes/Ep--61-What-six-years-running-sport-at-AWS-taught-Julie-Souza-e3qjaupJulie Souza spent six years as Global Head of Sports at AWS, which means that if you worked in sports technology between 2020 and 2026 you probably met her in a pod at IBC or at the NAB Show, with a wall of partner logos behind her and a queue of vendors waiting their turn. We crossed paths at a lot of those events over the years, and what I always admired was the energy, because she would be on her feet from the first morning to the last drink, giving the small vendor in the corner pod the same attention as the league executive, and somehow still looking like she was enjoying it. On stage she brought her whole self, the humour, the opinions and the occasional eye-roll, which is rare for someone carrying a badge that size and is how I try to work too. She has since stepped away and is now Executive in Residence at PwC, advising the firm and its clients on sports strategy. I had her on A Guy With A Scarf this week, and the conversation went from her first job at a scrappy college sports cable startup to whether AI is making the next generation duller."
+  ]
+ },
+ {
+  "slug": "dolby-optiview-ibc-2026-booth-tour",
+  "title": "Dolby OptiView IBC 2026, booth tour in three interviews and my take on it",
+  "subtitle": "Three days at Stand 5.F86, three recorded conversations with the people who build the product, a Google Ad Manager certification, and a close look at the demos that drew the crowd.",
+  "url": "https://aguywithascarf.substack.com/p/dolby-optiview-ibc-2026-booth-tour",
+  "iso": "2026-10-14",
+  "words": 5188,
+  "paid": false,
+  "points": [
+   "Executive summary: what was new at the RAI",
+   "The strategy, from Giles Baker",
+   "The product portfolio, from Dan Coffey",
+   "Sports Intelligence, from Paul Boustead",
+   "What I would push back on, and what I would go and test",
+   "Where to see it and what to do with it"
+  ],
+  "opening": [
+   "I spent three days on the Dolby OptiView stand in Hall 5 with a microphone, and what the company brought to Amsterdam was one new product and two structural changes to products it already sells, with the new product explaining the other two. Sports Intelligence has two halves: a content intelligence layer that reads the game, scores every moment for excitement and cuts the clips, and a viewer intelligence layer that reads the audience and tries to predict, minute by minute, when a fan is about to leave. The ads product has been cut loose from the player so it can sit inside anybody’s stack, and Dolby Vision has arrived on the streaming side with a one-button up-conversion for the SDR productions that still make up a large share of live sport. Dolby wants to be the intelligence and quality layer inside other people’s platforms, and from what Giles Baker told me, the company fans associate with a good stream wherever they watch."
+  ]
+ },
+ {
+  "slug": "wave-2026-in-turin-berners-lee-ive",
+  "title": "Wave 2026 in Turin: Berners-Lee, Ive, Kalshi and DeepMind on stage",
+  "subtitle": "Berners-Lee on the end of the click, Beeple’s robot dogs, a 22 billion dollar prediction market, Jony Ive on the Ferrari Luce, and DeepMind reading a World Cup final with Chiellini.",
+  "url": "https://aguywithascarf.substack.com/p/wave-2026-in-turin-berners-lee-ive",
+  "iso": "2026-10-07",
+  "words": 2487,
+  "paid": false,
+  "points": [
+   "Opening · Diyala D’AveniThe Agnelli origin story",
+   "Beeple with Sarah Suzuki (MoMA)A robot dog that prints what it sees",
+   "Luana Lopes Lara (Kalshi) with Marcello AscaniThe exchange that sued its regulator",
+   "Sir Tim Berners-Lee and Rosemary Leith with Charlotte JeeThe man who built the web has no fix for the end of the click",
+   "Jony Ive and John Elkann with Zanny Minton BeddoesReal needles, a glass key and no questions about AI",
+   "Giorgio Chiellini and Petar Veličković (Google DeepMind)Eight seconds ahead, and what coaches are paid for",
+   "The room"
+  ],
+  "opening": [
+   "Wave by Vento · OGR Torino · Day one",
+   "Berners-Lee on the end of the click, Beeple’s robot dogs, a 22 billion dollar prediction market, Jony Ive on why a Ferrari should have real needles and DeepMind reading a World Cup final with Chiellini. Also a day that spent a lot of its energy applauding the family that paid for it."
+  ]
+ },
+ {
+  "slug": "mercury-quicksilver-stream-and-a",
+  "title": "Mercury Quicksilver Stream, a streaming platform you can change without rebuilding it",
+  "subtitle": "Stephen Tallent, CEO and CTO, on swapping vendors behind the apps, no lock-in including themselves, customer control and ownership, and an AI integration that lets producers change the app easily.",
+  "url": "https://aguywithascarf.substack.com/p/mercury-quicksilver-stream-and-a",
+  "iso": "2026-10-06",
+  "words": 2290,
+  "paid": false,
+  "points": [
+   "Swapping a vendor without touching the apps",
+   "Where Quicksilver Stream came from",
+   "How Stephen splits the CEO and CTO roles",
+   "Control, lock-in and the in-house team",
+   "A producer builds a page by typing a request",
+   "Who should look at it",
+   "What sits under all of it"
+  ],
+  "opening": [
+   "Some months ago my phone rang and Tom Richardson was on the line, sitting with the management team of Mercury in Nashville, Tennessee. Tom and I had talked years earlier about doing something together that did not come to anything. This time he had read two of my articles, and one sentence in the second had caught the room’s attention: “the stack is the product”."
+  ]
+ },
+ {
+  "slug": "10-things-to-consider-about-the-second",
+  "title": "10 things to consider about the second Genius Sports CEO letter",
+  "subtitle": "Mark Locke says Genius gets paid however Americans wager on sport, through sportsbooks or prediction markets.",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-about-the-second",
+  "iso": "2026-10-05",
+  "words": 4026,
+  "paid": true
+ },
+ {
+  "slug": "fifa-wants-fan-journey-tech-for-the",
+  "title": "FIFA wants fan journey tech for the Women’s World Cup 2027, next-generation wearables and connected substitution boards",
+  "subtitle": "The FIFA Innovation Programme has opened three challenges: a tournament-specific one for Brazil 2027, and two open-ended ones for player wearables and digital substitution boards.",
+  "url": "https://aguywithascarf.substack.com/p/fifa-wants-fan-journey-tech-for-the",
+  "iso": "2026-10-04",
+  "words": 2210,
+  "paid": false,
+  "points": [
+   "What the Women’s World Cup 2027 challenge asks for",
+   "Why 1 November makes sense once you count backwards",
+   "The wearables challenge",
+   "The connected substitution boards challenge",
+   "Where I have watched this programme operate",
+   "What to do about it",
+   "Appendix: what the FIFA Innovation Programme is"
+  ],
+  "opening": [
+   "FIFA published three new challenges under its Innovation Programme at the end of September 2026, and I came across them the way most industry news reaches me now, through a LinkedIn post by Juan Iraola, which sent me to the FIFA page and then to the three challenge briefs behind it. For the first time, by FIFA’s own account, a challenge is attached to a specific competition, the FIFA Women’s World Cup 2027 in Brazil, and it asks for fan journey technology that can be piloted at FIFA events and deployed at the tournament itself. Applications close on 1 November 2026, four weeks from now."
+  ]
+ },
+ {
+  "slug": "fanatics-betting-and-gamings-cto",
+  "title": "Fanatics Betting & Gaming’s CTO on Building a Sportsbook With AI",
+  "subtitle": "Ian Botts told Nick Meacham how Fanatics rolled out AI to 920 engineers without buying a pile of tools, and what it put in front of customers. From SportsPro AI and Tech 2026.",
+  "url": "https://aguywithascarf.substack.com/p/fanatics-betting-and-gamings-cto",
+  "iso": "2026-10-01",
+  "words": 2417,
+  "paid": true
+ },
+ {
+  "slug": "what-a-broadcaster-a-content-platform",
+  "title": "What a Broadcaster, a Content Platform and a Video Infrastructure Vendor Say About Building a Sports Media Stack for AI",
+  "subtitle": "Sean Hunter of Fox, Daniel Kirschner of Greenfly and Chris Wilson of MediaKind on the panel I moderated at SportsPro AI and Tech 2026.",
+  "url": "https://aguywithascarf.substack.com/p/what-a-broadcaster-a-content-platform",
+  "iso": "2026-09-30",
+  "words": 1080,
+  "paid": false,
+  "points": [
+   "The person asking for the data has changed",
+   "Building more, with the same difficulty",
+   "Exposing the platform to agents",
+   "Fan engagement has no finished state",
+   "What is still open for vendors"
+  ],
+  "opening": [
+   "I moderated a panel at SportsPro AI and Tech 2026 with Sean Hunter, who runs core engineering and data at Fox, Daniel Kirschner of Greenfly and Chris Wilson of MediaKind, and by the end I was convinced that the companies that win in this stack will be the ones whose platforms an agent can operate and a domain expert can question, with the money sitting in how content gets used. A broadcaster, a content operations platform and a video infrastructure vendor described the same shift from three layers, which is that the people and software consuming their systems have changed."
+  ]
+ },
+ {
+  "slug": "sportspro-ai-tech-2026-what-sport",
+  "title": "SportsPro AI + Tech 2026: what sport is getting back from AI",
+  "subtitle": "SportsPro AI + Tech · London Stadium · 29 September 2026",
+  "url": "https://aguywithascarf.substack.com/p/sportspro-ai-tech-2026-what-sport",
+  "iso": "2026-09-30",
+  "words": 3327,
+  "paid": false,
+  "points": [
+   "The opening keynote and the survey that framed the day",
+   "A buyer’s checklist from NVIDIA, and a case I wanted run through it",
+   "Leagues that start by saying no",
+   "The Bundesliga runs two quality bars",
+   "Clubs and events that trained people before buying tools",
+   "SailGP and the case for waiting",
+   "The BBC is now a vendor",
+   "Build or buy, argued on assigned sides",
+   "Where I land on data"
+  ],
+  "opening": [
+   "Carlo De Marchis · A Guy With A Scarf",
+   "I spent day one of SportsPro AI + Tech at London Stadium and posted notes from the floor all day."
+  ]
+ },
+ {
+  "slug": "munich-wants-the-olympics-back-is",
+  "title": "Munich wants the Olympics back. Is it a good idea?",
+  "subtitle": "Germany has picked Munich as its candidate for the 2036, 2040 or 2044 Summer Games, reusing the 1972 Olympic Park.",
+  "url": "https://aguywithascarf.substack.com/p/munich-wants-the-olympics-back-is",
+  "iso": "2026-09-29",
+  "words": 1807,
+  "paid": false,
+  "points": [
+   "What Munich is proposing",
+   "Reusing a 1972 park has a price",
+   "The broadcast side has shrunk, and it is still a big job",
+   "The date is my objection",
+   "Where this goes next"
+  ],
+  "opening": [
+   "On Saturday 26 September the German Olympic Sports Confederation picked Munich as the country’s candidate for the Summer Games of 2036, 2040 or 2044, ahead of the Cologne-Rhine-Ruhr bid, after Berlin withdrew two days before the vote and Hamburg had pulled out in May. Munich is the right city for this, and I would put it forward for 2040, because a German Games in 2036 lands exactly one hundred years after Berlin 1936, and that is a date I would leave alone."
+  ]
+ },
+ {
+  "slug": "10-things-to-consider-after-cloudflare",
+  "title": "10 things to consider after Cloudflare turned 16 and the CEOs’ letter",
+  "subtitle": "Cloudflare’s 2026 founders’ letter, signed by CEO Matthew Prince and co-founder Michelle Zatlyn, says machines now make more requests on the web than people do.",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-after-cloudflare",
+  "iso": "2026-09-28",
+  "words": 5663,
+  "paid": true
+ },
+ {
+  "slug": "10-questions-i-took-to-ibc-2026-which",
+  "title": "10 Questions I Took to IBC 2026. Which Ones Got Answered?",
+  "subtitle": "Four answered, three partly, three still open. The post-show report on my own to-do list",
+  "url": "https://aguywithascarf.substack.com/p/10-questions-i-took-to-ibc-2026-which",
+  "iso": "2026-09-16",
+  "words": 2985,
+  "paid": false,
+  "points": [
+   "1. Is the market in a good state, or is 2026 just a good calendar?",
+   "2. Is DAZN eating the sports streaming world or do independent DTC apps still have a place?",
+   "3. Will any of the new features fix the thing fans complain about?",
+   "4. We know more about fans than we ever have. Is any of it changing how the thing gets made?",
+   "5. What is the honest distance between the booth demo and the deployment?",
+   "6. Is AI a marketing cover, or is it doing the job now?",
+   "7. If the tools work, who is left to run them?",
+   "8. Nobody publishes the numbers, so what are we all trading on?",
+   "9. Are vendors selling the bottom line or the top line?",
+   "10. What is the buy side actually trying to buy this year?",
+   "What is sitting under all of it"
+  ],
+  "opening": [
+   "A guy with a scarf, 16 September 2026",
+   "Two weeks ago I published ten questions I was taking to Amsterdam. The deal I made with myself was that I would come back and report on each one, including the ones where the answer is that I still do not know."
+  ]
+ },
+ {
+  "slug": "athletics-every-world-record-ever",
+  "title": "Athletics: Every world record ever set, as a film.",
+  "subtitle": "The World Record Film turns the whole history of athletics records into cards you flip through — one film for the men, one for the women, 33 cards each.",
+  "url": "https://aguywithascarf.substack.com/p/athletics-every-world-record-ever",
+  "iso": "2026-09-11",
+  "words": 1286,
+  "paid": false,
+  "points": [
+   "Two films, one control bar",
+   "One event, its whole history",
+   "The same history, run as a race",
+   "Why the line sometimes goes backwards",
+   "The chart icon narrows everything to this event",
+   "Eleven cards that cut across every event",
+   "How long a record lasts",
+   "Small things worth knowing",
+   "On a phone, turn it sideways"
+  ],
+  "opening": [
+   "On the day of the World Athletics Ultimate Championships https://worldathletics.org/competitions/world-athletics-ultimate-championship/2026 I decided to launch my new interactive experience.",
+   "My love for athletics started when i was a kid, Pietro Mennea, Dwight Stones, etc… then professionally in 1991 when I worked more than one year for the Tokyo World Championships and saw the magic of Carl Lewis and Mike Powell world record magic."
+  ]
+ },
+ {
+  "slug": "what-if-there-is-another-way-to-buy",
+  "title": "What if there is another way to buy a streaming tech stack?",
+  "subtitle": "Own the platform, rent the expertise, keep the right to change your mind on every supplier.",
+  "url": "https://aguywithascarf.substack.com/p/what-if-there-is-another-way-to-buy",
+  "iso": "2026-09-10",
+  "words": 2117,
+  "paid": false,
+  "points": [
+   "How this piece came about",
+   "The buying model",
+   "Why now",
+   "The ruthless counter-arguments",
+   "Who this is for"
+  ],
+  "opening": [
+   "I spent a large part of my career on the vendor side of streaming. For most of those years, the clients who stayed with us longest were the ones who asked the same two questions at every renewal. Can we own more of this? Can we reduce our dependence on you?"
+  ]
+ },
+ {
+  "slug": "i-finally-built-the-nfl-standings",
+  "title": "I finally built the NFL standings I designed years ago. Love it? Hate it?",
+  "subtitle": "The NFL Season Tower puts all 272 regular-season games on one screen and shows the standings as a shape: wins stack up, losses hang down, and you can replay the season week by week.",
+  "url": "https://aguywithascarf.substack.com/p/i-finally-built-the-nfl-standings",
+  "iso": "2026-09-08",
+  "words": 1678,
+  "paid": false,
+  "points": [
+   "What you are looking at",
+   "Every box is the opponent’s colour",
+   "Division, conference, league, and the overtakes",
+   "Click anything",
+   "Replay the season, any time",
+   "Two seasons on the same screen",
+   "Why now, and the ask",
+   "The Lego thing I never built",
+   "If you want this on your platform"
+  ],
+  "opening": [
+   "Years ago, when I was following NFL Game Pass International week by week, I sketched a different way to show a season. Every team as a stack of boxes, one box per game, wins going up and losses going down from a shared line. I pitched it more than once, but it never got budget, and it never got consensus, which in most organisations is the same thing. The sketch went in a drawer and stayed there for some years."
+  ]
+ },
+ {
+  "slug": "a-guy-with-a-scarf-asks-a-question",
+  "title": "A guy with a scarf asks a question to Jan Ozer",
+  "subtitle": "Untangling MOQ in streaming before the IBC 2026",
+  "url": "https://aguywithascarf.substack.com/p/a-guy-with-a-scarf-asks-a-question",
+  "iso": "2026-09-07",
+  "words": 1213,
+  "paid": false,
+  "points": [
+   "The two imperfect options",
+   "What MoQ does differently",
+   "The part that interested me more than latency",
+   "Where it actually stands"
+  ],
+  "opening": [
+   "Latency is the debate that comes back every trade show and rarely gets interesting. Someone promises to shave another second off the glass-to-glass number, the trade-off between speed, scale and cost stays roughly where it was, and I nod politely at the panel. Most latency panels are a waste of a good hour. Then, while putting together my article on the 10 questions I am taking to IBC 2026, I found myself typing the letters MOQ into a search box more often than I would like to admit."
+  ]
+ },
+ {
+  "slug": "a-deep-dive-on-liv-golf",
+  "title": "A Deep Dive on LIV Golf",
+  "subtitle": "What $6 billion bought, and who is left holding the bill",
+  "url": "https://aguywithascarf.substack.com/p/a-deep-dive-on-liv-golf",
+  "iso": "2026-09-02",
+  "words": 10672,
+  "paid": true
+ },
+ {
+  "slug": "10-questions-i-am-taking-to-ibc-2026",
+  "title": "10 Questions I Am Taking to IBC 2026",
+  "subtitle": "My personal curiosity vibe-checking to-do list",
+  "url": "https://aguywithascarf.substack.com/p/10-questions-i-am-taking-to-ibc-2026",
+  "iso": "2026-08-31",
+  "words": 5278,
+  "paid": false,
+  "points": [
+   "1. Is the market in a good state, or is 2026 just a good calendar?",
+   "2. Is DAZN eating the sports streaming world or do independent DTC apps still have a place?",
+   "3. Will any of the new features fix the thing fans complain about?",
+   "4. We know more about fans than we ever have. Is any of it changing how the thing gets made?",
+   "5. What is the honest distance between the booth demo and the deployment?",
+   "6. Is AI a marketing cover, or is it doing the job now?",
+   "7. If the tools work, who is left to run them?",
+   "8. Nobody publishes the numbers, so what are we all trading on?",
+   "9. Are vendors selling the bottom line or the top line?",
+   "10. What is the buy side actually trying to buy this year?",
+   "One more thing"
+  ],
+  "opening": [
+   "IBC opens at the RAI in Amsterdam on 11 September. Every year, before I get on the plane, I write down the questions I actually want answered, the ones I will put to people over bad coffee in Hall 5.",
+   "IBC is a vendor show, and almost everything written about our industry right now is about rights and deals, because that is where the big numbers are. The people walking the halls in September have a different set of problems: whose budget survives the year, what the buyer is shopping for, whether the thing they have been building for eighteen months has a customer at the end of it."
+  ]
+ },
+ {
+  "slug": "f1-season-interactive-experience",
+  "title": "F1 Season Interactive Experience",
+  "subtitle": "After World Cup and Tennis, my third attempt at creating an alternative experience for interactive sport. A showcase.",
+  "url": "https://aguywithascarf.substack.com/p/f1-season-interactive-experience",
+  "iso": "2026-08-12",
+  "words": 1517,
+  "paid": false,
+  "points": [
+   "Three films, one control bar",
+   "The driver card",
+   "Four ways to read a race",
+   "04 · Reading the charts",
+   "Every marker, decoded",
+   "The four closing cards",
+   "Both cars, together",
+   "Every Grand Prix, replayed",
+   "Get the most out of it",
+   "It works on mobile too"
+  ],
+  "opening": [
+   "Bottom line: I want to be hired as a dataviz creative director of a sport/media entity.",
+   "The real story: These are the kind of things I used to deisgn, build, launch, operate with the at Deltatre for many years since I started working on “the web” since 1994!!!I always loved interactive experiences for sport and I was always looking for the dataviz holy grail, which in our industry could be defined as that idea, experience, visual, or stats that you launch and is then adopted clients in sport and media and eventually by fans worldwide.So now that I can do it all by myself and pivot quickly, I decided to spend these summer months dedicating a portion of my professional time to explore."
+  ]
+ },
+ {
+  "slug": "world-athletics-ultimate-championship",
+  "title": "World Athletics Ultimate Championship: An Innovation Attempt - I will Be Watching",
+  "subtitle": "A brave attempt to innovate a very traditional sport",
+  "url": "https://aguywithascarf.substack.com/p/world-athletics-ultimate-championship",
+  "iso": "2026-08-09",
+  "words": 4251,
+  "paid": false,
+  "points": [
+   "The facts",
+   "The innovations",
+   "The concept, analysed",
+   "Athlete reaction",
+   "Media reaction",
+   "Fan reaction"
+  ],
+  "opening": [
+   "My love for Athletics goes back to the foundation of my career, I have been involved in the competition management, results, broadcast and then digital dimensions for years. So, I have to spend some time analyzing what World Athletics is preparing next., gathering as many sources as I could, and fact checking it all, but still… check for mistakes and let me know."
+  ]
+ },
+ {
+  "slug": "10-things-to-consider-about-streaming",
+  "title": "10 Things to Consider About Streaming the World Cup",
+  "subtitle": "It took me some weeks to figure out what happened in streaming during last month an a half for the World Cup.",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-about-streaming",
+  "iso": "2026-08-06",
+  "words": 6065,
+  "paid": false,
+  "points": [
+   "1. The night streaming beat linear, once",
+   "2. Chaotic streaming audience number",
+   "3. Focus point: Brazil, YouTube and beyond",
+   "4. The delivery record from the infrastructure side",
+   "5. UHD was available at source and most rights holders declined it",
+   "6. The best latency fix of the tournament sat behind an opt-in prompt",
+   "7. The money came from a stoppage in play",
+   "8. Acquisition was great, what about retention?",
+   "9. Record piracy takedowns",
+   "10. Capacity forecast is a science, in football… a bit less",
+   "A note on the metrics"
+  ],
+  "opening": [
+   "It took me some weeks to figure out what happened in streaming during last month an a half for the World Cup, and I am talking not everything else which filled the media cycle beyond the core sport aspects.I collected a lot of sources, starting from the great work Dan rayburn does in these occasions and tried to distill some findings.The 2026 World Cup produced more disclosed streaming and delivery data than any football tournament before it. The basic fact is that this time we had more matches, but that is not the only thing explaining it. It cannot be set against 2022, against the match played three hours earlier on a different network, or in several cases against the same match as counted by the broadcaster next door. Every rights holder published a record, but that does not mean making sense of it was easy, as very few published the same metric twice, and the ones that had a genuinely uncomfortable number simply published something else instead."
+  ]
+ },
+ {
+  "slug": "ep-59-gabriella-vacca-international",
+  "title": "Ep. 59: Gabriella Vacca - International Executive in Telco and Streaming - Movement Is Life",
+  "subtitle": "Thirty years from Olivetti, to the USA, to SKY, and what must change when your team becomes too large to know everyone by name",
+  "url": "https://aguywithascarf.substack.com/p/ep-59-gabriella-vacca-international",
+  "iso": "2026-08-05",
+  "words": 1617,
+  "paid": false,
+  "points": [
+   "Values become infrastructure once you cross a certain headcount",
+   "Crossing the forest",
+   "Live changes the discipline",
+   "The 92% conversation",
+   "The reality of women at work"
+  ],
+  "opening": [
+   "Gabriella Vacca and I studied computer engineering together in Turin, where she was the more solid student, and she went on to build the more solid executive career: Olivetti, Omnitel, Bouygues Telecom in Paris, Cingular and then AT&T in California, ESPN Mobile, Gogo, ten years at Comcast, and five years as CTO of Sky Italia until last July. She left for the United States with two suitcases and a plan to be home inside twelve months, and thirty years later she is in Philadelphia with a very clear view of how leadership behaves at different sizes."
+  ]
+ },
+ {
+  "slug": "everyone-is-removing-ai-while-shipping",
+  "title": "Everyone Is Removing AI While Shipping AI, and What “Made with AI” Really Means",
+  "subtitle": "Spotify and LinkedIn are cleaning up AI content while launching new AI-based tools. Substack is betting the other way. All three are chasing a signal none of them seesm to be able to really measure.",
+  "url": "https://aguywithascarf.substack.com/p/everyone-is-removing-ai-while-shipping",
+  "iso": "2026-07-27",
+  "words": 2496,
+  "paid": true
+ },
+ {
+  "slug": "road-to-the-final-a-field-guide-to",
+  "title": "Road to the Final: A field guide to the World Cup 2026 bracket app",
+  "subtitle": "My way to enjoy this FIFA World Cup building interactive fan experiences I always dreamt I could design, develop and launch.",
+  "url": "https://aguywithascarf.substack.com/p/road-to-the-final-a-field-guide-to",
+  "iso": "2026-07-19",
+  "words": 2483,
+  "paid": false,
+  "points": [
+   "At a glance",
+   "1 · The radial bracket",
+   "2 · Top Cards — six leaderboards",
+   "3 · The Film — a cinematic tournament replay",
+   "4 · Tactical Line-up Rotation — how the XI evolved",
+   "5 · The Controversy Tracker",
+   "6 · Under the hood",
+   "Credits"
+  ],
+  "opening": [
+   "It’s July 19. The finall will be played tonight at 9pm CET.We still don’t know who will become 2026 World Cup Champion.Deep dive - there is so much stuf in a one page web app.One of the many ways to relive this World Cup, with many links to great external content.worldcupbracket.aguywithascarf.com is a single-page web app that turns the World Cup 2026 knockout stage into a living object: a radial bracket you can spin through, six statistical leaderboards, a cinematic tournament replay, a tactical line-up explorer, and a fact-checked controversy tracker — all wired to FIFA’s public feeds so scores, stats and highlights refresh on their own."
+  ]
+ },
+ {
+  "slug": "ep-58-dani-markovits-why-linkedin",
+  "title": "Ep. 58: Dani Markovits - Why LinkedIn Now Measures the Person Behind the Post",
+  "subtitle": "The Shake Content CCO on the platform’s credibility shift, why athletes are finally moving in, and why the person now carries the brand",
+  "url": "https://aguywithascarf.substack.com/p/ep-58-dani-markovits-why-linkedin",
+  "iso": "2026-07-15",
+  "words": 1175,
+  "paid": false,
+  "points": [
+   "People show up with intent",
+   "Earn the right to go off-topic",
+   "Sport is arriving late",
+   "Small audiences can win",
+   "The algorithm now checks who is posting",
+   "LinkedIn is finally serving creators",
+   "Build around the person",
+   "Companies changed their minds"
+  ],
+  "opening": [
+   "For episode 58 of A Guy With A Scarf, summer edition, I spoke with Dani Markovits. Dani joined LinkedIn in 2021 as one of its first creator managers, back when the company was still working out what that job even meant. He stayed four years. Now he is CCO at Shake Content, a LinkedIn agency. Very few people have watched this platform change from inside the building and from the outside the way he has."
+  ]
+ },
+ {
+  "slug": "ep-83-philipp-manner-how-rally-built",
+  "title": "Ep. 83: Philipp Männer - How Rally Built a Direct-to-Fan Business",
+  "subtitle": "WRC All Live, Rally.TV, and the localization playbook for a sport where the US is already the number one digital market",
+  "url": "https://aguywithascarf.substack.com/p/ep-83-philipp-manner-how-rally-built",
+  "iso": "2026-07-14",
+  "words": 923,
+  "paid": false,
+  "points": [],
+  "opening": [
+   "For episode 83 of Retention Zone I sat down with Philipp Männer, Senior Director Media Rights and OTT at WRC Promoter, the company behind the FIA World Rally Championship (WRC) and the FIA European Rally Championship (ERC). We spent half an hour on how a sport with one of the most demanding live products in motorsport turned itself into a global streaming business."
+  ]
+ },
+ {
+  "slug": "a-story-about-latency-and-synchronization",
+  "title": "A Story About Latency and Synchronization at the FIFA World Cup",
+  "subtitle": "What multi-device viewing taught me about synchronization, latency drift, and the notification that beats the picture.",
+  "url": "https://aguywithascarf.substack.com/p/a-story-about-latency-and-synchronization",
+  "iso": "2026-07-09",
+  "words": 3339,
+  "paid": true
+ },
+ {
+  "slug": "10-things-to-consider-sky-buys-itv",
+  "title": "10 Things to Consider: Sky Buys ITV. The UK Broadcast Map Just Got Redrawn.",
+  "subtitle": "How I read it? There is such a level of agitation in the global media industry that it's either a signal of high energy and opportunity ( I doubt it) or a delayed check with reality coming home.",
+  "url": "https://aguywithascarf.substack.com/p/10-things-to-consider-sky-buys-itv",
+  "iso": "2026-07-06",
+  "words": 4844,
+  "paid": true
+ },
+ {
+  "slug": "16-teams-left-and-what-a-night-an",
+  "title": "16 Teams Left and What a Night: An Interactive Experience",
+  "subtitle": "The last 16 are set, and the next round starts deciding who reaches the quarter finals.",
+  "url": "https://aguywithascarf.substack.com/p/16-teams-left-and-what-a-night-an",
+  "iso": "2026-07-04",
+  "words": 934,
+  "paid": false,
+  "points": [
+   "The essentials",
+   "Dig into the detail",
+   "Always current",
+   "Little moments of delight",
+   "The deep stats",
+   "Why bother"
+  ],
+  "opening": [
+   "Last night I watched Argentina beat Cape Verde 3-2 with three devices open in front of me. A phone, a laptop, an iPad. Another post will get into what running it across three screens taught me. Latency behaved itself. Keeping the three in sync is the problem weI still have not cracked."
+  ]
+ },
+ {
+  "slug": "road-to-the-final-or-how-a-bracket",
+  "title": "Road to the Final — or how a bracket refused to leave me alone",
+  "subtitle": "A scroll-stopping infographic by Emilio Sansolini, a stubborn itch, and a little web page I’ll keep tinkering with.",
+  "url": "https://aguywithascarf.substack.com/p/road-to-the-final-or-how-a-bracket",
+  "iso": "2026-07-01",
+  "words": 909,
+  "paid": false,
+  "points": [
+   "Why it worked",
+   "The itch",
+   "What I kept, and what I changed",
+   "A quick tour",
+   "Under the hood (for the curious)",
+   "The caveats (because a punk ethic means shipping the rough version)",
+   "So: tell me what you think"
+  ],
+  "opening": [
+   "Every so often something stops your thumb mid-scroll. This time it was a piece by Emilio Sansolini that landed on my timeline: a World Cup knockout bracket, but not the usual left-to-right ladder. A circle. (original here)",
+   "I stared at it far longer than I’d like to admit."
+  ]
+ }
+]

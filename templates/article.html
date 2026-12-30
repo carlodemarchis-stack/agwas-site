@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ a.title }} · {{ site.person }}{% endblock %}
+{% block desc %}{{ a.subtitle or a.opening[0] }}{% endblock %}
+{% block canon %}{{ base }}{{ a.path }}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ page_ld }}</script>{% endblock %}
+{% block body %}
+<div class="wrap">
+  <article class="sec first page-head art">
+    <p class="kick"><a href="/writing/">Writing</a> · <a href="/writing/#{{ a.theme.id }}">{{ a.theme.name }}</a> · <time datetime="{{ a.iso }}">{{ a.date }}</time> · {{ a.minutes }} min read · by {{ site.person }}</p>
+    <div class="shead"><h1>{{ a.title }}</h1></div>
+    {% if a.subtitle %}<p class="lead">{{ a.subtitle }}</p>{% endif %}
+    {% for p in a.opening %}<p class="open">{{ p }}</p>{% endfor %}
+    <p class="acts"><a class="btn" href="{{ a.url }}">Read the full article on Substack&nbsp;↗</a></p>
+    {% if a.points %}
+    <h2 class="subhead">In this article</h2>
+    <ul class="points">
+      {% for p in a.points %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+    <p class="acts"><a class="btn ghost" href="{{ a.url }}">Continue on Substack&nbsp;↗</a></p>
+    {% endif %}
+  </article>
+
+  {% if more %}
+  <section class="sec">
+    <div class="shead"><h2>Read next</h2><a href="/writing/">All writing →</a></div>
+    <ul class="next posts">
+      {% for m in more %}
+      <li><span class="d"><time datetime="{{ m.iso }}">{{ m.date }}</time></span><span class="r">{{ m.minutes }} min</span><span class="t"><a href="{{ m.path }}"><b>{{ m.title }}</b></a></span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

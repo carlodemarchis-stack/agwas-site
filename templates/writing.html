@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ content.writing_page.head_title }} · {{ site.person }}{% endblock %}
+{% block desc %}{{ content.writing_page.desc }}{% endblock %}
+{% block canon %}{{ base }}/writing/{% endblock %}
+{% block head %}<script type="application/ld+json">{{ page_ld }}</script>{% endblock %}
+{% block body %}
+<div class="wrap">
+  <section class="sec first page-head">
+    <div class="shead"><h1>{{ content.writing_page.title }}</h1><a href="{{ links.substack }}">Subscribe on Substack ↗</a></div>
+    <p class="lead">{{ content.writing_page.lead }}</p>
+    <p class="themes">{% for t in themes %}<a href="#{{ t.id }}">{{ t.name }} <span>{{ t.articles|length }}</span></a>{% endfor %}</p>
+  </section>
+
+  {% for t in themes %}
+  <section class="sec" id="{{ t.id }}">
+    <div class="shead"><h2>{{ t.name }}</h2><span class="muted">{{ t.text }}</span></div>
+    <ul class="next posts">
+      {% for a in t.articles %}
+      <li><span class="d"><time datetime="{{ a.iso }}">{{ a.date }}</time></span><span class="r">{% if a.paid %}{{ content.writing_page.premium }}{% else %}{{ a.minutes }} min{% endif %}</span><span class="t"><a href="{{ a.path or a.url }}"><b>{{ a.title }}{% if a.paid %}&nbsp;↗{% endif %}</b></a>{% if a.subtitle %} <span>{{ a.subtitle }}</span>{% endif %}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  <section class="sec">
+    <p class="lead">Everything before July 2026, the premium editions and the episodes are in the <a class="u" href="{{ links.substack }}archive">Substack archive ↗</a>. The same articles go out as the <a class="u" href="{{ links.linkedin_newsletter }}">LinkedIn newsletter ↗</a>.</p>
+  </section>
+</div>
+{% endblock %}

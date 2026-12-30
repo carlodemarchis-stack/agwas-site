@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ sp.head_title }} · {{ site.person }}{% endblock %}
+{% block desc %}{{ sp.desc }}{% endblock %}
+{% block canon %}{{ base }}{{ sp.path }}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ page_ld }}</script>{% endblock %}
+{% block body %}
+<div class="wrap">
+  <section class="sec first page-head">
+    <div class="shead"><h1>{{ sp.title }}</h1><a href="{{ links.linkedin }}">{{ content.cta.contact }} ↗</a></div>
+    <p class="lead">{% if sp.lead_who %}{{ content.picker.who[sp.lead_who] }} {% endif %}{{ sp.lead|safe_html }}</p>
+  </section>
+
+  {% for b in sp.blocks %}
+  <section class="sec">
+    <div class="shead"><h2>{{ b.title }}</h2></div>
+    <ol class="services plain">
+      {% for k in b.who or [] %}
+      <li><h3>{{ k|cap }}</h3><p>{{ content.picker.who[k] }}</p></li>
+      {% endfor %}
+      {% for k in b.what or [] %}
+      <li><h3>{{ k|cap }}</h3><p>{{ k|what_text }}</p></li>
+      {% endfor %}
+      {% for n in b.services or [] %}
+      <li><h3>{{ n }}</h3><p>{{ services[n]|here(sp.path)|safe_html }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+
+  {% with faq = sp.faq %}{% include "_faq.html" %}{% endwith %}
+
+  {% if related %}
+  <section class="sec">
+    <div class="shead"><h2>From the writing</h2><a href="/writing/">All writing →</a></div>
+    <ul class="next posts">
+      {% for a in related %}
+      <li><span class="d"><time datetime="{{ a.iso }}">{{ a.date }}</time></span><span class="r">{{ a.minutes }} min</span><span class="t"><a href="{{ a.path }}"><b>{{ a.title }}</b></a></span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="sec">
+    <div class="cta">
+      <p>{{ content.cta.line }}</p>
+      <p class="acts"><a class="btn" href="{{ links.linkedin }}">{{ content.cta.contact }}&nbsp;↗</a><a class="btn ghost" href="{{ links.email }}">{{ content.cta.email }}</a></p>
+      <div class="avail">{% for a in content.availability %}<span>{{ a }}</span>{% endfor %}</div>
+    </div>
+    <p class="also">Also: {% for o in others %}<a class="u" href="{{ o.path }}">{{ o.nav }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </section>
+</div>
+{% endblock %}

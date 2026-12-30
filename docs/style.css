@@ -512,3 +512,22 @@ a:hover .arr.e{transform:translateX(3px)}
   .fold::details-content{block-size:0;overflow:clip;transition:block-size .45s cubic-bezier(.2,.7,.2,1),content-visibility .45s allow-discrete}
   .fold[open]::details-content{block-size:auto}
 }
+
+/* ---------- writing section and service pages ---------- */
+.page-writing .shead h1::before,.page-article .shead h1::before,.page-service .shead h1::before,
+.page-writing .shead h2::before,.page-service .shead h2::before,.page-article .shead h2::before{content:"";display:inline-block;width:.74em;height:.74em;margin-right:.3em;background:url(/brand/agwas-mark.svg) center/contain no-repeat;vertical-align:-.04em}
+.services.plain li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.themes{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;font-size:15.5px}
+.themes a{border-bottom:1px solid var(--ink)}.themes a span{color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
+.shead .muted{text-align:right;max-width:46ch}
+.kick{margin:0 0 16px;font-size:14.5px;color:var(--mute)}
+.kick a{border-bottom:1px solid var(--line)}.kick a:hover{color:var(--ink);border-color:var(--ink)}
+.art .shead h1{max-width:24ch;line-height:1.1}
+.art .lead{margin-bottom:clamp(20px,3vh,28px)}
+.art .open{margin:0 0 12px;max-width:70ch;font-size:17px;line-height:1.6;color:var(--text)}
+.art .acts{margin:clamp(20px,3vh,28px) 0 clamp(36px,5vh,56px)}.art .acts:last-child{margin-bottom:0}
+.art .btn{font-size:16px;padding:12px 20px}
+.points{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:820px}
+.points li{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
+.also{margin:18px 0 0;font-size:15px;color:var(--mute)}
+@media (max-width:700px){.page-service .page-head .shead{flex-wrap:wrap;gap:10px 20px}.services.plain li{grid-template-columns:1fr;gap:8px}.services.plain p{grid-column:1}.shead .muted{display:none}}
